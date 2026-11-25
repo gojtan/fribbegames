@@ -542,6 +542,30 @@ h3 {
   background:radial-gradient(ellipse at center,#7fae6a,#2e4226)
 }
 
+.game-art.screenshot.claywake {
+  background:radial-gradient(ellipse at center,#b5714a,#3a2018)
+}
+
+.game-art.screenshot.sporehaul {
+  background:radial-gradient(ellipse at center,#7a4fa8,#1a1226)
+}
+
+.game-art.screenshot.ponderwick {
+  background:radial-gradient(ellipse at center,#d8a04a,#2a2338)
+}
+
+.game-art.screenshot.quarrygrid {
+  background:radial-gradient(ellipse at center,#c79a63,#3d2c1e)
+}
+
+.game-art.screenshot.windcairn {
+  background:radial-gradient(ellipse at center,#6d86b8,#1c2340)
+}
+
+.game-art.screenshot.windcairn img {
+  top:12%
+}
+
 .game:hover .game-art.screenshot img {
   transform:translate(-50%,-50%) rotate(-6deg) translateY(-4px)
 }
