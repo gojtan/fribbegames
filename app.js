@@ -73,7 +73,7 @@ if (betaForm) {
   });
 }
 
-// Filter the game list by release status and game type.
+// Filter the list by category (games or apps), release status and game type.
 const filters = document.querySelector('#game-filters');
 
 if (filters) {
@@ -81,16 +81,18 @@ if (filters) {
   const chips = [...filters.querySelectorAll('.chip')];
   const statusText = document.querySelector('#filter-status');
   const empty = document.querySelector('#games-empty');
-  const active = { status: 'all', type: 'all' };
+  const active = { kind: 'all', status: 'all', type: 'all' };
+  const kindOf = (game) => game.dataset.kind || 'game';
 
-  const matches = (game, status, type) =>
-    (status === 'all' || game.dataset.status === status) &&
-    (type === 'all' || game.dataset.type.split(' ').includes(type));
+  const matches = (game, f) =>
+    (f.kind === 'all' || kindOf(game) === f.kind) &&
+    (f.status === 'all' || game.dataset.status === f.status) &&
+    (f.type === 'all' || game.dataset.type.split(' ').includes(f.type));
 
   const apply = () => {
     let shown = 0;
     games.forEach((game) => {
-      const visible = matches(game, active.status, active.type);
+      const visible = matches(game, active);
       game.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -99,15 +101,12 @@ if (filters) {
       const kind = chip.dataset.filter;
       const value = chip.dataset.value;
       chip.setAttribute('aria-pressed', String(active[kind] === value));
-      const other = kind === 'status' ? active.type : active.status;
-      const count = games.filter((game) =>
-        kind === 'status' ? matches(game, value, other) : matches(game, other, value)
-      ).length;
+      const count = games.filter((game) => matches(game, { ...active, [kind]: value })).length;
       chip.dataset.count = count;
       chip.classList.toggle('is-empty', count === 0 && value !== 'all');
     });
 
-    statusText.textContent = `Showing ${shown} of ${games.length} games`;
+    statusText.textContent = `Showing ${shown} of ${games.length}`;
     empty.hidden = shown !== 0;
   };
 
@@ -119,6 +118,7 @@ if (filters) {
   });
 
   document.querySelector('#filter-reset').addEventListener('click', () => {
+    active.kind = 'all';
     active.status = 'all';
     active.type = 'all';
     apply();
@@ -128,8 +128,12 @@ if (filters) {
   apply();
 }
 
-// Keep the hero game counts in sync with the game list.
+// Keep the hero counts in sync with the list. Game counts leave out apps.
 document.querySelectorAll('[data-stat]').forEach((stat) => {
-  const count = document.querySelectorAll(`.game[data-status="${stat.dataset.stat}"]`).length;
+  const count = document.querySelectorAll(`.game[data-status="${stat.dataset.stat}"]:not([data-kind="app"])`).length;
+  if (count) stat.textContent = count;
+});
+document.querySelectorAll('[data-stat-kind]').forEach((stat) => {
+  const count = document.querySelectorAll(`.game[data-kind="${stat.dataset.statKind}"]`).length;
   if (count) stat.textContent = count;
 });

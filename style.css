@@ -538,6 +538,14 @@ h3 {
   top:70%
 }
 
+.game-art.screenshot.weatherblend {
+  background:radial-gradient(ellipse at center,#3f8f8a,#12262d)
+}
+
+.game-art.screenshot.weatherblend img {
+  top:62%
+}
+
 .game-art.screenshot.cragroost {
   background:radial-gradient(ellipse at center,#7fae6a,#2e4226)
 }

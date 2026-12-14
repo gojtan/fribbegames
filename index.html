@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#111411">
     <title>Small worlds. One more try. | FribbeGames</title>
-    <meta name="description" content="Discover CrateWhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul and Tintwell, plus the upcoming Orbit Station, Cinderquay, Boltglide, Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Independent Android games from FribbeGames, Sweden.">
+    <meta name="description" content="Discover CrateWhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul and Tintwell, plus the upcoming Orbit Station, Cinderquay, Boltglide, Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Also the WeatherBlend weather app. Independent Android games and apps from FribbeGames, Sweden.">
     <meta property="og:title" content="Small worlds. One more try. | FribbeGames">
-    <meta property="og:description" content="Discover CrateWhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul and Tintwell, plus the upcoming Orbit Station, Cinderquay, Boltglide, Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Independent Android games from FribbeGames, Sweden.">
+    <meta property="og:description" content="Discover CrateWhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul and Tintwell, plus the upcoming Orbit Station, Cinderquay, Boltglide, Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Also the WeatherBlend weather app. Independent Android games and apps from FribbeGames, Sweden.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FribbeGames">
     <meta property="og:url" content="https://fribbegames.se/">
@@ -282,6 +282,23 @@
           "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.tintwell",
           "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.tintwell",
           "alternateName": "Tintwell: Color by Number"
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": "https://fribbegames.se/#weatherblend",
+          "name": "WeatherBlend",
+          "description": "Compare weather forecasts from several sources, explore hourly details and plan up to 14 days ahead.",
+          "operatingSystem": "Android",
+          "applicationCategory": "WeatherApplication",
+          "image": "https://fribbegames.se/assets/weatherblend-app.webp",
+          "author": {
+            "@id": "https://fribbegames.se/#organization"
+          },
+          "publisher": {
+            "@id": "https://fribbegames.se/#organization"
+          },
+          "sameAs": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll",
+          "installUrl": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll"
         }
       ]
     }
@@ -319,6 +336,7 @@
           <ul class="hero-stats" aria-label="FribbeGames at a glance">
             <li><strong data-stat="released">10</strong> games out now</li>
             <li><strong data-stat="upcoming">10</strong> in development</li>
+            <li><strong data-stat-kind="app">1</strong> app</li>
           </ul>
         </div>
         <div class="hero-art">
@@ -345,6 +363,12 @@
           <p>From parcel puzzles and dungeon adventures to cozy cafés, space stations and volcanic islands.</p>
         </div>
         <div class="game-filters" id="game-filters" hidden>
+          <div class="filter-row" role="group" aria-label="Filter by category">
+            <span class="filter-label">Show</span>
+            <button type="button" class="chip" data-filter="kind" data-value="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="kind" data-value="game" aria-pressed="false">Games</button>
+            <button type="button" class="chip" data-filter="kind" data-value="app" aria-pressed="false">Apps</button>
+          </div>
           <div class="filter-row" role="group" aria-label="Filter by release status">
             <span class="filter-label">Status</span>
             <button type="button" class="chip" data-filter="status" data-value="all" aria-pressed="true">All</button>
@@ -524,6 +548,22 @@
               <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.tintwell" target="_blank" rel="noopener noreferrer" aria-label="Get Tintwell on Google Play">Get it on Google Play</a>
             </div>
           </article>
+          <article class="game" id="weatherblend" data-kind="app" data-status="released" data-type="app">
+            <div class="game-art screenshot weatherblend">
+              <img src="assets/weatherblend-app.webp" alt="WeatherBlend app: the average forecast for Stockholm from five weather sources, with wind and precipitation below" loading="lazy" width="540" height="960">
+              <span class="number">APP</span>
+            </div>
+            <div class="game-body">
+              <div class="tags">Weather app · Android</div>
+              <h3>WeatherBlend</h3>
+              <p>Compare weather forecasts from several sources and see where they agree.</p>
+              <details>
+                <summary>Explore the app</summary>
+                <p>WeatherBlend is a weather app, not a game. It puts forecasts from open weather services side by side and blends them into one average. Plan up to 14 days ahead, follow the weather hour by hour and drag across the charts for temperature, wind and precipitation. No account needed, and location permission is optional.</p>
+              </details>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll" target="_blank" rel="noopener noreferrer" aria-label="Get WeatherBlend on Google Play">Get it on Google Play</a>
+            </div>
+          </article>
           <article class="game" id="orbit-station" data-status="upcoming" data-type="idle">
             <div class="game-art screenshot orbitstation">
               <img src="assets/orbitstation-gameplay.webp" alt="Orbit Station gameplay: a ring of station modules such as solar panels, mines and greenhouses orbiting a glowing hub above Earth" loading="lazy" width="540" height="960">
@@ -674,7 +714,7 @@
               </details>
             </div>
           </article>
-          <p class="games-empty" id="games-empty" hidden>No games match these filters yet. <button type="button" class="textlink" id="filter-reset">Show all games</button></p>
+          <p class="games-empty" id="games-empty" hidden>Nothing matches these filters yet. <button type="button" class="textlink" id="filter-reset">Show everything</button></p>
         </div>
       </section>
       <section class="beta-callout">
