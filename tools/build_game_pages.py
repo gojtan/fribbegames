@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from game_pages_data import GAMES  # noqa: E402
+from guide_data import GUIDES  # noqa: E402
 
 SITE = "https://fribbegames.se"
 TODAY = "2026-12-15"
@@ -27,7 +28,7 @@ PLAY_DEV = "https://play.google.com/store/apps/developer?id=Fribbe"
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
 STATIC_PAGES = [
-    ("/", "1.0"), ("/games/", "0.9"), ("/support.html", "0.6"), ("/beta.html", "0.5"),
+    ("/", "1.0"), ("/games/", "0.9"), ("/press/", "0.5"), ("/support.html", "0.6"), ("/beta.html", "0.5"),
     ("/privacy.html", "0.3"), ("/data-deletion.html", "0.3"), ("/terms.html", "0.3"),
 ]
 
@@ -154,6 +155,7 @@ FOOTER = """    <footer>
             <a href="/games/">Our games</a>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
+            <a href="/press/">Press kit</a>
             <a href="/privacy.html">Privacy policy</a>
             <a href="/terms.html">Terms of service</a>
             <a href="/data-deletion.html">Data deletion</a>
@@ -273,7 +275,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <p class="gp-intro">{e(game['intro'])}</p>
             <div class="actions">
               <a class="btn gp-play" href="{play_link(game, 'game_hero')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
-              <a class="textlink" href="#screenshots">See screenshots ↓</a>
+              <a class="textlink" href="{'guide/' if game['slug'] in GUIDES else '#screenshots'}">{'Read the guide →' if game['slug'] in GUIDES else 'See screenshots ↓'}</a>
             </div>
             <ul class="gp-chips" aria-label="{'Categories' if app else 'Genres'}">{chips}</ul>
           </div>
@@ -333,7 +335,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
         <div>
           <div class="eyebrow">FAQ</div>
           <h2 id="faq-title">Questions about {name}</h2>
-          <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
+          <p class="gp-muted">{f'Tips and numbers: <a class="textlink" href="guide/">{name} guide</a>. ' if game['slug'] in GUIDES else ''}Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
         </div>
         <div>
 {faq}
@@ -494,6 +496,237 @@ def update_homepage() -> None:
     path.write_text(s, encoding="utf-8", newline="")
 
 
+
+def head(title: str, desc: str, url: str, ld: dict, og_image: str, og_alt: str, og_type: str = "website") -> str:
+    data = json.dumps(ld, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111411">
+    <title>{e(title)}</title>
+    <meta name="description" content="{e(desc)}">
+    <link rel="canonical" href="{url}">
+    <meta property="og:title" content="{e(title)}">
+    <meta property="og:description" content="{e(desc)}">
+    <meta property="og:type" content="{og_type}">
+    <meta property="og:site_name" content="FribbeGames">
+    <meta property="og:url" content="{url}">
+    <meta property="og:image" content="{og_image}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{e(og_alt)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+    <script type="application/ld+json">
+{data}
+    </script>
+  </head>"""
+
+
+def block_html(block: tuple) -> str:
+    kind = block[0]
+    if kind == "p":
+        return f"          <p>{e(block[1])}</p>"
+    if kind == "tip":
+        return f'          <p class="gd-tip"><strong>Tip</strong> {e(block[1])}</p>'
+    if kind in ("ul", "ol"):
+        items = "\n".join(f"            <li>{e(x)}</li>" for x in block[1])
+        return f"          <{kind}>\n{items}\n          </{kind}>"
+    if kind == "table":
+        heads = "".join(f"<th scope=\"col\">{e(h)}</th>" for h in block[1])
+        rows = "\n".join("              <tr>" + "".join(
+            (f'<th scope="row">{e(c)}</th>' if j == 0 else f"<td>{e(c)}</td>") for j, c in enumerate(r)) + "</tr>"
+            for r in block[2])
+        return (f'          <div class="gd-table"><table>\n            <thead><tr>{heads}</tr></thead>\n'
+                f"            <tbody>\n{rows}\n            </tbody>\n          </table></div>")
+    raise ValueError(kind)
+
+
+def render_guide(game: dict, guide: dict) -> str:
+    url = page_url(game) + "guide/"
+    base = media(game)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": url + "#article", "headline": guide["h1"], "description": guide["meta_description"],
+         "url": url, "inLanguage": "en", "image": SITE + base + "og.jpg", "dateModified": TODAY,
+         "author": {"@id": f"{SITE}/#organization"}, "publisher": {"@id": f"{SITE}/#organization"},
+         "about": {"@id": page_url(game) + "#game"}},
+        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Games", "item": f"{SITE}/games/"},
+            {"@type": "ListItem", "position": 3, "name": game["name"], "item": page_url(game)},
+            {"@type": "ListItem", "position": 4, "name": "Guide", "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in guide["faq"]]},
+    ]}
+    toc = "\n".join(f'            <li><a href="#{sec["id"]}">{e(sec["title"])}</a></li>' for sec in guide["sections"])
+    sections = "\n\n".join(
+        f'        <section id="{sec["id"]}" aria-labelledby="{sec["id"]}-title">\n'
+        f'          <h2 id="{sec["id"]}-title">{e(sec["title"])}</h2>\n'
+        + "\n".join(block_html(b) for b in sec["blocks"]) + "\n        </section>"
+        for sec in guide["sections"])
+    faq = "\n".join(
+        f"""          <details class="faq">
+            <summary>{e(q)}</summary>
+            <p>{e(a)}</p>
+          </details>""" for q, a in guide["faq"])
+    name = e(game["name"])
+    return head(guide["seo_title"], guide["meta_description"], url, ld, SITE + base + "og.jpg", game["hero_alt"], "article") + f"""
+  <body class="gp" style="--gp-accent:{game['accent']};--gp-glow:{game['glow']}">
+{HEADER}
+    <main id="main">
+      <div class="wrap gd">
+        <header class="gd-head">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <a href="/games/{game['slug']}/">{name}</a> / <span aria-current="page">Guide</span></nav>
+          <div class="eyebrow">Player guide · Updated {e(guide['updated'])}</div>
+          <h1>{e(guide['h1'])}</h1>
+          <p class="gp-intro">{e(guide['intro'])}</p>
+        </header>
+        <div class="gd-layout">
+          <nav class="gd-toc" aria-label="Contents">
+            <strong>Contents</strong>
+            <ol>
+{toc}
+            <li><a href="#guide-faq">Questions</a></li>
+            </ol>
+            <a class="btn gp-play" href="{play_link(game, 'guide')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+          </nav>
+          <article class="gd-body">
+{sections}
+
+        <section id="guide-faq" aria-labelledby="guide-faq-title">
+          <h2 id="guide-faq-title">Questions about {name}</h2>
+{faq}
+        </section>
+          <p class="gp-muted">More about the game: <a class="textlink" href="/games/{game['slug']}/">{e(game['full_name'])}</a>. Found a mistake? <a class="textlink" href="/support.html">Tell us</a>.</p>
+          </article>
+        </div>
+      </div>
+    </main>
+{FOOTER}
+  </body>
+</html>
+"""
+
+
+def render_press(cards: dict[str, dict]) -> str:
+    url = f"{SITE}/press/"
+    games = [g for g in GAMES if not is_app(g)]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "@id": url, "url": url, "name": "FribbeGames press kit",
+         "about": {"@id": f"{SITE}/#organization"}},
+        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/fribbegames.png", "email": "fribbegames@outlook.com",
+         "address": {"@type": "PostalAddress", "addressCountry": "SE"}, "sameAs": [PLAY_DEV]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Press kit", "item": url}]},
+    ]}
+    rows = []
+    for g in GAMES:
+        b = media(g)
+        genre = next(v for k, v in g["facts"] if k in ("Genre", "Type"))
+        price = next(v for k, v in g["facts"] if k == "Price")
+        files = [f'<a href="{b}og.jpg" download>Key art (1200x630)</a>',
+                 f'<a href="{b}icon.webp" download>Icon</a>']
+        if g.get("video"):
+            files.append(f'<a href="{b}gameplay.mp4" download>Gameplay clip (MP4)</a>')
+        files.append(f'<a href="/games/{g["slug"]}/#screenshots">Screenshots</a>')
+        rows.append(f"""          <article class="pk-game" id="{g['slug']}">
+            <img src="{b}icon.webp" alt="" width="72" height="72" loading="lazy">
+            <div>
+              <h3>{e(g['full_name'])}</h3>
+              <p class="pk-meta">{e(genre)} · Android · {e(price)}</p>
+              <p>{e(g['intro'])}</p>
+              <p class="pk-links"><a class="textlink" href="/games/{g['slug']}/">Game page</a> · <a class="textlink" href="{play_link(g, 'press')}" target="_blank" rel="noopener noreferrer">Google Play</a> · {' · '.join(files)}</p>
+            </div>
+          </article>""")
+    title = "Press Kit – FribbeGames, Indie Android Games from Sweden"
+    desc = ("Press kit for FribbeGames, an indie studio in Sweden: studio facts, logos, key art, gameplay "
+            "clips and fact sheets for 13 Android games and one app.")
+    logos = [("fribbegames.png", "Logo with cat", "1000x667"), ("fribbegames34.png", "Wide wordmark", "1000x333"),
+             ("fribbegamesikon.png", "Cat icon", "809x800")]
+    logo_html = "\n".join(
+        f"""            <figure>
+              <img src="/assets/{f}" alt="FribbeGames {e(label.lower())}" loading="lazy">
+              <figcaption>{e(label)} · PNG {size} · <a class="textlink" href="/assets/{f}" download>Download</a></figcaption>
+            </figure>""" for f, label, size in logos)
+    body = "\n".join(rows)
+    return head(title, desc, url, ld, f"{SITE}/assets/og-image.png",
+                "FribbeGames logo: an orange pixel-art cat above the FribbeGames wordmark") + f"""
+  <body class="gp">
+{HEADER}
+    <main id="main">
+      <section class="wrap gp-hub-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Press kit</span></nav>
+        <div class="eyebrow">For press, creators and curators</div>
+        <h1>FribbeGames press kit</h1>
+        <p class="gp-intro">Everything you need to write about or make a video of a FribbeGames title. You may use these images, clips and texts for coverage of our games. Need something else or higher-resolution files? Email <a class="textlink" href="mailto:fribbegames@outlook.com">fribbegames@outlook.com</a>.</p>
+      </section>
+
+      <section class="wrap gp-section gp-split" aria-labelledby="studio-title">
+        <div>
+          <div class="eyebrow">The studio</div>
+          <h2 id="studio-title">About FribbeGames</h2>
+          <p>FribbeGames is a small independent game studio in Sweden. It makes free mobile games for Android: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners, plus the weather app WeatherBlend. The name comes from Fribbe, the studio cat.</p>
+          <p>Every game is free to play. Ads are always optional rewarded videos that players choose to watch; there are no forced ads between levels.</p>
+        </div>
+        <div>
+          <div class="eyebrow">Fact sheet</div>
+          <h2>At a glance</h2>
+          <dl class="gp-facts">
+            <div><dt>Developer</dt><dd>FribbeGames</dd></div>
+            <div><dt>Based in</dt><dd>Sweden</dd></div>
+            <div><dt>Platform</dt><dd>Android (Google Play)</dd></div>
+            <div><dt>Released</dt><dd>{len(games)} games and 1 app</dd></div>
+            <div><dt>Business model</dt><dd>Free to play, optional rewarded ads and in-app purchases</dd></div>
+            <div><dt>Website</dt><dd><a class="textlink" href="/">fribbegames.se</a></dd></div>
+            <div><dt>Google Play</dt><dd><a class="textlink" href="{PLAY_DEV}" target="_blank" rel="noopener noreferrer">Developer page</a></dd></div>
+            <div><dt>Press contact</dt><dd><a class="textlink" href="mailto:fribbegames@outlook.com">fribbegames@outlook.com</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="gp-band" aria-labelledby="logos-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <div class="eyebrow">Brand</div>
+              <h2 id="logos-title">Logos</h2>
+            </div>
+            <p>Transparent PNG files. Please don't change the colors or redraw the cat.</p>
+          </div>
+          <div class="pk-logos">
+{logo_html}
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap gp-section" aria-labelledby="titles-title">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">Fact sheets</div>
+            <h2 id="titles-title">Games and apps</h2>
+          </div>
+          <p>Short description, genre, links and media for every title.</p>
+        </div>
+        <div class="pk-list">
+{body}
+        </div>
+      </section>
+    </main>
+{FOOTER}
+  </body>
+</html>
+"""
+
+
 def check_media(game: dict) -> None:
     need = [f for f, _ in game["screenshots"]] + ["hero-bg.webp", "og.jpg", "icon.webp"]
     need += ["gameplay.mp4", "gameplay-poster.webp"] if game.get("video") else ["phone.webp"]
@@ -525,7 +758,7 @@ def link_homepage(game: dict) -> None:
 
 def write_sitemap() -> None:
     urls = [(SITE + path, prio) for path, prio in STATIC_PAGES]
-    urls[1:1] = [(page_url(g), "0.8") for g in GAMES]
+    urls[1:1] = [(page_url(g), "0.8") for g in GAMES] + [(page_url(BY_SLUG[k]) + "guide/", "0.7") for k in GUIDES]
     body = "".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{prio}</priority>\n  </url>\n"
         for loc, prio in urls)
@@ -543,6 +776,15 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(game, cards), encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT).as_posix())
+    for slug, guide in GUIDES.items():
+        out = ROOT / "games" / slug / "guide" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_guide(BY_SLUG[slug], guide), encoding="utf-8", newline="\n")
+        print("wrote", out.relative_to(ROOT).as_posix())
+    press = ROOT / "press" / "index.html"
+    press.parent.mkdir(exist_ok=True)
+    press.write_text(render_press(cards), encoding="utf-8", newline="\n")
+    print("wrote press/index.html")
     hub = ROOT / "games" / "index.html"
     hub.write_text(render_hub(cards), encoding="utf-8", newline="\n")
     print("wrote games/index.html")

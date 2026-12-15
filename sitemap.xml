@@ -76,9 +76,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fribbegames.se/games/delvenomics/guide/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fribbegames.se/games/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fribbegames.se/press/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://fribbegames.se/support.html</loc>
