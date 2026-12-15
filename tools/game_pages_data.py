@@ -22,7 +22,7 @@ GAMES: list[dict] = [
     {
         "slug": "delvenomics",
         "name": "Delvenomics",
-        "full_name": "Delvenomics: Idle Dungeons",
+        "full_name": "Delvenomics: Idle Dungeon",
         "package": "com.delvenomics.idledungeons",
         "home_card": "delvenomics",
         "seo_title": "Delvenomics – Idle Dungeon Tycoon for Android | FribbeGames",
@@ -68,7 +68,7 @@ GAMES: list[dict] = [
         ],
         "video": {"alt": "Delvenomics gameplay: scrolling through dungeons with managers, levels and growing gold income",
                   "duration": "PT17S"},
-        "hero_alt": "Delvenomics: Idle Dungeons key art, a golden treasure chest under a glowing dungeon arch",
+        "hero_alt": "Delvenomics key art, a golden treasure chest under a glowing dungeon arch",
         "screenshots": shots(
             ("empire", "Build a dungeon empire: the dungeon list with gold income and upgrades"),
             ("dungeons", "19 dungeons to discover, such as the Dragon Keep, Stormspire and Clockwork Sanctum"),
@@ -133,8 +133,8 @@ GAMES: list[dict] = [
              "Fight up close with a sword, strike from a distance with a bow or unleash magic. Grow your class "
              "through talents and skills, then pick a specialization that shapes the whole build."),
             ("Eight regions, eight bosses",
-             "Ember mines, haunted crypts, glowing mushroom groves, frozen hollows, starlit canopies and a "
-             "fallen citadel. Every region has its own monsters and a boss with special abilities."),
+             "Explore ember mines, haunted crypts, glowing mushroom groves, frozen hollows, starlit canopies "
+             "and a fallen citadel. Every region has its own monsters and a boss with special abilities."),
             ("Loot and forge your gear",
              "Weapons, armor and rings drop in battle. Compare them, upgrade your favorites and reroll the "
              "bonuses that suit your hero, then make it stronger in the Forge."),
@@ -157,7 +157,7 @@ GAMES: list[dict] = [
         ],
         "video": {"alt": "Oathdelver gameplay: a hero auto-battling through crypts, groves and frozen regions",
                   "duration": "PT16S"},
-        "hero_alt": "Oathdelver key art, a dark fantasy dungeon",
+        "hero_alt": "Oathdelver key art, a lone hero looking out over ruined stone bridges in a dark fantasy world",
         "screenshots": shots(
             ("battle", "Auto-battle epic bosses: a hero fighting a boss with big damage numbers"),
             ("regions", "Eight regions to conquer, each with its own monsters and boss"),
@@ -194,18 +194,18 @@ GAMES: list[dict] = [
     },
     {
         "slug": "cratewhirl",
-        "name": "CrateWhirl",
-        "full_name": "CrateWhirl: Belt Logic Puzzle",
+        "name": "Cratewhirl",
+        "full_name": "Cratewhirl: Belt Logic Puzzle",
         "package": "com.delvenomics.conveyorchaos",
         "home_card": "conveyor",
-        "seo_title": "CrateWhirl – Conveyor Belt Logic Puzzle Game | FribbeGames",
+        "seo_title": "Cratewhirl – Conveyor Belt Logic Puzzle Game | FribbeGames",
         "meta_description": (
-            "CrateWhirl is a conveyor belt logic puzzle for Android. Draw belts, route every parcel to its "
+            "Cratewhirl is a conveyor belt logic puzzle for Android. Draw belts, route every parcel to its "
             "truck and solve 180 clever shifts with as few belts as you can."),
         "kicker": "Conveyor belt logic puzzle · Android",
         "tagline": "A little planning, a lot of parcel chaos. Draw the belts and get every crate home.",
         "intro": (
-            "CrateWhirl is a logic puzzle about conveyor belts. Every parcel needs a route to the truck of its "
+            "Cratewhirl is a logic puzzle about conveyor belts. Every parcel needs a route to the truck of its "
             "color, and you draw the belts that take it there. Sorters, gates, stamps and one-way belts turn "
             "simple routes into clever puzzles, and the fewer belts you use, the more stars you earn."),
         "genres": ["Logic puzzle", "Routing", "Planning", "Brain teaser"],
@@ -213,7 +213,7 @@ GAMES: list[dict] = [
         "features_intro": "Easy to start, hard to perfect. Every shift is a small routing puzzle.",
         "features": [
             ("Draw the belts, move the crates",
-             "Plan a conveyor route for every parcel and press start. Watch the crates roll, split and turn, "
+             "Plan a conveyor route for every parcel and press start. Watch the crates roll, sort and turn, "
              "and fix the route when one ends up at the wrong truck."),
             ("180 clever shifts",
              "Sorters split colors, gates open and close, stamps change parcels on the way and one-way belts "
@@ -237,9 +237,9 @@ GAMES: list[dict] = [
             ("Run", "Start the delivery and watch every crate roll."),
             ("Refine", "Use fewer belts to reach the three-star target."),
         ],
-        "video": {"alt": "CrateWhirl gameplay: drawing conveyor belts so colored crates reach the matching trucks",
+        "video": {"alt": "Cratewhirl gameplay: drawing conveyor belts so colored crates reach the matching trucks",
                   "duration": "PT9S"},
-        "hero_alt": "CrateWhirl key art with colorful parcels on conveyor belts",
+        "hero_alt": "Cratewhirl key art with colorful parcels on conveyor belts",
         "screenshots": shots(
             ("routes", "Draw the belts and move the crates to the matching trucks"),
             ("puzzles", "180 clever shifts with sorters, gates, stamps and one-way belts"),
@@ -257,16 +257,16 @@ GAMES: list[dict] = [
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
-            ("What kind of game is CrateWhirl?",
-             "CrateWhirl is a logic puzzle game. You draw conveyor belts so every parcel reaches the truck of "
+            ("What kind of game is Cratewhirl?",
+             "Cratewhirl is a logic puzzle game. You draw conveyor belts so every parcel reaches the truck of "
              "its color, using sorters, gates, stamps and one-way belts to solve each shift."),
             ("How many levels are there?",
              "There are 180 shifts across 18 districts, plus daily routes, repair shifts and rush hour puzzles."),
             ("How do I get three stars?",
              "Every shift has a target for how many belts you use. Deliver every parcel with as few belts as "
              "the target, or fewer, to earn all three stars."),
-            ("Is CrateWhirl free?",
-             "Yes, CrateWhirl is free on Google Play, with optional in-app purchases and optional rewarded "
+            ("Is Cratewhirl free?",
+             "Yes, Cratewhirl is free on Google Play, with optional in-app purchases and optional rewarded "
              "videos. Ads are never forced between puzzles."),
         ],
         "cta": "Start your first delivery",
@@ -285,7 +285,7 @@ GAMES: list[dict] = [
         "kicker": "Relaxing match 3 puzzle · Android",
         "tagline": "One swap, a chain of sparkling runes and that just-one-more-level feeling.",
         "intro": (
-            "RuneRazzle is a cozy match 3 puzzle adventure with 1000 handcrafted levels. Swap glowing runes, "
+            "RuneRazzle is a cozy match 3 puzzle adventure with 1,000 handcrafted levels. Swap glowing runes, "
             "set off cascades that keep on falling and travel across floating ruins at your own pace. No "
             "timers, no pressure and no forced ads."),
         "genres": ["Match 3", "Puzzle", "Relaxing", "Casual"],
@@ -298,7 +298,7 @@ GAMES: list[dict] = [
             ("Make your own magic",
              "Match four for a lightning rune that clears a row or column. Match five, or make an L or T shape, "
              "for a nova that blasts everything around it. Swap two specials together for a bigger show."),
-            ("1000 levels, four worlds",
+            ("1,000 levels, four worlds",
              "Sky ruins, wildwood shrines, prism caverns and an ember workshop. Collect runes, crack ice, break "
              "chains and stone, wake altars, free key runes and guide golden relics to the bottom."),
             ("Charge your Rune Burst",
@@ -324,7 +324,7 @@ GAMES: list[dict] = [
         "screenshots": shots(
             ("cascade", "Swap, match, cascade: one move sets off a chain reaction of runes"),
             ("specials", "Make your own magic with lightning, nova and combo runes"),
-            ("levels", "1000 magical levels across four worlds of floating ruins"),
+            ("levels", "1,000 magical levels across four worlds of floating ruins"),
             ("goals", "Clever little puzzles with relics, ice, chains and stone"),
             ("burst", "Charge your Rune Burst and pick where it lands"),
             ("chests", "Free chests and boosts, plus a free rune hammer every day"),
@@ -332,16 +332,15 @@ GAMES: list[dict] = [
         ),
         "facts": [
             ("Genre", "Match 3 puzzle"), ("Platform", "Android phones (Google Play)"),
-            ("Price", FREE_IAP), ("Ads", REWARDED), ("Levels", "1000 in four worlds"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Levels", "1,000 in four worlds"),
             ("Timers", "None, play at your own pace"), ("Cloud backup", "Yes, via Google Play Games"),
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
             ("Does RuneRazzle have timers?",
-             "No. There are no timers, so you can think about every move as long as you like. An unfinished "
-             "level waits right where you left it."),
+             "No. There are no timers, so you can think about every move for as long as you like."),
             ("How many levels does RuneRazzle have?",
-             "There are 1000 handcrafted levels across four worlds: sky ruins, wildwood shrines, prism caverns "
+             "There are 1,000 handcrafted levels across four worlds: sky ruins, wildwood shrines, prism caverns "
              "and an ember workshop."),
             ("How do I make special runes?",
              "Match four in a row for a lightning rune. Match five, or an L or T shape, for a nova. Swap two "
@@ -358,7 +357,7 @@ GAMES: list[dict] = [
     {
         "slug": "moon-bakery",
         "name": "Moon Bakery",
-        "full_name": "Moon Bakery: Idle Cookie Game",
+        "full_name": "Moon Bakery: Idle Clicker",
         "package": "com.fribbegames.moonbakery",
         "home_card": "moon-bakery",
         "seo_title": "Moon Bakery – Idle Cookie Clicker Game | FribbeGames",
@@ -376,7 +375,7 @@ GAMES: list[dict] = [
         "features_intro": "Play in short bursts or for hours. Every cookie brings the next building closer.",
         "features": [
             ("Tap, combo, bake",
-             "Tap fast to fill the combo bar and bake up to 3x more cookies per tap. Upgrade your Rolling Pin "
+             "Tap fast to fill the combo bar and bake up to 3x the cookies per tap. Upgrade your Rolling Pin "
              "to make every tap count."),
             ("A galaxy-sized bakery",
              "Unlock 12 cosmic buildings, from Space Mice and Robo Bakers to a Sun Forge, a Star Whale and the "
@@ -424,10 +423,10 @@ GAMES: list[dict] = [
              "Yes. Your bakers keep working for up to 8 hours while you are offline, and longer with the right "
              "perks and recipes."),
             ("What is Supernova in Moon Bakery?",
-             "Supernova resets your bakery and turns it into Stardust. Every Stardust boosts production, or you "
+             "Supernova resets your bakery and turns it into Stardust. Stardust boosts production, or you "
              "can spend it on perks like Auto Baker, Lucky Stars and Comet Magnet."),
             ("Do I need an internet connection?",
-             "No account is needed and the game plays offline."),
+             "No. Moon Bakery plays offline and needs no account."),
             ("Is Moon Bakery free?",
              "Yes, Moon Bakery is free on Google Play with optional in-app purchases. Videos for a bonus are "
              "always optional."),
@@ -438,7 +437,7 @@ GAMES: list[dict] = [
     {
         "slug": "lumen-grove",
         "name": "Lumen Grove",
-        "full_name": "Lumen Grove: Idle Garden Game",
+        "full_name": "Lumen Grove: Idle Garden",
         "package": "com.fribbegames.lumengrove",
         "home_card": "lumen-grove",
         "seo_title": "Lumen Grove – Relaxing Idle Garden Game | FribbeGames",
@@ -459,8 +458,8 @@ GAMES: list[dict] = [
              "Everything you grow appears on your floating island: dancing fireflies, glowing blossoms, "
              "crystals, rippling auroras and starseeds that orbit the canopy."),
             ("Harvest and grow",
-             "Start a harvest in each grove and grow it level by level. At level 25, 50, 100 and every "
-             "milestone after that, a grove harvests twice as fast."),
+             "Start a harvest in each grove and grow it level by level. At levels 25, 50 and 100, and at "
+             "every milestone after that, a grove harvests twice as fast."),
             ("Hire spirits",
              "Each grove has its own spirit, from Mosslings and Flickers to Petalwyns. Spirits harvest for you, "
              "even while you are offline."),
@@ -564,7 +563,7 @@ GAMES: list[dict] = [
         ],
         "video": {"alt": "Sugar Swarm gameplay: candy towers popping gummy candies on a frosting road to protect a cake",
                   "duration": "PT15S"},
-        "hero_alt": "Sugar Swarm key art, a candy road with sweet towers",
+        "hero_alt": "Sugar Swarm key art, gummy candies on a frosting road heading for a cake",
         "screenshots": shots(
             ("battle", "Pop the candy swarm with sweet towers along the frosting road"),
             ("towers", "Eight sweet towers with two upgrade paths and super abilities"),
@@ -626,7 +625,7 @@ GAMES: list[dict] = [
              "Every cat has a personality and a story. Pet them, open friendship memories and choose a "
              "companion."),
             ("Follow little stories",
-             "Little stories unfold as your café grows, chapter by chapter."),
+             "Little stories unfold as your café grows, one cozy moment at a time."),
             ("Fika at your own pace",
              "Complete daily tasks, upgrade your kitchen and take a well-earned fika break. Videos are always "
              "optional."),
@@ -640,7 +639,7 @@ GAMES: list[dict] = [
         ],
         "video": {"alt": "Purrhaven gameplay: merging café treats and decorating a cozy cat café",
                   "duration": "PT15S"},
-        "hero_alt": "Purrhaven key art, a cozy café with cats",
+        "hero_alt": "Purrhaven key art, a tabby cat at a café table with coffee and a cinnamon bun",
         "screenshots": shots(
             ("merge", "Merge cozy café treats into recipes"),
             ("cafe", "Decorate your café room by room"),
@@ -694,7 +693,7 @@ GAMES: list[dict] = [
              "Collect gold nuggets, diamonds, rubies and treasure chests. Heavy rocks slow your winch, so blast "
              "the catches you do not want with dynamite."),
             ("Outsmart moving targets",
-             "From level 20 diamond moles carry gems across the mine. Rolling rocks and timed gates follow, more "
+             "From level 20, diamond moles carry gems across the mine. Rolling rocks and timed gates follow, more "
              "of them the deeper you dig."),
             ("Upgrade your mining gear",
              "Spend gold on Hook Strength, Reel Speed, Gem Value, Time Bonus and Dynamite Capacity, and build "
@@ -765,7 +764,7 @@ GAMES: list[dict] = [
         "features_intro": "Fill a few areas in a short break, or settle in and finish the whole picture.",
         "features": [
             ("Color famous paintings",
-             "Paint by number through classic masterpieces such as The Starry Night and Sunflowers."),
+             "Color classic masterpieces such as The Starry Night and Sunflowers, one number at a time."),
             ("Turn photos into coloring pages",
              "Pick a photo, choose how detailed it should be and Tintwell makes a new coloring page right on "
              "your phone. Your photos are never uploaded, and your first photos are free."),
@@ -787,7 +786,7 @@ GAMES: list[dict] = [
         ],
         "video": {"alt": "Tintwell gameplay: coloring a numbered picture by number, area by area",
                   "duration": "PT15S"},
-        "hero_alt": "Tintwell key art with a colorful picture",
+        "hero_alt": "Tintwell key art, a coloring page of a fox in a scarf",
         "screenshots": shots(
             ("paintings", "Color famous paintings like The Starry Night"),
             ("photos", "Turn your own photos into coloring pages"),
@@ -927,7 +926,8 @@ GAMES: list[dict] = [
              "Every 8 hours some goods sell for up to x5. Sell raw ore now, or keep it for crafted goods that "
              "pay better."),
             ("Recruit a harbor crew",
-             "Every recruit is a surprise, and promoting managers earns more stars."),
+             "Recruit managers to run your routes. Every recruit is a surprise, and promoting them earns more "
+             "stars."),
             ("Set sail, come back stronger",
              "Head for new waters and earn Fire Pearls that build up your harbor for good: forge, shipyard, "
              "lighthouse and more."),
@@ -941,7 +941,7 @@ GAMES: list[dict] = [
         ],
         "video": None,
         "phone_alt": "Cinderquay gameplay: cargo boats sailing between smoking volcanic islands and the harbor",
-        "hero_alt": "Cinderquay key art, a harbor among volcano islands",
+        "hero_alt": "Cinderquay key art, a smoking volcano island with cargo boats",
         "screenshots": shots(
             ("volcano-islands", "Mine a sea of volcano islands with cargo boats"),
             ("bottleneck", "Fix every bottleneck: mine faster, carry more, sail quicker"),
@@ -968,8 +968,8 @@ GAMES: list[dict] = [
              "Every 8 hours the market shifts and some goods sell for up to x5, so it can pay to keep goods "
              "until the tide turns."),
             ("Is Cinderquay free?",
-             "Yes, Cinderquay is free on Google Play. Now and then a bubble floats by with coins or Anchor "
-             "Tokens, and you only tap it if you want to."),
+             "Yes, Cinderquay is free on Google Play, with optional in-app purchases. Rewarded videos are "
+             "always optional."),
         ],
         "cta": "Set up your harbor",
         "related": ["delvenomics", "orbit-station", "gold-rush"],
@@ -1102,7 +1102,7 @@ GAMES: list[dict] = [
         ],
         "video": None,
         "phone_alt": "WeatherBlend app: the average forecast for Stockholm from five weather sources",
-        "hero_alt": "WeatherBlend artwork with a weather cloud",
+        "hero_alt": "WeatherBlend artwork, a cloud in front of a glowing moon",
         "screenshots": shots(
             ("blend", "Many forecasts, one clear view: the average from several weather sources"),
             ("compare", "See where forecasts differ on one chart"),
@@ -1114,7 +1114,7 @@ GAMES: list[dict] = [
             ("Type", "Weather forecast app"), ("Platform", "Android 8+ (Google Play)"),
             ("Price", "Free, no in-app purchases"), ("Ads", "Small banner ads, after consent where required"),
             ("Account", "None needed"), ("Location", "Optional"),
-            ("Languages", "English, Swedish, German, French, Russian, Danish, Norwegian, Finnish"),
+            ("Languages", "English, Swedish, German, French, Russian, Danish, Norwegian Bokmål, Finnish"),
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
