@@ -97,7 +97,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     h = header()
     h.save(OUT / "header_4096x2304.png", optimize=True)
-    h.save(OUT / "header_4096x2304.jpg", quality=90, optimize=True)
+    h.save(OUT / "header_4096x2304.jpg", quality=72, optimize=True, progressive=True)  # Play limit: 1 MB
     icon().save(OUT / "icon_512.png", optimize=True)
     h.resize((1024, 576), Image.LANCZOS).save(OUT / "preview_header.jpg", quality=88)
     print("wrote", OUT)
