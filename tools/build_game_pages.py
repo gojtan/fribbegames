@@ -24,7 +24,7 @@ from guide_data import GUIDES  # noqa: E402
 
 SITE = "https://fribbegames.se"
 TODAY = "2026-12-15"
-PLAY_DEV = "https://play.google.com/store/apps/developer?id=Fribbe"
+PLAY_DEV = "https://play.google.com/store/apps/dev?id=8385019730974479116"
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
 STATIC_PAGES = [
