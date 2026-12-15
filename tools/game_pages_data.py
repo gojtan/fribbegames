@@ -238,7 +238,7 @@ GAMES: list[dict] = [
             ("Refine", "Use fewer belts to reach the three-star target."),
         ],
         "video": {"alt": "Cratewhirl gameplay: drawing conveyor belts so colored crates reach the matching trucks",
-                  "duration": "PT9S"},
+                  "duration": "PT13S"},
         "hero_alt": "Cratewhirl key art with colorful parcels on conveyor belts",
         "screenshots": shots(
             ("routes", "Draw the belts and move the crates to the matching trucks"),
