@@ -137,3 +137,19 @@ document.querySelectorAll('[data-stat-kind]').forEach((stat) => {
   const count = document.querySelectorAll(`.game[data-kind="${stat.dataset.statKind}"]`).length;
   if (count) stat.textContent = count;
 });
+
+// Game pages: screenshot arrows and a still trailer for reduced motion.
+document.querySelectorAll('.gp-arrow').forEach((arrow) => {
+  arrow.addEventListener('click', () => {
+    const strip = arrow.closest('.gp-band').querySelector('.gp-shots');
+    strip.scrollBy({ left: Number(arrow.dataset.dir) * strip.clientWidth * 0.8, behavior: 'smooth' });
+  });
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.gp-phone video').forEach((video) => {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.controls = true;
+  });
+}
