@@ -1700,3 +1700,47 @@ form .btn {
 .game h3 a:hover {
   color:var(--accent)
 }
+
+@media(min-width:951px) {
+  .gp-hero-grid--wide {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)
+  }
+}
+
+.gp-phone--wide {
+  width:min(540px,100%);
+  aspect-ratio:16/9;
+  transform:rotate(-1.5deg)
+}
+
+.gp-phone img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:27px
+}
+
+.gp-shots--wide li {
+  flex-basis:440px
+}
+
+@media(max-width:950px) {
+  .gp-phone--wide {
+    width:min(540px,100%)
+  }
+}
+
+@media(max-width:700px) {
+  .gp-phone--wide {
+    border-width:6px;
+    border-radius:22px
+  }
+  .gp-phone--wide video,
+  .gp-phone--wide img {
+    border-radius:16px
+  }
+  .gp-shots--wide li {
+    flex-basis:88%
+  }
+}

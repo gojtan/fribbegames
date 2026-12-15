@@ -1,0 +1,1138 @@
+"""Content for the game landing pages, one dict per title. Built by build_game_pages.py.
+
+Text follows each game's own Play listing (assets/branding/store_listing.md in the game project), so the
+site and the store use the same keywords. One main keyword phrase per page sits in the SEO title, the
+meta description, the kicker and a few times in the body. Never reuse a sentence between games.
+
+Fields: slug, name, full_name, package, home_card (id of the card on index.html), kind ("game" or "app"),
+seo_title (<= ~60 chars), meta_description (<= ~155 chars), kicker, tagline, intro, genres, accent, glow,
+orientation ("portrait"/"landscape"), video (or None: the phone shows phone.webp), features, loop_title,
+loop, facts, faq, screenshots, cta, related (slugs).
+"""
+
+FREE_IAP = "Free, optional in-app purchases"
+REWARDED = "Optional rewarded ads only, no forced ads"
+
+
+def shots(*pairs: tuple[str, str]) -> list[tuple[str, str]]:
+    return [(f"{name}.webp", alt) for name, alt in pairs]
+
+
+GAMES: list[dict] = [
+    {
+        "slug": "delvenomics",
+        "name": "Delvenomics",
+        "full_name": "Delvenomics: Idle Dungeons",
+        "package": "com.delvenomics.idledungeons",
+        "home_card": "delvenomics",
+        "seo_title": "Delvenomics – Idle Dungeon Tycoon for Android | FribbeGames",
+        "meta_description": (
+            "Build a dungeon empire in Delvenomics, an idle dungeon tycoon for Android. "
+            "Send heroes on expeditions, hire managers, beat bosses and earn gold offline."),
+        "kicker": "Idle dungeon tycoon · Android",
+        "tagline": "Grow one rat-infested cellar into an empire of 19 dungeons that earns gold while you sleep.",
+        "intro": (
+            "Delvenomics is an idle dungeon game where every tap grows your business. Send heroes on "
+            "expeditions, level up your dungeons, hire managers to automate the work and watch the gold "
+            "climb. Then prestige for Soul Coins and do it all again, faster and bigger."),
+        "genres": ["Idle", "Tycoon", "Management", "Incremental"],
+        "accent": "#f2c15b", "glow": "#4b3bb8",
+        "features_intro": "Short sessions or long ones, both work. Here is what keeps the gold coming.",
+        "features": [
+            ("19 dungeons to discover",
+             "From the Rat Cellar and the Haunted Library to the Dragon Keep, the Skyship Harbor and the "
+             "Primordial Core. Every dungeon has its own hero and its own animated scene, and the deepest "
+             "ones only open after several prestiges."),
+            ("Level up to 1,000",
+             "Push every dungeon up to level 1,000. Speed milestones make expeditions faster and faster, and "
+             "x1, x10, x50 and Max buttons turn big upgrades into a single tap."),
+            ("Hire managers, earn while away",
+             "Managers keep every expedition running on its own. Close the game and come back to a pile of "
+             "offline gold and a short report of what your dungeon empire earned."),
+            ("Defeat dungeon bosses",
+             "Every dungeon hides a boss, from the Rat King to the First Flame. Beat them at Bronze, Silver, "
+             "Gold and Diamond rank to fill your Trophy Hall and earn permanent loot bonuses."),
+            ("Prestige that always counts",
+             "Reset your world for Soul Coins based on all the gold you have ever earned, so every run makes "
+             "the next one stronger. Keep the coins for income or spend them on permanent Soul Talents."),
+            ("Guild Hall and weekend events",
+             "Complete daily contracts, invest in guild research and send dispatch teams for supply drops. "
+             "Every weekend a fresh event world opens, and Blitz runs race against the clock."),
+        ],
+        "loop_title": "The idle loop",
+        "loop": [
+            ("Send", "Send heroes into a dungeon and collect the gold they bring back."),
+            ("Upgrade", "Level dungeons up and hit speed milestones for faster runs."),
+            ("Automate", "Hire a manager so the dungeon runs while you are away."),
+            ("Prestige", "Reset for Soul Coins and start the next run stronger."),
+        ],
+        "video": {"alt": "Delvenomics gameplay: scrolling through dungeons with managers, levels and growing gold income",
+                  "duration": "PT17S"},
+        "hero_alt": "Delvenomics: Idle Dungeons key art, a golden treasure chest under a glowing dungeon arch",
+        "screenshots": shots(
+            ("empire", "Build a dungeon empire: the dungeon list with gold income and upgrades"),
+            ("dungeons", "19 dungeons to discover, such as the Dragon Keep, Stormspire and Clockwork Sanctum"),
+            ("levels", "Level up to 1,000 with speed milestones in the Rat Cellar and Goblin Tunnels"),
+            ("bosses", "Defeat dungeon bosses like the Drowned Oracle for Bronze to Diamond trophies"),
+            ("prestige", "Soul Coin prestige that grows with all the gold you have earned"),
+            ("guild", "The Guild Hall with daily contracts, research, milestones and dispatch teams"),
+            ("events", "Weekend events and Blitz expeditions with their own rewards"),
+            ("offline", "Offline earnings: the welcome back report after time away"),
+        ),
+        "facts": [
+            ("Genre", "Idle dungeon tycoon"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Offline earnings", "Yes, managers keep working"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Is Delvenomics free to play?",
+             "Yes. Delvenomics is free on Google Play. Optional in-app purchases offer Credits and time-saving "
+             "upgrades, and optional rewarded ads give extra Credits or a short loot boost. There are no forced "
+             "ads between screens."),
+            ("Do I earn gold while the game is closed?",
+             "Yes. Once a dungeon has a manager it keeps running while you are away. When you come back you "
+             "collect your offline gold and see a short report of what your dungeon empire earned."),
+            ("How does prestige work in Delvenomics?",
+             "When you reset your world you earn Soul Coins based on all the gold you have ever earned. Keep "
+             "them for a permanent income bonus or spend them on Soul Talents. Every prestige makes the next "
+             "run faster, and new dungeons open after several prestiges."),
+            ("How many dungeons are there?",
+             "There are 19 dungeons, each with its own hero, animated scene and boss. Dungeons level up to "
+             "level 1,000."),
+            ("Can I move my progress to a new phone?",
+             "Yes. Tap Save to cloud before you switch phones, then Load from cloud on the new device. The "
+             "backup uses Google Play Games and is only made when you ask for it."),
+            ("Which devices can play Delvenomics?",
+             "Delvenomics is made for Android phones and is available on Google Play."),
+        ],
+        "cta": "Start your dungeon empire",
+        "related": ["oathdelver", "cinderquay", "moon-bakery"],
+    },
+    {
+        "slug": "oathdelver",
+        "name": "Oathdelver",
+        "full_name": "Oathdelver: Idle RPG",
+        "package": "com.delvenomics.delvebound",
+        "home_card": "delvebound",
+        "seo_title": "Oathdelver – Idle RPG with Auto-Battle Bosses | FribbeGames",
+        "meta_description": (
+            "Oathdelver is an idle RPG for Android with auto-battle combat. Pick a class, loot and forge gear, "
+            "beat bosses in eight regions and progress offline."),
+        "kicker": "Idle RPG · Auto-battle · Android",
+        "tagline": "Your hero does the fighting. You choose the build that pushes them deeper.",
+        "intro": (
+            "Oathdelver is an idle RPG with automatic combat, class progression and dungeon challenges. Choose "
+            "a sword, a bow or magic, collect weapons, armor and rings, and shape a build that can take down "
+            "the boss waiting at the end of every region."),
+        "genres": ["Idle RPG", "Auto-battle", "Loot", "Dark fantasy"],
+        "accent": "#e6b866", "glow": "#2f5f86",
+        "features_intro": "An auto-battler where the choices are yours: class, gear, talents and where to go next.",
+        "features": [
+            ("Choose your class",
+             "Fight up close with a sword, strike from a distance with a bow or unleash magic. Grow your class "
+             "through talents and skills, then pick a specialization that shapes the whole build."),
+            ("Eight regions, eight bosses",
+             "Ember mines, haunted crypts, glowing mushroom groves, frozen hollows, starlit canopies and a "
+             "fallen citadel. Every region has its own monsters and a boss with special abilities."),
+            ("Loot and forge your gear",
+             "Weapons, armor and rings drop in battle. Compare them, upgrade your favorites and reroll the "
+             "bonuses that suit your hero, then make it stronger in the Forge."),
+            ("Dungeons and a weekly trial",
+             "Dedicated dungeons feed skill and mount progression, and a weekly trial with changing rules "
+             "tests your build floor by floor."),
+            ("Mounts and a bestiary",
+             "Unlock mounts whose automatic abilities fight beside your hero, and fill the bestiary for "
+             "permanent bonuses as you defeat new monsters."),
+            ("Progress while away",
+             "Your hero keeps gathering gold and materials while you are offline. Come back, upgrade and "
+             "carry on the journey."),
+        ],
+        "loop_title": "How a run plays",
+        "loop": [
+            ("Fight", "Your hero battles waves of enemies on their own."),
+            ("Loot", "Pick up gear and compare it with what you wear."),
+            ("Build", "Spend talents, train and forge to grow stronger."),
+            ("Push", "Take on the region boss and open the next area."),
+        ],
+        "video": {"alt": "Oathdelver gameplay: a hero auto-battling through crypts, groves and frozen regions",
+                  "duration": "PT16S"},
+        "hero_alt": "Oathdelver key art, a dark fantasy dungeon",
+        "screenshots": shots(
+            ("battle", "Auto-battle epic bosses: a hero fighting a boss with big damage numbers"),
+            ("regions", "Eight regions to conquer, each with its own monsters and boss"),
+            ("build", "Shape your build with class talents and specializations"),
+            ("gear", "Loot and forge epic gear: weapons, armor and rings with bonuses"),
+            ("dungeons", "Conquer dungeons with skill, mount and weekly challenges"),
+            ("mounts", "Ride with loyal mounts that have their own abilities"),
+            ("idle", "Progress while away: the hero keeps gathering gold offline"),
+        ),
+        "facts": [
+            ("Genre", "Idle RPG, auto-battle"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Classes", "Sword, bow and magic"),
+            ("Offline progress", "Yes, gold and materials"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Is Oathdelver an idle game?",
+             "Yes. Combat is automatic, so your hero fights on their own. You decide the upgrades: gear, "
+             "talents, training and which boss to take on next. Progress also continues while you are offline."),
+            ("Which classes can I play?",
+             "You can fight with a sword, a bow or magic. Each class grows through talents and skills and can "
+             "pick a specialization."),
+            ("Is Oathdelver free?",
+             "Yes, Oathdelver is free on Google Play. It has optional in-app purchases and optional rewarded "
+             "videos. Ads are never forced on you."),
+            ("How many regions and bosses are there?",
+             "There are eight regions, from ember mines to a fallen citadel, and each one ends with a boss that "
+             "has its own special abilities."),
+            ("Can I continue on a new phone?",
+             "Yes. Back up your progress to the cloud with Google Play Games, then restore it on the new phone."),
+        ],
+        "cta": "Begin your oath",
+        "related": ["delvenomics", "boltglide", "sugar-swarm"],
+    },
+    {
+        "slug": "cratewhirl",
+        "name": "CrateWhirl",
+        "full_name": "CrateWhirl: Belt Logic Puzzle",
+        "package": "com.delvenomics.conveyorchaos",
+        "home_card": "conveyor",
+        "seo_title": "CrateWhirl – Conveyor Belt Logic Puzzle Game | FribbeGames",
+        "meta_description": (
+            "CrateWhirl is a conveyor belt logic puzzle for Android. Draw belts, route every parcel to its "
+            "truck and solve 180 clever shifts with as few belts as you can."),
+        "kicker": "Conveyor belt logic puzzle · Android",
+        "tagline": "A little planning, a lot of parcel chaos. Draw the belts and get every crate home.",
+        "intro": (
+            "CrateWhirl is a logic puzzle about conveyor belts. Every parcel needs a route to the truck of its "
+            "color, and you draw the belts that take it there. Sorters, gates, stamps and one-way belts turn "
+            "simple routes into clever puzzles, and the fewer belts you use, the more stars you earn."),
+        "genres": ["Logic puzzle", "Routing", "Planning", "Brain teaser"],
+        "accent": "#ffbd72", "glow": "#2c6f86",
+        "features_intro": "Easy to start, hard to perfect. Every shift is a small routing puzzle.",
+        "features": [
+            ("Draw the belts, move the crates",
+             "Plan a conveyor route for every parcel and press start. Watch the crates roll, split and turn, "
+             "and fix the route when one ends up at the wrong truck."),
+            ("180 clever shifts",
+             "Sorters split colors, gates open and close, stamps change parcels on the way and one-way belts "
+             "keep traffic moving. Each new piece adds a fresh kind of logic puzzle."),
+            ("Fewer belts, more stars",
+             "Every shift has a three-star target. Solve it first, then come back and find the tidy route that "
+             "uses fewer belts."),
+            ("18 districts to deliver",
+             "Travel from the Garage District to the Signal Gardens, meet the neighbors and read their letters "
+             "and thank-you notes along the way."),
+            ("A new puzzle every day",
+             "Daily routes, repair shifts and rush hour bring something new to solve, even after the campaign."),
+            ("Grow your depot",
+             "Spend the coins you earn on six landmarks for your depot and make it your own with decorations, "
+             "themes and parcel styles."),
+        ],
+        "loop_title": "How a shift plays",
+        "loop": [
+            ("Read", "Look at the parcels, the trucks and the pieces you have."),
+            ("Draw", "Lay belts, sorters and gates to build a route."),
+            ("Run", "Start the delivery and watch every crate roll."),
+            ("Refine", "Use fewer belts to reach the three-star target."),
+        ],
+        "video": {"alt": "CrateWhirl gameplay: drawing conveyor belts so colored crates reach the matching trucks",
+                  "duration": "PT9S"},
+        "hero_alt": "CrateWhirl key art with colorful parcels on conveyor belts",
+        "screenshots": shots(
+            ("routes", "Draw the belts and move the crates to the matching trucks"),
+            ("puzzles", "180 clever shifts with sorters, gates, stamps and one-way belts"),
+            ("stars", "Fewer belts, more stars: beat the three-star target on every shift"),
+            ("depot", "Grow your own depot with six landmarks built from earned coins"),
+            ("neighbors", "Meet the neighbors with letters, stories and thank-you gifts"),
+            ("journey", "18 districts to deliver, from the Garage District to the Signal Gardens"),
+            ("modes", "A new puzzle every day: daily routes, repair shifts and rush hour"),
+            ("style", "Make it yours with decorations, themes and parcel styles"),
+        ),
+        "facts": [
+            ("Genre", "Conveyor belt logic puzzle"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Puzzles", "180 shifts in 18 districts"),
+            ("Daily content", "Daily routes, repair shifts, rush hour"), ("Language", "English"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("What kind of game is CrateWhirl?",
+             "CrateWhirl is a logic puzzle game. You draw conveyor belts so every parcel reaches the truck of "
+             "its color, using sorters, gates, stamps and one-way belts to solve each shift."),
+            ("How many levels are there?",
+             "There are 180 shifts across 18 districts, plus daily routes, repair shifts and rush hour puzzles."),
+            ("How do I get three stars?",
+             "Every shift has a target for how many belts you use. Deliver every parcel with as few belts as "
+             "the target, or fewer, to earn all three stars."),
+            ("Is CrateWhirl free?",
+             "Yes, CrateWhirl is free on Google Play, with optional in-app purchases and optional rewarded "
+             "videos. Ads are never forced between puzzles."),
+        ],
+        "cta": "Start your first delivery",
+        "related": ["rune-razzle", "tintwell", "purrhaven"],
+    },
+    {
+        "slug": "rune-razzle",
+        "name": "RuneRazzle",
+        "full_name": "RuneRazzle: Match 3 Puzzle",
+        "package": "com.fribbegames.runecascade",
+        "home_card": "runerazzle",
+        "seo_title": "RuneRazzle – Relaxing Match 3 Puzzle Game | FribbeGames",
+        "meta_description": (
+            "RuneRazzle is a cozy match 3 puzzle for Android with 1000 levels. Swap glowing runes, set off "
+            "cascades and play at your own pace with no timers."),
+        "kicker": "Relaxing match 3 puzzle · Android",
+        "tagline": "One swap, a chain of sparkling runes and that just-one-more-level feeling.",
+        "intro": (
+            "RuneRazzle is a cozy match 3 puzzle adventure with 1000 handcrafted levels. Swap glowing runes, "
+            "set off cascades that keep on falling and travel across floating ruins at your own pace. No "
+            "timers, no pressure and no forced ads."),
+        "genres": ["Match 3", "Puzzle", "Relaxing", "Casual"],
+        "accent": "#d2a6ff", "glow": "#6b3fd4",
+        "features_intro": "Think as long as you like. Every level is a fresh little puzzle.",
+        "features": [
+            ("Swap, match, cascade",
+             "Line up three runes and watch them shatter. New runes tumble into place, matches chain into "
+             "combos and one clever move can clear half the board."),
+            ("Make your own magic",
+             "Match four for a lightning rune that clears a row or column. Match five, or make an L or T shape, "
+             "for a nova that blasts everything around it. Swap two specials together for a bigger show."),
+            ("1000 levels, four worlds",
+             "Sky ruins, wildwood shrines, prism caverns and an ember workshop. Collect runes, crack ice, break "
+             "chains and stone, wake altars, free key runes and guide golden relics to the bottom."),
+            ("Charge your Rune Burst",
+             "Every rune you clear charges your Rune Burst. When it is full you choose where it lands and blast "
+             "open the trickiest corner of the board."),
+            ("Chests and a free daily hammer",
+             "Open a journey chest every few levels, claim a free rune hammer every day and bring a starting "
+             "boost into a tough puzzle."),
+            ("Weekly Trail and leaderboard",
+             "A new three-stage Weekly Trail arrives every Monday with its own reward chest. Unlock achievements "
+             "and climb the Google Play Games leaderboard."),
+        ],
+        "loop_title": "How a level plays",
+        "loop": [
+            ("Swap", "Swap two neighboring runes to make a match."),
+            ("Chain", "Let new runes fall and chain into cascades."),
+            ("Combine", "Build lightning and nova runes, then swap them together."),
+            ("Burst", "Aim your charged Rune Burst where the goal is hardest."),
+        ],
+        "video": None,
+        "phone_alt": "RuneRazzle gameplay: a match 3 board of glowing runes in a sky ruin level",
+        "hero_alt": "RuneRazzle board of glowing runes",
+        "screenshots": shots(
+            ("cascade", "Swap, match, cascade: one move sets off a chain reaction of runes"),
+            ("specials", "Make your own magic with lightning, nova and combo runes"),
+            ("levels", "1000 magical levels across four worlds of floating ruins"),
+            ("goals", "Clever little puzzles with relics, ice, chains and stone"),
+            ("burst", "Charge your Rune Burst and pick where it lands"),
+            ("chests", "Free chests and boosts, plus a free rune hammer every day"),
+            ("relax", "No timers, no stress and no forced ads"),
+        ),
+        "facts": [
+            ("Genre", "Match 3 puzzle"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Levels", "1000 in four worlds"),
+            ("Timers", "None, play at your own pace"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does RuneRazzle have timers?",
+             "No. There are no timers, so you can think about every move as long as you like. An unfinished "
+             "level waits right where you left it."),
+            ("How many levels does RuneRazzle have?",
+             "There are 1000 handcrafted levels across four worlds: sky ruins, wildwood shrines, prism caverns "
+             "and an ember workshop."),
+            ("How do I make special runes?",
+             "Match four in a row for a lightning rune. Match five, or an L or T shape, for a nova. Swap two "
+             "special runes together for an even bigger effect."),
+            ("Is RuneRazzle free?",
+             "Yes. RuneRazzle is free on Google Play. Watching a video for a bonus is always your choice, and "
+             "optional in-app purchases are available."),
+            ("Can I move my progress to a new phone?",
+             "Yes. Back up to the cloud with Google Play Games and continue on your new phone."),
+        ],
+        "cta": "Make your first cascade",
+        "related": ["cratewhirl", "tintwell", "purrhaven"],
+    },
+    {
+        "slug": "moon-bakery",
+        "name": "Moon Bakery",
+        "full_name": "Moon Bakery: Idle Cookie Game",
+        "package": "com.fribbegames.moonbakery",
+        "home_card": "moon-bakery",
+        "seo_title": "Moon Bakery – Idle Cookie Clicker Game | FribbeGames",
+        "meta_description": (
+            "Moon Bakery is a cozy idle cookie game for Android. Tap the Moon Oven, hire Space Mice, catch "
+            "golden comets and bake across the galaxy, even offline."),
+        "kicker": "Idle cookie clicker · Android",
+        "tagline": "You are a cheerful moon with an oven in its belly, and the galaxy is hungry for star cookies.",
+        "intro": (
+            "Moon Bakery is a relaxing idle clicker. Tap the Moon Oven to bake, hire Space Mice to knead the "
+            "dough and grow your idle bakery from a handful of cookies to a Cookie Singularity that bakes "
+            "every cookie, everywhere, all at once."),
+        "genres": ["Idle", "Clicker", "Tycoon", "Cozy"],
+        "accent": "#ffd36b", "glow": "#7a3fc8",
+        "features_intro": "Play in short bursts or for hours. Every cookie brings the next building closer.",
+        "features": [
+            ("Tap, combo, bake",
+             "Tap fast to fill the combo bar and bake up to 3x more cookies per tap. Upgrade your Rolling Pin "
+             "to make every tap count."),
+            ("A galaxy-sized bakery",
+             "Unlock 12 cosmic buildings, from Space Mice and Robo Bakers to a Sun Forge, a Star Whale and the "
+             "Big Bang Oven. Everything you build appears around your moon."),
+            ("Catch golden comets",
+             "Keep an eye on the sky. A Golden Comet can start a Frenzy, a Click Storm or drop a big lucky "
+             "cookie bonus."),
+            ("Help hungry aliens",
+             "Zib, Glorp, Lady Lumen and friends drop by with quick orders. Finish them before the timer runs "
+             "out for a big reward."),
+            ("Recipes and the Star Map",
+             "Research 31 treats in the Recipe Lab and complete 20 constellations on the Star Map. Every one is "
+             "a bonus that stays forever."),
+            ("Go supernova",
+             "Blow up your bakery for Stardust that boosts production, or spend it on perks like Auto Baker, "
+             "Lucky Stars and Comet Magnet."),
+        ],
+        "loop_title": "The baking loop",
+        "loop": [
+            ("Tap", "Tap the Moon Oven and keep the combo going."),
+            ("Build", "Buy bakers and buildings that bake on their own."),
+            ("Boost", "Catch comets, finish alien orders and research recipes."),
+            ("Supernova", "Reset for Stardust and bake faster next time."),
+        ],
+        "video": {"alt": "Moon Bakery gameplay: tapping the smiling Moon Oven as cookies and buildings grow",
+                  "duration": "PT15S"},
+        "hero_alt": "Moon Bakery key art, a smiling moon with an oven in its belly",
+        "screenshots": shots(
+            ("tap", "Tap, combo, bake: fill the combo bar for up to 3x cookies per tap"),
+            ("galaxy", "Bake across the galaxy with 12 cosmic buildings around your moon"),
+            ("comets", "Catch golden comets for Frenzy and Click Storm boosts"),
+            ("aliens", "Help hungry aliens with quick orders for big rewards"),
+            ("lab", "Invent new recipes in the Recipe Lab for permanent bonuses"),
+            ("supernova", "Go supernova and start over stronger with Stardust"),
+            ("style", "Dress up your moon with new looks from weekly events"),
+        ),
+        "facts": [
+            ("Genre", "Idle cookie clicker"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Offline baking", "Up to 8 hours, longer with perks"), ("Account", "None needed, plays offline"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does Moon Bakery bake while I am away?",
+             "Yes. Your bakers keep working for up to 8 hours while you are offline, and longer with the right "
+             "perks and recipes."),
+            ("What is Supernova in Moon Bakery?",
+             "Supernova resets your bakery and turns it into Stardust. Every Stardust boosts production, or you "
+             "can spend it on perks like Auto Baker, Lucky Stars and Comet Magnet."),
+            ("Do I need an internet connection?",
+             "No account is needed and the game plays offline."),
+            ("Is Moon Bakery free?",
+             "Yes, Moon Bakery is free on Google Play with optional in-app purchases. Videos for a bonus are "
+             "always optional."),
+        ],
+        "cta": "Fire up the Moon Oven",
+        "related": ["lumen-grove", "orbit-station", "delvenomics"],
+    },
+    {
+        "slug": "lumen-grove",
+        "name": "Lumen Grove",
+        "full_name": "Lumen Grove: Idle Garden Game",
+        "package": "com.fribbegames.lumengrove",
+        "home_card": "lumen-grove",
+        "seo_title": "Lumen Grove – Relaxing Idle Garden Game | FribbeGames",
+        "meta_description": (
+            "Lumen Grove is a calm idle garden game for Android. Harvest light from glowing groves, hire "
+            "spirits, send them on journeys and grow a shining floating island."),
+        "kicker": "Relaxing idle garden game · Android",
+        "tagline": "A calm, glowing garden floating in the night sky that keeps growing while you rest.",
+        "intro": (
+            "Lumen Grove is a relaxing idle garden game. Harvest light from glowing moss, firefly hollows and "
+            "moonpetal meadows, hire gentle spirits to tend your groves and watch a single little tree grow "
+            "into a shining world of aurora, crystals and orbiting stars."),
+        "genres": ["Idle", "Garden", "Relaxing", "Cozy"],
+        "accent": "#9df0d4", "glow": "#2a7c90",
+        "features_intro": "A garden game you can play in short bursts or leave to grow on its own.",
+        "features": [
+            ("A garden that grows with you",
+             "Everything you grow appears on your floating island: dancing fireflies, glowing blossoms, "
+             "crystals, rippling auroras and starseeds that orbit the canopy."),
+            ("Harvest and grow",
+             "Start a harvest in each grove and grow it level by level. At level 25, 50, 100 and every "
+             "milestone after that, a grove harvests twice as fast."),
+            ("Hire spirits",
+             "Each grove has its own spirit, from Mosslings and Flickers to Petalwyns. Spirits harvest for you, "
+             "even while you are offline."),
+            ("Send spirits on journeys",
+             "Send spirits to the Moonwell, the Prism Caverns or the Silent Nebula, and watch them come home "
+             "with lumen, Starshards and rare Dawn Seeds."),
+            ("Eclipse and the Dawn Path",
+             "Let the grove fade into darkness and bloom again stronger. Every Dawn Seed adds lumen forever, "
+             "and the Dawn Path opens new groves, relics and styles."),
+            ("Weekend festivals",
+             "Every weekend brings a festival such as the Starfall Festival or Aurora Nights, with event "
+             "points and a track of rewards."),
+        ],
+        "loop_title": "The garden loop",
+        "loop": [
+            ("Harvest", "Start a harvest in a grove and collect the lumen."),
+            ("Grow", "Level groves up and reach the speed milestones."),
+            ("Hire", "Give each grove a spirit that harvests for you."),
+            ("Eclipse", "Let the grove fade and bloom again stronger."),
+        ],
+        "video": {"alt": "Lumen Grove gameplay: a glowing tree on a floating island under an aurora, and its groves",
+                  "duration": "PT16S"},
+        "hero_alt": "Lumen Grove key art, a glowing tree on a floating island at night",
+        "screenshots": shots(
+            ("garden", "Grow a glowing night garden on a floating island"),
+            ("spirits", "Hire spirits to harvest your groves, even while you are away"),
+            ("journeys", "Send spirits on journeys for Starshards and Dawn Seeds"),
+            ("stars", "Light up your constellation with research in the Observatory"),
+            ("festivals", "Weekend festivals with event points and rewards"),
+            ("eclipse", "Bloom again stronger after an eclipse with Dawn Seeds"),
+            ("style", "Dress up your tree with 17 tree and sky styles"),
+        ),
+        "facts": [
+            ("Genre", "Idle garden game"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Offline progress", "Up to 8 hours, longer with research"), ("Account", "None needed, plays offline"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does my garden grow while I am offline?",
+             "Yes. Spirits keep harvesting while you are away, for up to 8 hours and longer with research and "
+             "relics."),
+            ("What is an Eclipse in Lumen Grove?",
+             "An Eclipse lets the grove fade into darkness so it can bloom again stronger. You earn Dawn Seeds "
+             "that each add lumen forever and open the Dawn Path."),
+            ("Is Lumen Grove relaxing?",
+             "Yes. It is a calm idle garden game with a dreamy soundtrack. Play in short bursts or let it grow "
+             "on its own."),
+            ("Is Lumen Grove free?",
+             "Yes, Lumen Grove is free on Google Play, with optional in-app purchases and optional videos."),
+        ],
+        "cta": "Light the first moss",
+        "related": ["moon-bakery", "tintwell", "orbit-station"],
+    },
+    {
+        "slug": "sugar-swarm",
+        "name": "Sugar Swarm",
+        "full_name": "Sugar Swarm: Candy Defense",
+        "package": "com.fribbegames.sugarswarm",
+        "home_card": "sugar-swarm",
+        "seo_title": "Sugar Swarm – Candy Tower Defense Game | FribbeGames",
+        "meta_description": (
+            "Sugar Swarm is a colorful candy tower defense game for Android. Build sweet towers, pop the gummy "
+            "swarm and beat a boss in each of 10 candy worlds."),
+        "kicker": "Candy tower defense · Android",
+        "tagline": "The candy swarm is coming for your cake, and only your kitchen machines stand in the way.",
+        "intro": (
+            "Sugar Swarm is a cozy, colorful tower defense game. Gummy candies roll down a winding frosting "
+            "road, and you place towers anywhere off the road, upgrade them and pop the swarm layer by layer "
+            "before it reaches the most delicious cake in the land."),
+        "genres": ["Tower defense", "Strategy", "Casual", "Offline"],
+        "accent": "#ff92c4", "glow": "#b44a82",
+        "orientation": "landscape",
+        "features_intro": "Classic round-based tower defense, made for touch and full of candy.",
+        "features": [
+            ("Pop, split and splat",
+             "Every hit pops a layer off a candy. Big candies split into smaller ones, chocolate shells make "
+             "sprinkles bounce off, and fizzy, frosted and sticky candies each need their own plan."),
+            ("Eight sweet towers",
+             "Every tower has two upgrade paths and a crown at the top tier that unlocks a super ability. Only "
+             "one path can reach the top, so choose wisely."),
+            ("100 levels, 10 candy worlds",
+             "Travel from Sweet Meadows to the far end of the candy map. Earn up to three stars on every level, "
+             "then replay it on Hard for a pink star."),
+            ("A boss in every world",
+             "King Gumball calls in help, Choco Brute hides in fresh chocolate and Fizz Titan dashes for your "
+             "cake. Every world ends with a giant boss."),
+            ("Grow stronger every run",
+             "Win or lose, every run earns gold for the talent tree: fire faster, start with more coins, get "
+             "extra lives and unlock new towers."),
+            ("Endless mode and daily challenge",
+             "See how long your cake survives against bigger and faster waves, compare scores on the global "
+             "leaderboard and play a new daily map with a twist."),
+        ],
+        "loop_title": "How a level plays",
+        "loop": [
+            ("Place", "Put towers anywhere off the frosting road."),
+            ("Pop", "Pop candies layer by layer as the waves roll in."),
+            ("Upgrade", "Pick an upgrade path and aim for the crown tier."),
+            ("Grow", "Spend gold in the talent tree for the next run."),
+        ],
+        "video": {"alt": "Sugar Swarm gameplay: candy towers popping gummy candies on a frosting road to protect a cake",
+                  "duration": "PT15S"},
+        "hero_alt": "Sugar Swarm key art, a candy road with sweet towers",
+        "screenshots": shots(
+            ("battle", "Pop the candy swarm with sweet towers along the frosting road"),
+            ("towers", "Eight sweet towers with two upgrade paths and super abilities"),
+            ("boss", "Beat a boss in every world, like Choco Brute"),
+            ("worlds", "100 levels across 10 candy worlds with stars to earn"),
+            ("endless", "Endless mode: how far can you go?"),
+            ("talents", "Grow stronger every run in the talent tree"),
+            ("skins", "Collect tower skins and road styles"),
+            ("victory", "Sweet victory with three stars"),
+        ),
+        "facts": [
+            ("Genre", "Candy tower defense"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Levels", "100 in 10 candy worlds"),
+            ("Modes", "Campaign, Hard, Endless, Daily"), ("Offline", "Yes, plays offline"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("How many levels does Sugar Swarm have?",
+             "There are 100 campaign levels across 10 candy worlds, each with a boss. Every level can be "
+             "replayed on Hard, and Endless mode and a daily challenge add more."),
+            ("Can I play Sugar Swarm offline?",
+             "Yes. Sugar Swarm plays offline. Ads only appear when you choose to watch one for a bonus."),
+            ("Do tower skins make towers stronger?",
+             "No. Skins and road styles only change the look, never the power."),
+            ("Is Sugar Swarm free?",
+             "Yes, Sugar Swarm is free on Google Play, with optional in-app purchases."),
+        ],
+        "cta": "Defend the cake",
+        "related": ["boltglide", "gold-rush", "oathdelver"],
+    },
+    {
+        "slug": "purrhaven",
+        "name": "Purrhaven",
+        "full_name": "Purrhaven: Cozy Cat Café Merge",
+        "package": "com.fribbegames.purrhaven",
+        "home_card": "purrhaven",
+        "seo_title": "Purrhaven – Cozy Cat Café Merge Game | FribbeGames",
+        "meta_description": (
+            "Purrhaven is a cozy cat café merge game for Android. Merge coffee and treats into recipes, serve "
+            "guests, decorate your café and welcome lovable cats."),
+        "kicker": "Cozy cat café merge · Android",
+        "tagline": "A little coffee, a little merging and plenty of cats.",
+        "intro": (
+            "Purrhaven is a cozy merge game set in a cat café. Merge ingredients into delicious recipes, serve "
+            "your guests and use your earnings to decorate the café. Welcome new cats, get to know their "
+            "personalities and pick your favorite companion."),
+        "genres": ["Merge", "Cozy", "Cats", "Decorating"],
+        "accent": "#f3c38c", "glow": "#8f5c2c",
+        "features_intro": "Play at your own pace. No timers rushing you and no forced ads.",
+        "features": [
+            ("Merge café treats",
+             "Merge coffee, pastries, tea and berries into tasty recipes, step by step, until the perfect "
+             "order is ready."),
+            ("Serve your guests",
+             "Quick, regular and signature guests stop by. Serve them to earn what you need to grow the café."),
+            ("Decorate your café",
+             "Decorate the Fika nook, then unlock cozy new rooms and watch the café change piece by piece."),
+            ("Welcome lovable cats",
+             "Every cat has a personality and a story. Pet them, open friendship memories and choose a "
+             "companion."),
+            ("Follow little stories",
+             "Little stories unfold as your café grows, chapter by chapter."),
+            ("Fika at your own pace",
+             "Complete daily tasks, upgrade your kitchen and take a well-earned fika break. Videos are always "
+             "optional."),
+        ],
+        "loop_title": "The café loop",
+        "loop": [
+            ("Merge", "Combine ingredients into recipes on the board."),
+            ("Serve", "Fill guest orders for coins and stars."),
+            ("Decorate", "Spend your earnings on café upgrades."),
+            ("Befriend", "Welcome cats and unlock their stories."),
+        ],
+        "video": {"alt": "Purrhaven gameplay: merging café treats and decorating a cozy cat café",
+                  "duration": "PT15S"},
+        "hero_alt": "Purrhaven key art, a cozy café with cats",
+        "screenshots": shots(
+            ("merge", "Merge cozy café treats into recipes"),
+            ("cafe", "Decorate your café room by room"),
+            ("cats", "Welcome lovable cats, each with a personality"),
+            ("bond", "Become best friends and open friendship memories"),
+            ("rooms", "Unlock cozy new rooms in the café"),
+            ("stories", "Follow little stories as the café grows"),
+        ),
+        "facts": [
+            ("Genre", "Cozy merge game"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", "Optional videos only, no forced ads"),
+            ("Timers", "No timers rushing you"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("What kind of game is Purrhaven?",
+             "Purrhaven is a cozy merge game. You merge ingredients into recipes, serve guests in a cat café, "
+             "decorate rooms and get to know the cats who live there."),
+            ("Are there forced ads in Purrhaven?",
+             "No. Videos are always optional, and the Fika Pass lets you claim their rewards without watching."),
+            ("Can I move my café to a new phone?",
+             "Yes. Save a cloud backup with Google Play Games before switching phones and restore it on the "
+             "new one."),
+            ("Is Purrhaven free?",
+             "Yes, Purrhaven is free on Google Play, with optional in-app purchases."),
+        ],
+        "cta": "Open your café",
+        "related": ["tintwell", "lumen-grove", "rune-razzle"],
+    },
+    {
+        "slug": "gold-rush",
+        "name": "Gold Rush: Hook & Haul",
+        "full_name": "Gold Rush: Hook & Haul",
+        "package": "com.fribbegames.goldrushhook",
+        "home_card": "gold-rush",
+        "seo_title": "Gold Rush: Hook & Haul – Arcade Gold Mining | FribbeGames",
+        "meta_description": (
+            "Gold Rush: Hook & Haul is an arcade gold mining game for Android. Time your swinging hook, haul "
+            "gold, gems and treasure, and upgrade your gear mine by mine."),
+        "kicker": "Arcade gold mining · Android",
+        "tagline": "Every cast is a choice: a quick gem now, or a heavy nugget before the clock runs out?",
+        "intro": (
+            "Gold Rush: Hook & Haul is an arcade gold mining game. Your hook swings back and forth on its own, "
+            "and you choose the moment to launch it. Haul gold nuggets, diamonds, rubies and treasure chests "
+            "to the surface, and use dynamite on a catch you do not want."),
+        "genres": ["Arcade", "Mining", "Casual", "Offline"],
+        "accent": "#ffcd52", "glow": "#8f5a12",
+        "features_intro": "Quick to learn and made for short sessions, one cast at a time.",
+        "features": [
+            ("Aim, hook and haul",
+             "Collect gold nuggets, diamonds, rubies and treasure chests. Heavy rocks slow your winch, so blast "
+             "the catches you do not want with dynamite."),
+            ("Outsmart moving targets",
+             "From level 20 diamond moles carry gems across the mine. Rolling rocks and timed gates follow, more "
+             "of them the deeper you dig."),
+            ("Upgrade your mining gear",
+             "Spend gold on Hook Strength, Reel Speed, Gem Value, Time Bonus and Dynamite Capacity, and build "
+             "the miner that fits your style."),
+            ("Follow the gold trail",
+             "Walk your miner along the trail map from mine to mine. Every fifth level unlocks a 20-second bonus "
+             "mine packed with gold."),
+            ("Relics and contracts",
+             "Complete contracts, collect rare relics for your album and claim a daily reward."),
+            ("Play offline",
+             "No connection needed. Every level is a short burst that fits into a coffee break."),
+        ],
+        "loop_title": "How a mine plays",
+        "loop": [
+            ("Watch", "The hook swings on its own. Wait for the right angle."),
+            ("Cast", "Tap to launch and grab gold, gems or treasure."),
+            ("Haul", "Reel it in before the timer reaches zero."),
+            ("Upgrade", "Spend your gold on stronger, faster gear."),
+        ],
+        "video": {"alt": "Gold Rush: Hook & Haul gameplay: a swinging hook grabbing gold nuggets and gems in a mine",
+                  "duration": "PT14S"},
+        "hero_alt": "Gold Rush: Hook & Haul key art, a miner with gold and gems",
+        "screenshots": shots(
+            ("haul", "Time your cast and haul the gold to the surface"),
+            ("moving", "Outsmart moving targets like diamond moles and rolling rocks"),
+            ("bonus", "Hit the bonus mine every fifth level"),
+            ("trail", "Follow the gold trail from mine to mine"),
+            ("upgrades", "Build your mining gear with five upgrades"),
+            ("album", "Collect rare relics for your album"),
+        ),
+        "facts": [
+            ("Genre", "Arcade gold mining"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Sessions", "Short levels, one cast at a time"),
+            ("Offline", "Yes, plays offline"), ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("How do you play Gold Rush: Hook & Haul?",
+             "The hook swings back and forth on its own. Tap to launch it, grab gold, gems or treasure and reel "
+             "it in before time runs out. Reach the target to clear the mine."),
+            ("Can I play it offline?",
+             "Yes. Gold Rush: Hook & Haul is made for short sessions and plays offline."),
+            ("What can I upgrade?",
+             "Hook Strength, Reel Speed, Gem Value, Time Bonus and Dynamite Capacity."),
+            ("Is it free?",
+             "Yes, it is free on Google Play, with optional in-app purchases and optional rewarded videos."),
+        ],
+        "cta": "Grab your hook",
+        "related": ["boltglide", "sugar-swarm", "cinderquay"],
+    },
+    {
+        "slug": "tintwell",
+        "name": "Tintwell",
+        "full_name": "Tintwell: Color by Number",
+        "package": "com.fribbegames.tintwell",
+        "home_card": "tintwell",
+        "seo_title": "Tintwell – Relaxing Color by Number Game | FribbeGames",
+        "meta_description": (
+            "Tintwell is a calm color by number game for Android. Color animals and classic paintings like "
+            "The Starry Night, or turn your own photos into coloring pages."),
+        "kicker": "Color by number · Android",
+        "tagline": "Take a coloring break, from cute animals to classic paintings and your own photos.",
+        "intro": (
+            "Tintwell is a calm color by number game. Pick a picture, choose a color from the palette and tap "
+            "the areas with the matching number. Watch the picture take shape one piece at a time, from the "
+            "broad strokes to the smallest details."),
+        "genres": ["Color by number", "Relaxing", "Art", "Coloring"],
+        "accent": "#ffae7c", "glow": "#b45a2c",
+        "features_intro": "Fill a few areas in a short break, or settle in and finish the whole picture.",
+        "features": [
+            ("Color famous paintings",
+             "Paint by number through classic masterpieces such as The Starry Night and Sunflowers."),
+            ("Turn photos into coloring pages",
+             "Pick a photo, choose how detailed it should be and Tintwell makes a new coloring page right on "
+             "your phone. Your photos are never uploaded, and your first photos are free."),
+            ("90+ pictures to color",
+             "Animals, cozy places, patterns and masterpieces, from an autumn fox to a coral reef."),
+            ("Zoom in on every detail",
+             "Zoom and pan to reach the tiniest areas, and use a hint when a number is hard to spot."),
+            ("Pick up where you left off",
+             "Progress is saved automatically, so every picture waits for you right where you stopped."),
+            ("Color at your own pace",
+             "No timers and no pressure. Color by number for a minute or for an evening."),
+        ],
+        "loop_title": "How a picture comes together",
+        "loop": [
+            ("Pick", "Choose a picture from the gallery or a photo."),
+            ("Choose", "Select a color from the numbered palette."),
+            ("Tap", "Fill every area with the matching number."),
+            ("Admire", "Watch the finished picture come to life."),
+        ],
+        "video": {"alt": "Tintwell gameplay: coloring a numbered picture by number, area by area",
+                  "duration": "PT15S"},
+        "hero_alt": "Tintwell key art with a colorful picture",
+        "screenshots": shots(
+            ("paintings", "Color famous paintings like The Starry Night"),
+            ("photos", "Turn your own photos into coloring pages"),
+            ("detail", "Zoom in on every detail with numbered areas"),
+            ("gallery", "90+ pictures to color in the gallery"),
+            ("complete", "Finish your masterpiece and see it come together"),
+            ("pace", "Color at your own pace and pick up where you left off"),
+        ),
+        "facts": [
+            ("Genre", "Color by number"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Pictures", "90+ plus your own photos"),
+            ("Photos", "Made on the phone, never uploaded"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Can I color my own photos in Tintwell?",
+             "Yes. Pick a photo, choose the level of detail and Tintwell turns it into a color by number page "
+             "on your phone. Your photos are never uploaded, and your first photos are free."),
+            ("Which paintings can I color?",
+             "The gallery has classic paintings such as The Starry Night and Sunflowers, next to animals, cozy "
+             "places and patterns."),
+            ("Is my progress saved?",
+             "Yes. Progress is saved automatically, so you can pick up any picture where you left off."),
+            ("Is Tintwell free?",
+             "Yes, Tintwell is free on Google Play, with optional in-app purchases."),
+        ],
+        "cta": "Pick your first picture",
+        "related": ["purrhaven", "lumen-grove", "rune-razzle"],
+    },
+    {
+        "slug": "orbit-station",
+        "name": "Orbit Station",
+        "full_name": "Orbit Station: Space Builder",
+        "package": "com.fribbegames.orbitstation",
+        "home_card": "orbit-station",
+        "seo_title": "Orbit Station – Idle Space Station Builder | FribbeGames",
+        "meta_description": (
+            "Orbit Station is an idle space station tycoon for Android. Build modules, research 25 technologies, "
+            "trade with passing ships and warp to new star systems."),
+        "kicker": "Idle space station tycoon · Android",
+        "tagline": "Turn a lonely hub in orbit into a busy space port full of freighters, labs and reactors.",
+        "intro": (
+            "Orbit Station is a relaxing idle space station builder. Fill the ring around your hub with "
+            "modules, keep energy, food and ore in balance and trade with the ships that dock. Your station "
+            "keeps working while you are away, so there is always something new when you come back."),
+        "genres": ["Idle", "Space", "Builder", "Tycoon"],
+        "accent": "#ffd166", "glow": "#3f3fbf",
+        "features_intro": "Start with one solar panel and one mine. End with a glowing station in orbit.",
+        "features": [
+            ("Build your space station",
+             "Fill the ring with 10 kinds of modules, from Solar Panels and Asteroid Mines to Fusion Reactors "
+             "and Habitat Rings. Upgrade them and expand the ring to 12 slots."),
+            ("Research new technology",
+             "Unlock 25 technologies, from Diamond Drills and LED Farming to Quantum Computers, Space Tourism "
+             "and the Warp Drive."),
+            ("Trade with passing ships",
+             "Freighters dock and pay well for ore and food. Sell on the market, set up Auto-Sell and grow your "
+             "credits like a true space tycoon."),
+            ("Catch comets",
+             "Tap passing asteroids to mine them by hand, and catch comets for a big boost of research and "
+             "credits. Or lean back and let the station work."),
+            ("Warp to new star systems",
+             "Warp to the next system to start over with your Star Charts, which make your station produce "
+             "more forever and unlock permanent perks."),
+            ("Progress while you are away",
+             "The station keeps producing for up to 4 hours offline, 6 with Autopilot research and up to 12 "
+             "with the optional Night Shift upgrade."),
+        ],
+        "loop_title": "The station loop",
+        "loop": [
+            ("Build", "Place modules in the ring around your hub."),
+            ("Balance", "Keep energy, food and ore flowing."),
+            ("Trade", "Sell to docking freighters for credits."),
+            ("Warp", "Jump to a new star system with Star Charts."),
+        ],
+        "video": {"alt": "Orbit Station gameplay: a ring of station modules orbiting a glowing hub above Earth",
+                  "duration": "PT15S"},
+        "hero_alt": "Orbit Station key art, a space station in orbit",
+        "screenshots": shots(
+            ("station", "Build your space station with modules around the hub"),
+            ("comet", "Catch comets as they fly by for research and credits"),
+            ("trade", "Trade with passing ships at the docking port"),
+            ("upgrade", "Power up every module"),
+            ("research", "Unlock 25 technologies in research"),
+            ("warp", "Warp to new star systems with permanent perks"),
+        ),
+        "facts": [
+            ("Genre", "Idle space station builder"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Content", "10 modules, 25 technologies, 21 goals"),
+            ("Offline progress", "Up to 4 hours, more with upgrades"), ("Language", "English"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does Orbit Station keep running offline?",
+             "Yes. The station produces for up to 4 hours while you are away, 6 hours with the Autopilot "
+             "research and up to 12 hours with the optional Night Shift upgrade."),
+            ("What does warping do?",
+             "Warping starts your station over in a new star system, but you keep your Star Charts. Every chart "
+             "boosts production forever and unlocks permanent perks."),
+            ("Do I have to tap all the time?",
+             "No. You can tap asteroids and catch comets for bonuses, or play fully idle and let the station do "
+             "the work."),
+            ("Is Orbit Station free?",
+             "Yes, Orbit Station is free on Google Play. A video only plays when you choose one for a bonus."),
+        ],
+        "cta": "Launch your station",
+        "related": ["moon-bakery", "cinderquay", "lumen-grove"],
+    },
+    {
+        "slug": "cinderquay",
+        "name": "Cinderquay",
+        "full_name": "Cinderquay: Idle Ore Harbor",
+        "package": "com.fribbegames.cinderquay",
+        "home_card": "cinderquay",
+        "seo_title": "Cinderquay – Idle Mining Harbor Tycoon | FribbeGames",
+        "meta_description": (
+            "Cinderquay is an idle mining tycoon for Android. Send cargo boats to volcano islands, haul ore, "
+            "smelt bars, craft goods and grow a harbor empire."),
+        "kicker": "Idle mining harbor tycoon · Android",
+        "tagline": "A sleepy harbor town at the edge of a sea of volcanoes, and an ore empire to build.",
+        "intro": (
+            "Cinderquay is an idle mining game set on volcano islands. Your cargo boats haul obsidian, sulfur, "
+            "copper and rarer treasures home while you tap, plan and craft. Sell the ore at the market, or "
+            "smelt it into bars and craft goods worth many times more."),
+        "genres": ["Idle", "Mining", "Tycoon", "Harbor"],
+        "accent": "#ff9b55", "glow": "#a6421c",
+        "features_intro": "A calm idle tycoon for a few minutes or a long evening.",
+        "features": [
+            ("Chart 16 volcano islands",
+             "Research sea charts in the Chart Room to reach new islands, each with its own ores."),
+            ("Fix every bottleneck",
+             "Every route has a bottleneck. Upgrade quarries, cargo holds and sails to mine faster, carry more "
+             "or sail quicker."),
+            ("Smelt and craft",
+             "Smelt ore into bars, then craft lanterns, engines, crowns and more in your workshop."),
+            ("Ride the market tides",
+             "Every 8 hours some goods sell for up to x5. Sell raw ore now, or keep it for crafted goods that "
+             "pay better."),
+            ("Recruit a harbor crew",
+             "Every recruit is a surprise, and promoting managers earns more stars."),
+            ("Set sail, come back stronger",
+             "Head for new waters and earn Fire Pearls that build up your harbor for good: forge, shipyard, "
+             "lighthouse and more."),
+        ],
+        "loop_title": "The harbor loop",
+        "loop": [
+            ("Haul", "Send cargo boats to volcano islands for ore."),
+            ("Upgrade", "Fix the bottleneck on every route."),
+            ("Craft", "Smelt bars and craft goods in the workshop."),
+            ("Set sail", "Start fresh in new waters with Fire Pearls."),
+        ],
+        "video": None,
+        "phone_alt": "Cinderquay gameplay: cargo boats sailing between smoking volcanic islands and the harbor",
+        "hero_alt": "Cinderquay key art, a harbor among volcano islands",
+        "screenshots": shots(
+            ("volcano-islands", "Mine a sea of volcano islands with cargo boats"),
+            ("bottleneck", "Fix every bottleneck: mine faster, carry more, sail quicker"),
+            ("workshop", "Smelt ore into bars and craft goods in the workshop"),
+            ("market-tides", "Ride the market tides for up to x5 prices"),
+            ("managers", "Recruit a harbor crew of managers"),
+            ("chart-room", "Chart 16 islands with research in the Chart Room"),
+            ("set-sail", "Set sail and come back stronger with Fire Pearls"),
+            ("events", "Expeditions and weekend leagues"),
+        ),
+        "facts": [
+            ("Genre", "Idle mining tycoon"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Islands", "16 volcano islands"),
+            ("Offline progress", "Yes, boats keep hauling"), ("Cloud backup", "Yes, via Google Play Games"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("What do you do in Cinderquay?",
+             "You send cargo boats to volcano islands for ore, upgrade quarries, holds and sails, then sell the "
+             "ore or smelt and craft it into goods worth much more."),
+            ("Does Cinderquay keep earning while I am away?",
+             "Yes. Your boats keep hauling ore while the game is closed."),
+            ("What are market tides?",
+             "Every 8 hours the market shifts and some goods sell for up to x5, so it can pay to keep goods "
+             "until the tide turns."),
+            ("Is Cinderquay free?",
+             "Yes, Cinderquay is free on Google Play. Now and then a bubble floats by with coins or Anchor "
+             "Tokens, and you only tap it if you want to."),
+        ],
+        "cta": "Set up your harbor",
+        "related": ["delvenomics", "orbit-station", "gold-rush"],
+    },
+    {
+        "slug": "boltglide",
+        "name": "Boltglide",
+        "full_name": "Boltglide: Jetpack Robot Run",
+        "package": "com.fribbegames.boltglide",
+        "home_card": "boltglide",
+        "seo_title": "Boltglide – Jetpack Robot Runner Game | FribbeGames",
+        "meta_description": (
+            "Boltglide is a fast one-finger jetpack robot runner for Android. Jump, duck and fly through five "
+            "neon factory zones and take down their guardians."),
+        "kicker": "Jetpack robot runner · Android",
+        "tagline": "One little robot, one leaky jetpack and one very long neon factory.",
+        "intro": (
+            "Boltglide is a fast one-finger jetpack runner. Swipe to jump and duck, hold to fire the jetpack "
+            "and run for the gate of light that clears the level. Every level is a little longer and faster "
+            "than the last, and built the same way every time, so you can learn it and beat it."),
+        "genres": ["Runner", "Arcade", "Action", "Offline"],
+        "accent": "#5fe2ff", "glow": "#b03ad8",
+        "orientation": "landscape",
+        "features_intro": "A runner you can master, not an endless one.",
+        "features": [
+            ("One-finger controls",
+             "Swipe up to jump crates, pits and saw blades, swipe down to duck under lasers and hold to soar "
+             "over walls. Just watch the jetpack tank."),
+            ("Turn into a ship",
+             "Halfway through a level a portal turns your robot into a ship. Hold to rise, let go to sink and "
+             "thread it through laser fences and mine chains."),
+            ("Take down the guardians",
+             "A guardian blocks the end of every zone. Dodge its shots, grab the EMP cells and zap it three "
+             "times to bring it down."),
+            ("Five neon zones",
+             "Run through the Neon Factory, Acid Works, Furnace Core, Cryo Vault and Orbit Dock, each faster "
+             "than the last."),
+            ("Coins, power-ups and upgrades",
+             "Grab coins, magnets, shields and batteries, then upgrade your jetpack tank, charger, magnet and "
+             "luck."),
+            ("Paint jobs and missions",
+             "Six paint jobs for your robot, three daily challenges and a long list of missions."),
+        ],
+        "loop_title": "How a level plays",
+        "loop": [
+            ("Run", "Your robot runs on its own toward the gate of light."),
+            ("Dodge", "Swipe to jump and duck, hold to fire the jetpack."),
+            ("Fly", "Steer the ship through fences and sliding gaps."),
+            ("Beat", "Clear the level and unlock the next, faster one."),
+        ],
+        "video": {"alt": "Boltglide gameplay: a jetpack robot flying past laser fences in a neon factory",
+                  "duration": "PT15S"},
+        "hero_alt": "Boltglide key art, a robot with a jetpack in a neon factory",
+        "screenshots": shots(
+            ("fly", "Fly a jetpack robot: hold to soar over the walls"),
+            ("ship", "Turn into a ship and thread the laser fences"),
+            ("guardian", "Take down the guardians by grabbing EMP cells"),
+            ("zones", "Escape five neon zones, every level faster than the last"),
+            ("platforms", "Leap the hovering platforms over bottomless pits"),
+            ("levels", "Learn it, then beat it: every level is built the same each time"),
+        ),
+        "facts": [
+            ("Genre", "Jetpack robot runner"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", "Optional, for a second chance or extra coins"),
+            ("Controls", "One finger: swipe and hold"), ("Zones", "Five, each with a guardian"),
+            ("Offline", "Yes, plays offline"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Is Boltglide an endless runner?",
+             "No. Boltglide is level based. Every level is built the same way each time and ends at a gate of "
+             "light, so you can learn it and beat it."),
+            ("How do the controls work?",
+             "One finger: swipe up to jump, swipe down to duck and hold to fire the jetpack. In ship mode you "
+             "hold to rise and let go to sink."),
+            ("Can I play Boltglide offline?",
+             "Yes. Levels are short and the game plays offline."),
+            ("Is Boltglide free?",
+             "Yes, Boltglide is free on Google Play. You only watch an ad when you want a second chance or "
+             "extra coins."),
+        ],
+        "cta": "Fire up the jetpack",
+        "related": ["gold-rush", "sugar-swarm", "oathdelver"],
+    },
+    {
+        "slug": "weatherblend",
+        "kind": "app",
+        "name": "WeatherBlend",
+        "full_name": "WeatherBlend",
+        "package": "se.fribbegames.vaderkoll",
+        "home_card": "weatherblend",
+        "seo_title": "WeatherBlend – Compare Weather Forecasts | FribbeGames",
+        "meta_description": (
+            "WeatherBlend is a free Android weather app that compares forecasts from several sources, blends "
+            "them into one average and shows 14 days, hour by hour."),
+        "kicker": "Weather forecast comparison app · Android",
+        "tagline": "Different forecasts. One clearer view.",
+        "intro": (
+            "WeatherBlend brings forecasts from several open weather services together, so you can compare "
+            "their predictions and see where they agree or differ. Check the weather for your location or any "
+            "city in the world, with no account needed."),
+        "genres": ["Weather", "Forecast", "Utility", "Android app"],
+        "accent": "#7fe3d0", "glow": "#1f6e7a",
+        "features_intro": "One app, several forecasts, and a clear picture of how sure they are.",
+        "features": [
+            ("Weather from multiple sources",
+             "See a combined temperature forecast next to each provider, how many sources go into the average "
+             "and how far apart their predictions are."),
+            ("A 14-day outlook",
+             "Plan ahead with daily temperature ranges, wind and precipitation where forecast data is available. "
+             "Tap a day to open its hourly forecast."),
+            ("Hour-by-hour details",
+             "Follow temperature, wind and precipitation through the day, with weather symbols and sun and moon "
+             "icons based on the place and time."),
+            ("Interactive charts",
+             "Drag across a chart to see the forecast for a specific day and time, with the average and each "
+             "source's value."),
+            ("Places around the world",
+             "Search for cities worldwide, save favorites or use your phone's location. Forecast times follow "
+             "the place's time zone."),
+            ("Choose your sources and language",
+             "Turn providers on or off and see their status. The app is available in eight languages and follows "
+             "your phone's settings."),
+        ],
+        "loop_title": "How it works",
+        "loop": [
+            ("Pick", "Search for a place or use your location."),
+            ("Fetch", "WeatherBlend asks the services that cover that place."),
+            ("Blend", "The forecasts are averaged and compared."),
+            ("Read", "See where sources agree, hour by hour and day by day."),
+        ],
+        "video": None,
+        "phone_alt": "WeatherBlend app: the average forecast for Stockholm from five weather sources",
+        "hero_alt": "WeatherBlend artwork with a weather cloud",
+        "screenshots": shots(
+            ("blend", "Many forecasts, one clear view: the average from several weather sources"),
+            ("compare", "See where forecasts differ on one chart"),
+            ("14-days", "Plan 14 days ahead with highs, lows, wind and rain"),
+            ("hourly", "Hour by hour forecast for any day"),
+            ("sources", "Choose your weather sources and turn each provider on or off"),
+        ),
+        "facts": [
+            ("Type", "Weather forecast app"), ("Platform", "Android 8+ (Google Play)"),
+            ("Price", "Free, no in-app purchases"), ("Ads", "Small banner ads, after consent where required"),
+            ("Account", "None needed"), ("Location", "Optional"),
+            ("Languages", "English, Swedish, German, French, Russian, Danish, Norwegian, Finnish"),
+            ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Which weather sources does WeatherBlend use?",
+             "It uses open weather services that cover the chosen place, such as SMHI, MET Norway, FMI, DMI, "
+             "DWD, NOAA NWS and Environment and Climate Change Canada."),
+            ("Do I need an account or location permission?",
+             "No account is needed, and location permission is optional. You can search for any city instead."),
+            ("How far ahead can I see the forecast?",
+             "Up to 14 days where forecast data is available, with hourly detail for each day. Forecast length "
+             "varies by provider and place."),
+            ("Is WeatherBlend free?",
+             "Yes. WeatherBlend is free and shows small banner ads. It has no in-app purchases."),
+            ("Does agreement between sources mean the forecast is right?",
+             "Not always. Some sources share the same weather models, so agreement is a good sign but not a "
+             "guarantee."),
+        ],
+        "cta": "Check the forecast",
+        "related": ["tintwell", "lumen-grove", "cratewhirl"],
+    },
+]
