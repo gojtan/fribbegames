@@ -146,10 +146,26 @@ document.querySelectorAll('.gp-arrow').forEach((arrow) => {
   });
 });
 
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.gp-phone video').forEach((video) => {
-    video.removeAttribute('autoplay');
-    video.pause();
-    video.controls = true;
+// Gameplay loops: load and play only while visible; never with reduced motion or Data Saver.
+document.querySelectorAll('.gp-phone video').forEach((video) => {
+  const toggle = video.parentElement.querySelector('.gp-video-toggle');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || (navigator.connection && navigator.connection.saveData);
+  let userPaused = Boolean(calm);
+  const show = (paused) => {
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play gameplay video' : 'Pause gameplay video');
+  };
+  show(true);
+  const play = () => { video.play().then(() => show(false)).catch(() => show(true)); };
+  toggle.addEventListener('click', () => {
+    if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); show(true); }
   });
-}
+  if (!('IntersectionObserver' in window)) { if (!userPaused) play(); return; }
+  new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !userPaused) play();
+      else if (!entry.isIntersecting && !video.paused) { video.pause(); show(true); }
+    });
+  }, { threshold: 0.25 }).observe(video);
+});

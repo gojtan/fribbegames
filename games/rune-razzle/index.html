@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/assets/games/rune-razzle/hero-bg.webp">
+    <link rel="preload" as="image" href="/assets/games/rune-razzle/phone.webp">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -27,7 +27,10 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "VideoGame",
+      "@type": [
+        "VideoGame",
+        "MobileApplication"
+      ],
       "@id": "https://fribbegames.se/games/rune-razzle/#game",
       "name": "RuneRazzle: Match 3 Puzzle",
       "alternateName": "RuneRazzle",
@@ -74,7 +77,10 @@
       "@id": "https://fribbegames.se/#organization",
       "name": "FribbeGames",
       "url": "https://fribbegames.se/",
-      "logo": "https://fribbegames.se/assets/apple-touch-icon.png"
+      "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/developer?id=Fribbe"
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -89,7 +95,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Games",
-          "item": "https://fribbegames.se/#games"
+          "item": "https://fribbegames.se/games/"
         },
         {
           "@type": "ListItem",
@@ -157,7 +163,7 @@
         </a>
         <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
         <nav class="navlinks" id="navigation" aria-label="Main navigation">
-          <a href="/#games" aria-current="page">Our games</a>
+          <a href="/games/" aria-current="page">Our games</a>
           <a href="/#about">About</a>
           <a href="/support.html">Support</a>
           <a href="/beta.html">Beta testing</a>
@@ -170,13 +176,13 @@
         <div class="gp-hero-bg" style="background-image:url('/assets/games/rune-razzle/hero-bg.webp')" aria-hidden="true"></div>
         <div class="wrap gp-hero-grid">
           <div class="gp-hero-text">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / <span aria-current="page">RuneRazzle</span></nav>
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">RuneRazzle</span></nav>
             <div class="eyebrow">Relaxing match 3 puzzle · Android</div>
             <h1>RuneRazzle: Match 3 Puzzle</h1>
             <p class="gp-tagline">One swap, a chain of sparkling runes and that just-one-more-level feeling.</p>
             <p class="gp-intro">RuneRazzle is a cozy match 3 puzzle adventure with 1,000 handcrafted levels. Swap glowing runes, set off cascades that keep on falling and travel across floating ruins at your own pace. No timers, no pressure and no forced ads.</p>
             <div class="actions">
-              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots ↓</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Match 3</li><li>Puzzle</li><li>Relaxing</li><li>Casual</li></ul>
@@ -317,7 +323,7 @@
             <h2>Make your first cascade</h2>
             <p>RuneRazzle: Match 3 Puzzle is free on Google Play for Android.</p>
           </div>
-          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_cta" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 
@@ -327,7 +333,7 @@
             <div class="eyebrow">More from FribbeGames</div>
             <h2 id="more-title">If you like RuneRazzle</h2>
           </div>
-          <a class="textlink" href="/#games">All games →</a>
+          <a class="textlink" href="/games/">All games →</a>
         </div>
         <div class="gp-related">
             <a class="gp-related-card" href="/games/cratewhirl/">
@@ -357,7 +363,7 @@
           <a class="footer-brand" href="/">
             <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
           <nav class="footer-links" aria-label="Footer navigation">
-            <a href="/#games">Our games</a>
+            <a href="/games/">Our games</a>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
             <a href="/privacy.html">Privacy policy</a>

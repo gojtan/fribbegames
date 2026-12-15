@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#111411">
-    <title>Small worlds. One more try. | FribbeGames</title>
-    <meta name="description" content="Discover Cratewhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul, Tintwell, Orbit Station, Cinderquay and Boltglide, plus the upcoming Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Also the WeatherBlend weather app. Independent Android games and apps from FribbeGames, Sweden.">
-    <meta property="og:title" content="Small worlds. One more try. | FribbeGames">
-    <meta property="og:description" content="Discover Cratewhirl, Delvenomics, Oathdelver, RuneRazzle, Moon Bakery, Lumen Grove, Sugar Swarm, Purrhaven, Gold Rush: Hook &amp; Haul, Tintwell, Orbit Station, Cinderquay and Boltglide, plus the upcoming Cragroost, Claywake, Sporehaul, Ponderwick, Quarrygrid, Windcairn and Whirlmaul. Also the WeatherBlend weather app. Independent Android games and apps from FribbeGames, Sweden.">
+    <title>FribbeGames – Indie Android Games from Sweden</title>
+    <meta name="description" content="Free Android games from a small studio in Sweden: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners on Google Play.">
+    <meta property="og:title" content="FribbeGames – Indie Android Games from Sweden">
+    <meta property="og:description" content="Free Android games from a small studio in Sweden: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners on Google Play.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FribbeGames">
     <meta property="og:url" content="https://fribbegames.se/">
@@ -23,358 +23,142 @@
     <script src="app.js" defer></script>
     <script type="application/ld+json">
 {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fribbegames.se/#organization",
+      "name": "FribbeGames",
+      "url": "https://fribbegames.se/",
+      "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
+      "email": "fribbegames@outlook.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "SE"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/developer?id=Fribbe"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fribbegames.se/#website",
+      "name": "FribbeGames",
+      "url": "https://fribbegames.se/",
+      "publisher": {
+        "@id": "https://fribbegames.se/#organization"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://fribbegames.se/#weatherblend",
+      "name": "WeatherBlend",
+      "description": "Compare weather forecasts from several sources, explore hourly details and plan up to 14 days ahead.",
+      "operatingSystem": "Android",
+      "applicationCategory": "WeatherApplication",
+      "image": "https://fribbegames.se/assets/weatherblend-app.webp",
+      "author": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "publisher": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "sameAs": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll",
+      "installUrl": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://fribbegames.se/#games",
+      "name": "FribbeGames games and apps",
+      "itemListElement": [
         {
-          "@type": "Organization",
-          "@id": "https://fribbegames.se/#organization",
-          "name": "FribbeGames",
-          "url": "https://fribbegames.se/",
-          "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
-          "email": "fribbegames@outlook.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "SE"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://fribbegames.se/#website",
-          "name": "FribbeGames",
-          "url": "https://fribbegames.se/",
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          }
-        },
-        {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#conveyor",
-          "name": "Cratewhirl",
-          "url": "https://fribbegames.se/games/cratewhirl/",
-          "description": "A little planning. A lot of package chaos. Build conveyor routes and get every parcel to its destination.",
-          "genre": [
-            "Puzzle",
-            "Logic"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/conveyor.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.delvenomics.conveyorchaos",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.delvenomics.conveyorchaos"
-        },
-        {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#delvenomics",
-          "name": "Delvenomics",
+          "@type": "ListItem",
+          "position": 1,
           "url": "https://fribbegames.se/games/delvenomics/",
-          "description": "Build a dungeon empire, one expedition at a time. Upgrade, automate and keep the gold flowing.",
-          "genre": [
-            "Idle",
-            "Tycoon"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/delvenomics-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.delvenomics.idledungeons",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.delvenomics.idledungeons",
-          "alternateName": "Delvenomics: Idle Dungeons"
+          "name": "Delvenomics: Idle Dungeon"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#delvebound",
-          "name": "Oathdelver",
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://fribbegames.se/games/oathdelver/",
-          "description": "Pick your path and venture deeper. Face waves of enemies, find equipment and grow stronger.",
-          "genre": [
-            "Idle",
-            "RPG"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/delvebound-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.delvenomics.delvebound",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.delvenomics.delvebound",
-          "alternateName": "Oathdelver: Idle RPG"
+          "name": "Oathdelver: Idle RPG"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#runerazzle",
-          "name": "RuneRazzle",
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://fribbegames.se/games/cratewhirl/",
+          "name": "Cratewhirl: Belt Logic Puzzle"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
           "url": "https://fribbegames.se/games/rune-razzle/",
-          "description": "Match colorful runes, break barriers and find a little magic in every puzzle.",
-          "genre": [
-            "Match-3",
-            "Puzzle"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/runerazzle-preview.svg",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.runecascade",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.runecascade"
+          "name": "RuneRazzle: Match 3 Puzzle"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#moon-bakery",
-          "name": "Moon Bakery",
+          "@type": "ListItem",
+          "position": 5,
           "url": "https://fribbegames.se/games/moon-bakery/",
-          "description": "Bake star cookies on a cheerful moon and grow a bakery across the galaxy.",
-          "genre": [
-            "Idle",
-            "Clicker"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/moonbakery-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.moonbakery",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.moonbakery",
-          "alternateName": "Moon Bakery: Idle Clicker"
+          "name": "Moon Bakery: Idle Clicker"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#lumen-grove",
-          "name": "Lumen Grove",
+          "@type": "ListItem",
+          "position": 6,
           "url": "https://fribbegames.se/games/lumen-grove/",
-          "description": "Grow a glowing night garden on a floating island, one grove at a time.",
-          "genre": [
-            "Idle",
-            "Relaxing"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/lumengrove-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.lumengrove",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.lumengrove",
-          "alternateName": "Lumen Grove: Idle Garden"
+          "name": "Lumen Grove: Idle Garden"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#sugar-swarm",
-          "name": "Sugar Swarm",
+          "@type": "ListItem",
+          "position": 7,
           "url": "https://fribbegames.se/games/sugar-swarm/",
-          "description": "Build sweet towers, pop the candy swarm and keep your cake safe.",
-          "genre": [
-            "Tower Defense",
-            "Strategy"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/sugar-swarm-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.sugarswarm",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.sugarswarm",
-          "alternateName": "Sugar Swarm: Candy Defense"
+          "name": "Sugar Swarm: Candy Defense"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#purrhaven",
-          "name": "Purrhaven",
+          "@type": "ListItem",
+          "position": 8,
           "url": "https://fribbegames.se/games/purrhaven/",
-          "description": "Merge treats, serve your guests and share a cozy café with a family of cats.",
-          "genre": [
-            "Merge",
-            "Puzzle"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/purrhaven-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.purrhaven",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.purrhaven",
-          "alternateName": "Purrhaven: Cozy Cat Café Merge"
+          "name": "Purrhaven: Cozy Cat Café Merge"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#gold-rush",
-          "name": "Gold Rush: Hook & Haul",
+          "@type": "ListItem",
+          "position": 9,
           "url": "https://fribbegames.se/games/gold-rush/",
-          "description": "Swing the claw, hook gold, gems and treasure chests, and haul them in before time runs out.",
-          "genre": [
-            "Arcade",
-            "Casual"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/gold-rush-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook",
-          "alternateName": "Gold Rush: Hook & Haul"
+          "name": "Gold Rush: Hook & Haul"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#tintwell",
-          "name": "Tintwell",
+          "@type": "ListItem",
+          "position": 10,
           "url": "https://fribbegames.se/games/tintwell/",
-          "description": "Color by number at your own pace, from cute animals to classic paintings.",
-          "genre": [
-            "Coloring",
-            "Relaxing"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/tintwell-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.tintwell",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.tintwell",
-          "alternateName": "Tintwell: Color by Number"
+          "name": "Tintwell: Color by Number"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#orbit-station",
-          "name": "Orbit Station",
+          "@type": "ListItem",
+          "position": 11,
           "url": "https://fribbegames.se/games/orbit-station/",
-          "description": "Build a cozy space station, research new tech and warp across the galaxy.",
-          "genre": [
-            "Idle",
-            "Builder"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/orbitstation-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.orbitstation",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.orbitstation",
-          "alternateName": "Orbit Station: Space Builder"
+          "name": "Orbit Station: Space Builder"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#cinderquay",
-          "name": "Cinderquay",
+          "@type": "ListItem",
+          "position": 12,
           "url": "https://fribbegames.se/games/cinderquay/",
-          "description": "Haul ore from volcanic islands, forge goods and grow your harbor.",
-          "genre": [
-            "Idle",
-            "Tycoon"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/cinderquay-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.cinderquay",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.cinderquay",
-          "alternateName": "Cinderquay: Idle Ore Harbor"
+          "name": "Cinderquay: Idle Ore Harbor"
         },
         {
-          "@type": "VideoGame",
-          "@id": "https://fribbegames.se/#boltglide",
-          "name": "Boltglide",
+          "@type": "ListItem",
+          "position": 13,
           "url": "https://fribbegames.se/games/boltglide/",
-          "description": "Jump, duck and jetpack through a neon factory. How many levels can you clear?",
-          "genre": [
-            "Runner",
-            "Arcade"
-          ],
-          "gamePlatform": "Android",
-          "operatingSystem": "Android",
-          "applicationCategory": "GameApplication",
-          "image": "https://fribbegames.se/assets/boltglide-gameplay.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.boltglide",
-          "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.boltglide",
-          "alternateName": "Boltglide: Jetpack Robot Run"
+          "name": "Boltglide: Jetpack Robot Run"
         },
         {
-          "@type": "MobileApplication",
-          "@id": "https://fribbegames.se/#weatherblend",
-          "name": "WeatherBlend",
-          "description": "Compare weather forecasts from several sources, explore hourly details and plan up to 14 days ahead.",
-          "operatingSystem": "Android",
-          "applicationCategory": "WeatherApplication",
-          "image": "https://fribbegames.se/assets/weatherblend-app.webp",
-          "author": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "publisher": {
-            "@id": "https://fribbegames.se/#organization"
-          },
-          "sameAs": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll",
-          "installUrl": "https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll"
+          "@type": "ListItem",
+          "position": 14,
+          "url": "https://fribbegames.se/games/weatherblend/",
+          "name": "WeatherBlend"
         }
       ]
     }
+  ]
+}
     </script>
   </head>
   <body>
@@ -433,7 +217,7 @@
             <div class="eyebrow">The games</div>
             <h2>Choose your kind of escape.</h2>
           </div>
-          <p>From parcel puzzles and dungeon adventures to cozy cafés, space stations and volcanic islands.</p>
+          <p>From parcel puzzles and dungeon adventures to cozy cafés, space stations and volcanic islands. <a class="textlink" href="/games/">Browse by genre →</a></p>
         </div>
         <div class="game-filters" id="game-filters" hidden>
           <div class="filter-row" role="group" aria-label="Filter by category">
@@ -474,7 +258,7 @@
                 <summary>Explore the game</summary>
                 <p>Plan your routes, work around obstacles and solve increasingly tricky delivery puzzles. Every belt has a job to do.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.conveyorchaos" target="_blank" rel="noopener noreferrer" aria-label="Get Cratewhirl on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.conveyorchaos&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Cratewhirl on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/cratewhirl/">More about Cratewhirl <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -489,9 +273,9 @@
               <p>Build a dungeon empire, one expedition at a time. Upgrade, automate and keep the gold flowing.</p>
               <details>
                 <summary>Explore the game</summary>
-                <p>Explore dungeons, hire managers and grow your income. Prestige opens up the next stage of your dungeon business. Full game title: Delvenomics: Idle Dungeons.</p>
+                <p>Explore dungeons, hire managers and grow your income. Prestige opens up the next stage of your dungeon business. Full game title: Delvenomics: Idle Dungeon.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.idledungeons" target="_blank" rel="noopener noreferrer" aria-label="Get Delvenomics on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.idledungeons&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Delvenomics on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/delvenomics/">More about Delvenomics <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -508,7 +292,7 @@
                 <summary>Explore the game</summary>
                 <p>Choose melee, ranged or magic, shape your build with talents and take on new challenges. Your next upgrade is always within reach.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.delvebound" target="_blank" rel="noopener noreferrer" aria-label="Get Oathdelver on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.delvenomics.delvebound&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Oathdelver on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/oathdelver/">More about Oathdelver <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -525,7 +309,7 @@
                 <summary>Explore the game</summary>
                 <p>Match colorful runes, work around barriers and complete level goals. Download RuneRazzle on Google Play and start your puzzle adventure.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.runecascade&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get RuneRazzle on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/rune-razzle/">More about RuneRazzle <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -542,7 +326,7 @@
                 <summary>Explore the game</summary>
                 <p>Tap the Moon Oven, hire Space Mice and build your way up to a Big Bang Oven. Catch Golden Comets, go Supernova and watch your bakery grow around the moon. Full game title: Moon Bakery: Idle Clicker.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.moonbakery" target="_blank" rel="noopener noreferrer" aria-label="Get Moon Bakery on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.moonbakery&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Moon Bakery on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/moon-bakery/">More about Moon Bakery <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -559,7 +343,7 @@
                 <summary>Explore the game</summary>
                 <p>Harvest light from glowing groves, hire gentle spirits that keep working while you are away and send them on journeys across the night sky. Study the stars, then let the grove fade in an Eclipse and bloom again stronger. Full game title: Lumen Grove: Idle Garden.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.lumengrove" target="_blank" rel="noopener noreferrer" aria-label="Get Lumen Grove on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.lumengrove&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Lumen Grove on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/lumen-grove/">More about Lumen Grove <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -576,7 +360,7 @@
                 <summary>Explore the game</summary>
                 <p>Place Sprinkle Cannons, Freezer Fans and Choco Mortars along a winding frosting road. Upgrade your towers, pop candies layer by layer and earn gold for permanent talents. Full game title: Sugar Swarm: Candy Defense.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.sugarswarm" target="_blank" rel="noopener noreferrer" aria-label="Get Sugar Swarm on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.sugarswarm&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Sugar Swarm on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/sugar-swarm/">More about Sugar Swarm <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -593,7 +377,7 @@
                 <summary>Explore the game</summary>
                 <p>Merge coffee, dough and tea into cardamom rolls and lattes, serve guests their orders and renovate a sunlit Nordic café room by room. The resident cats each have their own favourite spots, memories and bond with you. Full game title: Purrhaven: Cozy Cat Café Merge.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.purrhaven" target="_blank" rel="noopener noreferrer" aria-label="Get Purrhaven on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.purrhaven&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Purrhaven on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/purrhaven/">More about Purrhaven <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -610,7 +394,7 @@
                 <summary>Explore the game</summary>
                 <p>Time every throw, pick your targets wisely and reel in the most valuable loot. Spend your gold on upgrades and shop items, clear level after level across the map and take on new challenges.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/gold-rush/">More about Gold Rush: Hook &amp; Haul <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -627,7 +411,7 @@
                 <summary>Explore the game</summary>
                 <p>Pick a picture, choose a color and tap the matching numbers. Color an autumn fox, explore a coral reef or try classic paintings such as The Starry Night. Zoom in for tiny details and pick up where you left off. Full game title: Tintwell: Color by Number.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.tintwell" target="_blank" rel="noopener noreferrer" aria-label="Get Tintwell on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.tintwell&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Tintwell on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/tintwell/">More about Tintwell <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -644,7 +428,7 @@
                 <summary>Explore the game</summary>
                 <p>Fill the ring around your hub with modules, unlock new technologies and trade with passing ships. Catch comets, mine asteroids and warp to new star systems for permanent bonuses. Full game title: Orbit Station: Space Builder.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.orbitstation" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Station on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.orbitstation&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Orbit Station on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/orbit-station/">More about Orbit Station <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -661,7 +445,7 @@
                 <summary>Explore the game</summary>
                 <p>Send cargo boats to 16 smoking islands, smelt obsidian, sulfur and copper into bars and craft them into lanterns, engines and crowns. Recruit managers, ride the market tides and set sail for new waters. Full game title: Cinderquay: Idle Ore Harbor.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.cinderquay" target="_blank" rel="noopener noreferrer" aria-label="Get Cinderquay on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.cinderquay&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Cinderquay on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/cinderquay/">More about Cinderquay <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -678,7 +462,7 @@
                 <summary>Explore the game</summary>
                 <p>A fast one-finger runner: swipe to jump and duck, hold to fire the jetpack. Dodge saw blades, drones and laser fences across five zones, grab coins and power-ups and paint your robot in six colors. Full game title: Boltglide: Jetpack Robot Run.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.boltglide" target="_blank" rel="noopener noreferrer" aria-label="Get Boltglide on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=com.fribbegames.boltglide&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get Boltglide on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/boltglide/">More about Boltglide <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -695,7 +479,7 @@
                 <summary>Explore the app</summary>
                 <p>WeatherBlend is a weather app, not a game. It puts forecasts from open weather services side by side and blends them into one average. Plan up to 14 days ahead, follow the weather hour by hour and drag across the charts for temperature, wind and precipitation. No account needed, and location permission is optional.</p>
               </details>
-              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll" target="_blank" rel="noopener noreferrer" aria-label="Get WeatherBlend on Google Play">Get it on Google Play</a>
+              <a class="btn game-store" href="https://play.google.com/store/apps/details?id=se.fribbegames.vaderkoll&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dhome_card" target="_blank" rel="noopener noreferrer" aria-label="Get WeatherBlend on Google Play">Get it on Google Play</a>
               <a class="game-more" href="/games/weatherblend/">More about WeatherBlend <span aria-hidden="true">→</span></a>
             </div>
           </article>

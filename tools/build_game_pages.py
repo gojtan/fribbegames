@@ -23,10 +23,11 @@ from game_pages_data import GAMES  # noqa: E402
 
 SITE = "https://fribbegames.se"
 TODAY = "2026-12-15"
+PLAY_DEV = "https://play.google.com/store/apps/developer?id=Fribbe"
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
 STATIC_PAGES = [
-    ("/", "1.0"), ("/support.html", "0.6"), ("/beta.html", "0.5"),
+    ("/", "1.0"), ("/games/", "0.9"), ("/support.html", "0.6"), ("/beta.html", "0.5"),
     ("/privacy.html", "0.3"), ("/data-deletion.html", "0.3"), ("/terms.html", "0.3"),
 ]
 
@@ -35,6 +36,13 @@ e = html.escape
 
 def play_url(game: dict) -> str:
     return f"https://play.google.com/store/apps/details?id={game['package']}"
+
+
+def play_link(game: dict, placement: str) -> str:
+    """Play URL with a campaign code, so Play Console shows clicks from the site per button
+    (Store performance > Tracked channels (UTM)). No cookies or scripts on the site."""
+    ref = f"utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3D{placement}"
+    return f"{play_url(game)}&amp;referrer={ref}"
 
 
 def page_url(game: dict) -> str:
@@ -70,7 +78,7 @@ def json_ld(game: dict) -> str:
     base = SITE + media(game)
     url = page_url(game)
     item = {
-        "@type": "MobileApplication" if is_app(game) else "VideoGame",
+        "@type": "MobileApplication" if is_app(game) else ["VideoGame", "MobileApplication"],
         "@id": f"{url}#{'app' if is_app(game) else 'game'}",
         "name": game["full_name"],
         "alternateName": game["name"],
@@ -94,11 +102,11 @@ def json_ld(game: dict) -> str:
     graph = [
         item,
         {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames",
-         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png"},
+         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Apps" if is_app(game) else "Games",
-             "item": f"{SITE}/#games"},
+             "item": f"{SITE}/games/"},
             {"@type": "ListItem", "position": 3, "name": game["name"], "item": url},
         ]},
         {"@type": "FAQPage", "mainEntity": [
@@ -113,7 +121,7 @@ def json_ld(game: dict) -> str:
             "description": video["alt"],
             "thumbnailUrl": base + "gameplay-poster.webp",
             "contentUrl": base + "gameplay.mp4",
-            "uploadDate": TODAY,
+            "uploadDate": f"{TODAY}T00:00:00+01:00",
             "duration": video["duration"],
         })
     data = {"@context": "https://schema.org", "@graph": graph}
@@ -128,7 +136,7 @@ HEADER = """    <a class="skip" href="#main">Skip to content</a>
         </a>
         <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
         <nav class="navlinks" id="navigation" aria-label="Main navigation">
-          <a href="/#games" aria-current="page">Our games</a>
+          <a href="/games/" aria-current="page">Our games</a>
           <a href="/#about">About</a>
           <a href="/support.html">Support</a>
           <a href="/beta.html">Beta testing</a>
@@ -143,7 +151,7 @@ FOOTER = """    <footer>
           <a class="footer-brand" href="/">
             <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
           <nav class="footer-links" aria-label="Footer navigation">
-            <a href="/#games">Our games</a>
+            <a href="/games/">Our games</a>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
             <a href="/privacy.html">Privacy policy</a>
@@ -178,9 +186,11 @@ def phone_html(game: dict) -> str:
     w, h = (960, 540) if wide(game) else (540, 960)
     video = game.get("video")
     if video:
-        inner = (f'<video autoplay muted loop playsinline preload="metadata" poster="{base}gameplay-poster.webp" '
+        inner = (f'<video muted loop playsinline preload="none" poster="{base}gameplay-poster.webp" '
                  f'width="{w}" height="{h}" aria-label="{e(video["alt"])}">\n'
-                 f'              <source src="{base}gameplay.mp4" type="video/mp4">\n            </video>')
+                 f'              <source src="{base}gameplay.mp4" type="video/mp4">\n            </video>\n'
+                 f'            <button type="button" class="gp-video-toggle" aria-label="Pause gameplay video">'
+                 f'<span aria-hidden="true"></span></button>')
     else:
         inner = f'<img src="{base}phone.webp" alt="{e(game["phone_alt"])}" width="{w}" height="{h}">'
     cls = "gp-phone gp-phone--wide" if wide(game) else "gp-phone"
@@ -190,7 +200,6 @@ def phone_html(game: dict) -> str:
 def render(game: dict, cards: dict[str, dict]) -> str:
     base = media(game)
     url = page_url(game)
-    play = play_url(game)
     name = e(game["name"])
     app = is_app(game)
     shot_w, shot_h = (960, 540) if wide(game) else (540, 960)
@@ -243,7 +252,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="{base}{hero_bg}">
+    <link rel="preload" as="image" href="{base}{'gameplay-poster.webp' if game.get('video') else 'phone.webp'}">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -257,13 +266,13 @@ def render(game: dict, cards: dict[str, dict]) -> str:
         <div class="gp-hero-bg" style="background-image:url('{base}{hero_bg}')" aria-hidden="true"></div>
         <div class="wrap gp-hero-grid{' gp-hero-grid--wide' if wide(game) else ''}">
           <div class="gp-hero-text">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#games">{crumb}</a> / <span aria-current="page">{name}</span></nav>
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/{'#apps' if app else ''}">{crumb}</a> / <span aria-current="page">{name}</span></nav>
             <div class="eyebrow">{e(game['kicker'])}</div>
             <h1>{e(game['full_name'])}</h1>
             <p class="gp-tagline">{e(game['tagline'])}</p>
             <p class="gp-intro">{e(game['intro'])}</p>
             <div class="actions">
-              <a class="btn gp-play" href="{play}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+              <a class="btn gp-play" href="{play_link(game, 'game_hero')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots ↓</a>
             </div>
             <ul class="gp-chips" aria-label="{'Categories' if app else 'Genres'}">{chips}</ul>
@@ -338,7 +347,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <h2>{e(game['cta'])}</h2>
             <p>{free_line}</p>
           </div>
-          <a class="btn gp-play" href="{play}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+          <a class="btn gp-play" href="{play_link(game, 'game_cta')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 
@@ -348,7 +357,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <div class="eyebrow">More from FribbeGames</div>
             <h2 id="more-title">{more_title}</h2>
           </div>
-          <a class="textlink" href="/#games">All games →</a>
+          <a class="textlink" href="/games/">All games →</a>
         </div>
         <div class="gp-related">
 {related_html(game, cards)}
@@ -359,6 +368,130 @@ def render(game: dict, cards: dict[str, dict]) -> str:
   </body>
 </html>
 """
+
+
+
+GROUPS = [
+    ("idle", "Idle and tycoon games",
+     "Build something that keeps growing while you are away: dungeons, bakeries, gardens, harbors and space stations.",
+     ["delvenomics", "moon-bakery", "lumen-grove", "cinderquay", "orbit-station", "oathdelver"]),
+    ("puzzle", "Puzzle and relaxing games",
+     "Clever little puzzles and calm coloring, made to be played at your own pace.",
+     ["cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),
+    ("action", "Arcade and strategy games",
+     "Quick runs, well-timed casts and towers against a candy swarm.",
+     ["sugar-swarm", "gold-rush", "boltglide"]),
+    ("apps", "Apps", "Useful tools from the same studio.", ["weatherblend"]),
+]
+
+
+def render_hub(cards: dict[str, dict]) -> str:
+    url = f"{SITE}/games/"
+    listed = [slug for _, _, _, slugs in GROUPS for slug in slugs]
+    assert sorted(listed) == sorted(BY_SLUG), "every page must be in exactly one group"
+    sections = []
+    for key, title, blurb, slugs in GROUPS:
+        items = "\n".join(
+            f"""            <a class="gp-related-card" href="/games/{slug}/">
+              <img src="{cards[BY_SLUG[slug]['home_card']]['img']}" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">{cards[BY_SLUG[slug]['home_card']]['tags']}</span>
+              <strong>{e(BY_SLUG[slug]['full_name'])}</strong>
+              <span>{cards[BY_SLUG[slug]['home_card']]['pitch']}</span>
+            </a>""" for slug in slugs)
+        sections.append(f"""      <section class="wrap gp-section gp-hub-group" id="{key}" aria-labelledby="{key}-title">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">{len(slugs)} {'app' if key == 'apps' else 'games'}</div>
+            <h2 id="{key}-title">{title}</h2>
+          </div>
+          <p>{blurb}</p>
+        </div>
+        <div class="gp-related">
+{items}
+        </div>
+      </section>""")
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": "Free Android games by FribbeGames",
+         "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#organization"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i, "url": page_url(BY_SLUG[slug]), "name": BY_SLUG[slug]["full_name"]}
+             for i, slug in enumerate(listed, 1)]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Games", "item": url}]},
+    ]}
+    ld = json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    title = "Free Android Games: Idle, Puzzle & Arcade | FribbeGames"
+    desc = ("All FribbeGames titles for Android: idle tycoon games, cozy puzzles, a cat café merge game, "
+            "tower defense and arcade runners. Free on Google Play.")
+    jump = " · ".join(f'<a href="#{k}">{t}</a>' for k, t, _, _ in GROUPS)
+    body = "\n\n".join(sections)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111411">
+    <title>{e(title)}</title>
+    <meta name="description" content="{e(desc)}">
+    <link rel="canonical" href="{url}">
+    <meta property="og:title" content="{e(title)}">
+    <meta property="og:description" content="{e(desc)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FribbeGames">
+    <meta property="og:url" content="{url}">
+    <meta property="og:image" content="{SITE}/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FribbeGames logo: an orange pixel-art cat above the FribbeGames wordmark">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+    <script type="application/ld+json">
+{ld}
+    </script>
+  </head>
+  <body class="gp">
+{HEADER}
+    <main id="main">
+      <section class="wrap gp-hub-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Games</span></nav>
+        <div class="eyebrow">Made in Sweden · Free on Google Play</div>
+        <h1>Free Android games by FribbeGames</h1>
+        <p class="gp-intro">{len(listed) - 1} games and one app from a small independent studio. Pick a genre, read about a game and try it on Google Play.</p>
+        <p class="gp-hub-jump">{jump}</p>
+      </section>
+
+{body}
+    </main>
+{FOOTER}
+  </body>
+</html>
+"""
+
+
+def update_homepage() -> None:
+    """Point the homepage's structured data at the game pages and tag its Play buttons."""
+    path = ROOT / "index.html"
+    s = path.read_text(encoding="utf-8")
+    m = re.search(r'(<script type="application/ld\+json">\n)(.*?)(\n    </script>)', s, re.S)
+    data = json.loads(m.group(2))
+    by_url = {page_url(g): g for g in GAMES}
+    keep = [n for n in data["@graph"] if n.get("url") not in by_url and n.get("@type") != "ItemList"]
+    for node in keep:
+        if node.get("@type") == "Organization":
+            node["sameAs"] = [PLAY_DEV]
+    keep.append({"@type": "ItemList", "@id": f"{SITE}/#games", "name": "FribbeGames games and apps",
+                 "itemListElement": [{"@type": "ListItem", "position": i, "url": page_url(g), "name": g["full_name"]}
+                                     for i, g in enumerate(GAMES, 1)]})
+    data["@graph"] = keep
+    s = s[:m.start(2)] + json.dumps(data, indent=2, ensure_ascii=False) + s[m.end(2):]
+    for g in GAMES:
+        plain = f'href="{play_url(g)}"'
+        s = s.replace(plain, f'href="{play_link(g, "home_card")}"')
+    path.write_text(s, encoding="utf-8", newline="")
 
 
 def check_media(game: dict) -> None:
@@ -410,8 +543,12 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(game, cards), encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT).as_posix())
+    hub = ROOT / "games" / "index.html"
+    hub.write_text(render_hub(cards), encoding="utf-8", newline="\n")
+    print("wrote games/index.html")
     for game in GAMES:
         link_homepage(game)
+    update_homepage()
     write_sitemap()
     print("wrote sitemap.xml")
 

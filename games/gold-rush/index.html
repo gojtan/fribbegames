@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/assets/games/gold-rush/hero-bg.webp">
+    <link rel="preload" as="image" href="/assets/games/gold-rush/gameplay-poster.webp">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -27,7 +27,10 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "VideoGame",
+      "@type": [
+        "VideoGame",
+        "MobileApplication"
+      ],
       "@id": "https://fribbegames.se/games/gold-rush/#game",
       "name": "Gold Rush: Hook & Haul",
       "alternateName": "Gold Rush: Hook & Haul",
@@ -73,7 +76,10 @@
       "@id": "https://fribbegames.se/#organization",
       "name": "FribbeGames",
       "url": "https://fribbegames.se/",
-      "logo": "https://fribbegames.se/assets/apple-touch-icon.png"
+      "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/developer?id=Fribbe"
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -88,7 +94,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Games",
-          "item": "https://fribbegames.se/#games"
+          "item": "https://fribbegames.se/games/"
         },
         {
           "@type": "ListItem",
@@ -141,7 +147,7 @@
       "description": "Gold Rush: Hook & Haul gameplay: a swinging hook grabbing gold nuggets and gems in a mine",
       "thumbnailUrl": "https://fribbegames.se/assets/games/gold-rush/gameplay-poster.webp",
       "contentUrl": "https://fribbegames.se/assets/games/gold-rush/gameplay.mp4",
-      "uploadDate": "2026-12-15",
+      "uploadDate": "2026-12-15T00:00:00+01:00",
       "duration": "PT14S"
     }
   ]
@@ -157,7 +163,7 @@
         </a>
         <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
         <nav class="navlinks" id="navigation" aria-label="Main navigation">
-          <a href="/#games" aria-current="page">Our games</a>
+          <a href="/games/" aria-current="page">Our games</a>
           <a href="/#about">About</a>
           <a href="/support.html">Support</a>
           <a href="/beta.html">Beta testing</a>
@@ -170,21 +176,22 @@
         <div class="gp-hero-bg" style="background-image:url('/assets/games/gold-rush/hero-bg.webp')" aria-hidden="true"></div>
         <div class="wrap gp-hero-grid">
           <div class="gp-hero-text">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#games">Games</a> / <span aria-current="page">Gold Rush: Hook &amp; Haul</span></nav>
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Gold Rush: Hook &amp; Haul</span></nav>
             <div class="eyebrow">Arcade gold mining · Android</div>
             <h1>Gold Rush: Hook &amp; Haul</h1>
             <p class="gp-tagline">Every cast is a choice: a quick gem now, or a heavy nugget before the clock runs out?</p>
             <p class="gp-intro">Gold Rush: Hook &amp; Haul is an arcade gold mining game. Your hook swings back and forth on its own, and you choose the moment to launch it. Haul gold nuggets, diamonds, rubies and treasure chests to the surface, and use dynamite on a catch you do not want.</p>
             <div class="actions">
-              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots ↓</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Arcade</li><li>Mining</li><li>Casual</li><li>Offline</li></ul>
           </div>
           <div class="gp-phone">
-            <video autoplay muted loop playsinline preload="metadata" poster="/assets/games/gold-rush/gameplay-poster.webp" width="540" height="960" aria-label="Gold Rush: Hook &amp; Haul gameplay: a swinging hook grabbing gold nuggets and gems in a mine">
+            <video muted loop playsinline preload="none" poster="/assets/games/gold-rush/gameplay-poster.webp" width="540" height="960" aria-label="Gold Rush: Hook &amp; Haul gameplay: a swinging hook grabbing gold nuggets and gems in a mine">
               <source src="/assets/games/gold-rush/gameplay.mp4" type="video/mp4">
             </video>
+            <button type="button" class="gp-video-toggle" aria-label="Pause gameplay video"><span aria-hidden="true"></span></button>
           </div>
         </div>
       </section>
@@ -314,7 +321,7 @@
             <h2>Grab your hook</h2>
             <p>Gold Rush: Hook &amp; Haul is free on Google Play for Android.</p>
           </div>
-          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.goldrushhook&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_cta" target="_blank" rel="noopener noreferrer" aria-label="Get Gold Rush: Hook &amp; Haul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 
@@ -324,7 +331,7 @@
             <div class="eyebrow">More from FribbeGames</div>
             <h2 id="more-title">If you like Gold Rush: Hook &amp; Haul</h2>
           </div>
-          <a class="textlink" href="/#games">All games →</a>
+          <a class="textlink" href="/games/">All games →</a>
         </div>
         <div class="gp-related">
             <a class="gp-related-card" href="/games/boltglide/">
@@ -354,7 +361,7 @@
           <a class="footer-brand" href="/">
             <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
           <nav class="footer-links" aria-label="Footer navigation">
-            <a href="/#games">Our games</a>
+            <a href="/games/">Our games</a>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
             <a href="/privacy.html">Privacy policy</a>
