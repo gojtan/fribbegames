@@ -378,8 +378,8 @@ GROUPS = [
      "Build something that keeps growing while you are away: dungeons, bakeries, gardens, harbors and space stations.",
      ["delvenomics", "moon-bakery", "lumen-grove", "cinderquay", "orbit-station", "oathdelver"]),
     ("puzzle", "Puzzle and relaxing games",
-     "Clever little puzzles and calm coloring, made to be played at your own pace.",
-     ["cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),
+     "Daily brain teasers, clever little puzzles and calm coloring, made to be played at your own pace.",
+     ["ponderwick", "cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),
     ("action", "Arcade and strategy games",
      "Quick runs, well-timed casts and towers against a candy swarm.",
      ["sugar-swarm", "gold-rush", "boltglide"]),
@@ -649,7 +649,7 @@ def render_press(cards: dict[str, dict]) -> str:
           </article>""")
     title = "Press Kit – FribbeGames, Indie Android Games from Sweden"
     desc = ("Press kit for FribbeGames, an indie studio in Sweden: studio facts, logos, key art, gameplay "
-            "clips and fact sheets for 13 Android games and one app.")
+            f"clips and fact sheets for {sum(not is_app(g) for g in GAMES)} Android games and one app.")
     logos = [("fribbegames.png", "Logo with cat", "1000x667"), ("fribbegames34.png", "Wide wordmark", "1000x333"),
              ("fribbegamesikon.png", "Cat icon", "809x800")]
     logo_html = "\n".join(

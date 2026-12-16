@@ -1054,6 +1054,95 @@ GAMES: list[dict] = [
         "related": ["gold-rush", "sugar-swarm", "oathdelver"],
     },
     {
+        "slug": "ponderwick",
+        "name": "Ponderwick",
+        "full_name": "Ponderwick: Daily Puzzles",
+        "package": "com.fribbegames.ponderwick",
+        "home_card": "ponderwick",
+        "seo_title": "Ponderwick – Daily Logic & Word Puzzles | FribbeGames",
+        "meta_description": (
+            "Ponderwick is a daily puzzle game for Android: seven fresh brain teasers every day, six logic "
+            "puzzles and a word game, in a cozy candlelit study."),
+        "kicker": "Daily logic & word puzzles · Android",
+        "tagline": "Seven fresh brain teasers every day, in a cozy candlelit study.",
+        "intro": (
+            "Ponderwick is a daily puzzle collection. Every day brings a new set of seven short puzzles, from a "
+            "gentle warm-up to a proper head-scratcher: six logic puzzles and one word game. Everyone gets the "
+            "same set, so you can compare results with friends, keep your streak going and fill your curio "
+            "cabinet one day at a time."),
+        "genres": ["Daily puzzles", "Logic", "Word game", "Brain teasers"],
+        "accent": "#f0c27a", "glow": "#5b4189",
+        "features_intro": "A few calm minutes a day. Videos only play when you choose them.",
+        "features": [
+            ("Seven puzzles a day",
+             "Lamplight, Waterworks, Owlery, Inkblot, Bridgework, Thread and Kindred, easiest first. The "
+             "weekend sets are a little harder."),
+            ("Logic without guessing",
+             "Every logic puzzle is generated with exactly one solution and can be solved by reasoning alone."),
+            ("Kindred, the word game",
+             "Guess the hidden word. Every guess is ranked by how close it is in meaning, so each try "
+             "points you nearer."),
+            ("Fill the curio cabinet",
+             "Each finished set adds a curio to that week's shelf. A perfect week brings a rare piece, and long "
+             "streaks earn treasures for the top shelf."),
+            ("Streaks and the archive",
+             "Keep a daily streak, save it once a week when life gets in the way, and catch up on past days "
+             "in the archive."),
+            ("Free play and stats",
+             "Play any puzzle type in Easy, Medium or Hard, beat your best times and follow your stats for "
+             "every puzzle."),
+        ],
+        "loop_title": "The daily routine",
+        "loop": [
+            ("Open", "A new set of seven puzzles is waiting every day."),
+            ("Solve", "Work from the warm-up to the head-scratcher."),
+            ("Collect", "Finish the set and a curio lands on the shelf."),
+            ("Share", "Compare your result with friends who got the same set."),
+        ],
+        "video": {"alt": "Ponderwick gameplay: solving the Inkblot, Kindred and Bridgework daily puzzles",
+                  "duration": "PT15S"},
+        "hero_alt": "Ponderwick key art, an owl reading a star book by candlelight next to an hourglass",
+        "screenshots": shots(
+            ("daily-set", "Seven fresh puzzles every day"),
+            ("kindred", "Find the hidden word by its meaning"),
+            ("inkblot", "Ink a hidden picture from the number clues"),
+            ("bridgework", "Link every island with bridges"),
+            ("thread", "Draw one closed loop around the clues"),
+            ("waterworks", "Turn the pipes and let the water flow"),
+            ("curio", "Finish the set and win a new curio"),
+            ("cabinet", "Fill your curio cabinet week by week"),
+        ),
+        "facts": [
+            ("Genre", "Daily puzzle collection"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Puzzles", "7 a day: 6 logic puzzles and 1 word game"), ("Free play", "Easy, Medium and Hard"),
+            ("Cloud backup", "Yes, via Google Play Games"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("What kind of game is Ponderwick?",
+             "Ponderwick is a daily puzzle game. Every day you get seven short puzzles: six logic puzzles, such "
+             "as a picture logic puzzle (nonogram), a bridges puzzle and a loop puzzle, plus Kindred, a word "
+             "game where you find a hidden word by its meaning."),
+            ("Does everyone get the same puzzles?",
+             "Yes. The daily set is the same for every player, so you can share your result and compare it "
+             "with friends."),
+            ("Do I ever have to guess?",
+             "No. Every logic puzzle has exactly one solution and can be solved by reasoning alone. If you get "
+             "stuck, a hint fixes or places one piece for you."),
+            ("What happens if I miss a day?",
+             "After a streak of two days or more you can save it once a week with a streak saver. Missed days "
+             "stay in the archive, where the last seven days are free to catch up on."),
+            ("Is Ponderwick free?",
+             "Yes, Ponderwick is free on Google Play. Optional purchases remove ad videos, open the whole "
+             "archive, add hint packs or unlock extra lighting themes."),
+            ("Can I move my progress to a new phone?",
+             "Yes. Save a cloud backup with Google Play Games before switching phones and restore it on the "
+             "new one."),
+        ],
+        "cta": "Open today's puzzles",
+        "related": ["cratewhirl", "tintwell", "rune-razzle"],
+    },
+    {
         "slug": "weatherblend",
         "kind": "app",
         "name": "WeatherBlend",
