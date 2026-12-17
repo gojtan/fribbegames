@@ -14,7 +14,9 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +25,7 @@ from game_pages_data import GAMES  # noqa: E402
 from guide_data import GUIDES  # noqa: E402
 
 SITE = "https://fribbegames.se"
-TODAY = "2026-12-15"
+TODAY = "2026-12-15"  # video uploadDate in the JSON-LD
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=8385019730974479116"
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
@@ -756,11 +758,22 @@ def link_homepage(game: dict) -> None:
     path.write_text(s, encoding="utf-8", newline="")
 
 
+def last_modified(loc: str) -> str:
+    """Date the page's file last changed: its last commit, or today if it has uncommitted changes."""
+    rel = loc[len(SITE) + 1:]
+    rel = rel + "index.html" if rel == "" or rel.endswith("/") else rel
+    git = ["git", "-C", str(ROOT)]
+    dirty = subprocess.run(git + ["diff", "--numstat", "HEAD", "--", rel], capture_output=True, text=True).stdout.strip()
+    stamp = "" if dirty else subprocess.run(git + ["log", "-1", "--format=%cs", "--", rel],
+                                            capture_output=True, text=True).stdout.strip()
+    return stamp or date.today().isoformat()
+
+
 def write_sitemap() -> None:
     urls = [(SITE + path, prio) for path, prio in STATIC_PAGES]
     urls[1:1] = [(page_url(g), "0.8") for g in GAMES] + [(page_url(BY_SLUG[k]) + "guide/", "0.7") for k in GUIDES]
     body = "".join(
-        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{prio}</priority>\n  </url>\n"
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{last_modified(loc)}</lastmod>\n    <priority>{prio}</priority>\n  </url>\n"
         for loc, prio in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
