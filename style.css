@@ -1336,19 +1336,13 @@ form .btn {
 
 .gp-feature h3 {
   font-size:20px;
-  margin:14px 0 10px
+  margin:0 0 10px
 }
 
 .gp-feature p {
   color:var(--muted);
   font-size:14.5px;
   margin:0
-}
-
-.gp-num {
-  font:12px monospace;
-  letter-spacing:1.5px;
-  color:var(--gp-accent)
 }
 
 .gp-band {
@@ -1434,15 +1428,15 @@ form .btn {
   padding:12px 0
 }
 
-.gp-loop .gp-num {
+.gp-loop .gp-dot {
   grid-row:span 2;
-  width:48px;
-  height:48px;
+  justify-self:center;
+  width:13px;
+  height:13px;
+  margin-top:8px;
   border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:var(--bg);
-  border:1px solid color-mix(in srgb,var(--gp-accent) 60%,var(--line));
+  background:var(--gp-accent);
+  box-shadow:0 0 0 5px var(--bg);
   position:relative
 }
 

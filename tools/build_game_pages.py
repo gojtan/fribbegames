@@ -211,13 +211,12 @@ def render(game: dict, cards: dict[str, dict]) -> str:
     facts = "\n".join(f"            <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in game["facts"])
     features = "\n".join(
         f"""          <article class="gp-feature">
-            <span class="gp-num">{i:02d}</span>
             <h3>{e(t)}</h3>
             <p>{e(body)}</p>
-          </article>""" for i, (t, body) in enumerate(game["features"], 1))
+          </article>""" for t, body in game["features"])
     loop = "\n".join(
-        f"""          <li><span class="gp-num">{i:02d}</span><strong>{e(t)}</strong><span>{e(body)}</span></li>"""
-        for i, (t, body) in enumerate(game["loop"], 1))
+        f"""          <li><span class="gp-dot" aria-hidden="true"></span><strong>{e(t)}</strong><span>{e(body)}</span></li>"""
+        for t, body in game["loop"])
     shots = "\n".join(
         f"""            <li><img src="{base}{f}" alt="{e(alt)}" loading="lazy" decoding="async" width="{shot_w}" height="{shot_h}"></li>"""
         for f, alt in game["screenshots"])
