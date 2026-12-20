@@ -214,9 +214,6 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <h3>{e(t)}</h3>
             <p>{e(body)}</p>
           </article>""" for t, body in game["features"])
-    loop = "\n".join(
-        f"""          <li><span class="gp-dot" aria-hidden="true"></span><strong>{e(t)}</strong><span>{e(body)}</span></li>"""
-        for t, body in game["loop"])
     shots = "\n".join(
         f"""            <li><img src="{base}{f}" alt="{e(alt)}" loading="lazy" decoding="async" width="{shot_w}" height="{shot_h}"></li>"""
         for f, alt in game["screenshots"])
@@ -229,7 +226,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
     hero_bg = "hero-bg.webp"
     shots_class = "gp-shots gp-shots--wide" if wide(game) else "gp-shots"
     crumb = "Apps" if app else "Games"
-    features_title = f"What {name} does" if app else f"What you do in {name}"
+    features_title = e(game["features_h"])
     more_title = "Games from the same studio" if app else f"If you like {name}"
     free_line = (f"{e(game['full_name'])} is free on Google Play for Android phones."
                  if app else f"{e(game['full_name'])} is free on Google Play for Android.")
@@ -276,7 +273,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <p class="gp-intro">{e(game['intro'])}</p>
             <div class="actions">
               <a class="btn gp-play" href="{play_link(game, 'game_hero')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
-              <a class="textlink" href="{'guide/' if game['slug'] in GUIDES else '#screenshots'}">{'Read the guide →' if game['slug'] in GUIDES else 'See screenshots ↓'}</a>
+              <a class="textlink" href="{'guide/' if game['slug'] in GUIDES else '#screenshots'}">{'Read the guide' if game['slug'] in GUIDES else 'See screenshots'}</a>
             </div>
             <ul class="gp-chips" aria-label="{'Categories' if app else 'Genres'}">{chips}</ul>
           </div>
@@ -287,7 +284,6 @@ def render(game: dict, cards: dict[str, dict]) -> str:
       <section class="wrap gp-section" aria-labelledby="features-title">
         <div class="sectionhead">
           <div>
-            <div class="eyebrow">{'The app' if app else 'The game'}</div>
             <h2 id="features-title">{features_title}</h2>
           </div>
           <p>{e(game['features_intro'])}</p>
@@ -301,8 +297,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="eyebrow">Screenshots</div>
-              <h2 id="shots-title">A look inside {name}</h2>
+              <h2 id="shots-title">{e(game['shots_h'])}</h2>
             </div>
             <div class="gp-shots-nav">
               <button type="button" class="gp-arrow" data-dir="-1" aria-label="Previous screenshots">←</button>
@@ -315,27 +310,12 @@ def render(game: dict, cards: dict[str, dict]) -> str:
         </div>
       </section>
 
-      <section class="wrap gp-section gp-split" aria-labelledby="loop-title">
+      <section class="wrap gp-section gp-faq" aria-labelledby="faq-title">
         <div>
-          <div class="eyebrow">{'How it works' if app else 'How it plays'}</div>
-          <h2 id="loop-title">{e(game['loop_title'])}</h2>
-          <ol class="gp-loop">
-{loop}
-          </ol>
-        </div>
-        <div>
-          <div class="eyebrow">{'App facts' if app else 'Game facts'}</div>
-          <h2>At a glance</h2>
+          <h2 id="faq-title">Good to know</h2>
           <dl class="gp-facts">
 {facts}
           </dl>
-        </div>
-      </section>
-
-      <section class="wrap gp-section gp-faq" aria-labelledby="faq-title">
-        <div>
-          <div class="eyebrow">FAQ</div>
-          <h2 id="faq-title">Questions about {name}</h2>
           <p class="gp-muted">{f'Tips and numbers: <a class="textlink" href="guide/">{name} guide</a>. ' if game['slug'] in GUIDES else ''}Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
         </div>
         <div>
@@ -357,10 +337,9 @@ def render(game: dict, cards: dict[str, dict]) -> str:
       <section class="wrap gp-section" aria-labelledby="more-title">
         <div class="sectionhead">
           <div>
-            <div class="eyebrow">More from FribbeGames</div>
             <h2 id="more-title">{more_title}</h2>
           </div>
-          <a class="textlink" href="/games/">All games →</a>
+          <a class="textlink" href="/games/">All games</a>
         </div>
         <div class="gp-related">
 {related_html(game, cards)}
@@ -404,7 +383,6 @@ def render_hub(cards: dict[str, dict]) -> str:
         sections.append(f"""      <section class="wrap gp-section gp-hub-group" id="{key}" aria-labelledby="{key}-title">
         <div class="sectionhead">
           <div>
-            <div class="eyebrow">{len(slugs)} {'app' if key == 'apps' else 'games'}</div>
             <h2 id="{key}-title">{title}</h2>
           </div>
           <p>{blurb}</p>
@@ -673,13 +651,11 @@ def render_press(cards: dict[str, dict]) -> str:
 
       <section class="wrap gp-section gp-split" aria-labelledby="studio-title">
         <div>
-          <div class="eyebrow">The studio</div>
           <h2 id="studio-title">About FribbeGames</h2>
           <p>FribbeGames is a small independent game studio in Sweden. It makes free mobile games for Android: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners, plus the weather app WeatherBlend. The name comes from Fribbe, the studio cat.</p>
           <p>Every game is free to play. Ads are always optional rewarded videos that players choose to watch; there are no forced ads between levels.</p>
         </div>
         <div>
-          <div class="eyebrow">Fact sheet</div>
           <h2>At a glance</h2>
           <dl class="gp-facts">
             <div><dt>Developer</dt><dd>FribbeGames</dd></div>
@@ -698,7 +674,6 @@ def render_press(cards: dict[str, dict]) -> str:
         <div class="wrap">
           <div class="sectionhead">
             <div>
-              <div class="eyebrow">Brand</div>
               <h2 id="logos-title">Logos</h2>
             </div>
             <p>Transparent PNG files. Please don't change the colors or redraw the cat.</p>
@@ -712,7 +687,6 @@ def render_press(cards: dict[str, dict]) -> str:
       <section class="wrap gp-section" aria-labelledby="titles-title">
         <div class="sectionhead">
           <div>
-            <div class="eyebrow">Fact sheets</div>
             <h2 id="titles-title">Games and apps</h2>
           </div>
           <p>Short description, genre, links and media for every title.</p>
@@ -750,7 +724,7 @@ def link_homepage(game: dict) -> None:
     if 'class="game-more"' not in block:
         store = block.rindex('Get it on Google Play</a>') + len('Get it on Google Play</a>')
         link = (f'\n              <a class="game-more" href="{href}">'
-                f'More about {e(game["name"])} <span aria-hidden="true">→</span></a>')
+                f'More about {e(game["name"])}</a>')
         block = block[:store] + link + block[store:]
         block = re.sub(r"<h3>([^<]+)</h3>", rf'<h3><a href="{href}">\1</a></h3>', block, count=1)
         s = s[:start] + block + s[end:]

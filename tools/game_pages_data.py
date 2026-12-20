@@ -37,6 +37,8 @@ GAMES: list[dict] = [
             "climb. Then prestige for Soul Coins and do it all again, faster and bigger."),
         "genres": ["Idle", "Tycoon", "Management", "Incremental"],
         "accent": "#f2c15b", "glow": "#4b3bb8",
+        "features_h": 'Nineteen dungeons, starting with a rat cellar',
+        "shots_h": 'From the Rat Cellar to the Primordial Core',
         "features_intro": "Short sessions or long ones, both work. Here is what keeps the gold coming.",
         "features": [
             ("19 dungeons to discover",
@@ -127,6 +129,8 @@ GAMES: list[dict] = [
             "the boss waiting at the end of every region."),
         "genres": ["Idle RPG", "Auto-battle", "Loot", "Dark fantasy"],
         "accent": "#e6b866", "glow": "#2f5f86",
+        "features_h": 'Pick a class and fight through eight regions',
+        "shots_h": 'Gear, bosses and a bestiary',
         "features_intro": "An auto-battler where the choices are yours: class, gear, talents and where to go next.",
         "features": [
             ("Choose your class",
@@ -210,6 +214,8 @@ GAMES: list[dict] = [
             "simple routes into clever puzzles, and the fewer belts you use, the more stars you earn."),
         "genres": ["Logic puzzle", "Routing", "Planning", "Brain teaser"],
         "accent": "#ffbd72", "glow": "#2c6f86",
+        "features_h": 'Draw the belts, deliver the crates, use as few as you can',
+        "shots_h": '180 shifts across 18 districts',
         "features_intro": "Easy to start, hard to perfect. Every shift is a small routing puzzle.",
         "features": [
             ("Draw the belts, move the crates",
@@ -290,6 +296,8 @@ GAMES: list[dict] = [
             "timers, no pressure and no forced ads."),
         "genres": ["Match 3", "Puzzle", "Relaxing", "Casual"],
         "accent": "#d2a6ff", "glow": "#6b3fd4",
+        "features_h": 'Swaps, cascades and runes you make yourself',
+        "shots_h": 'Four worlds and 1,000 levels',
         "features_intro": "Think as long as you like. Every level is a fresh little puzzle.",
         "features": [
             ("Swap, match, cascade",
@@ -372,6 +380,8 @@ GAMES: list[dict] = [
             "every cookie, everywhere, all at once."),
         "genres": ["Idle", "Clicker", "Tycoon", "Cozy"],
         "accent": "#ffd36b", "glow": "#7a3fc8",
+        "features_h": 'A bakery that grows past the Moon',
+        "shots_h": 'Comets, aliens and a very hot oven',
         "features_intro": "Play in short bursts or for hours. Every cookie brings the next building closer.",
         "features": [
             ("Tap, combo, bake",
@@ -452,6 +462,8 @@ GAMES: list[dict] = [
             "into a shining world of aurora, crystals and orbiting stars."),
         "genres": ["Idle", "Garden", "Relaxing", "Cozy"],
         "accent": "#9df0d4", "glow": "#2a7c90",
+        "features_h": 'A glowing garden and the spirits who tend it',
+        "shots_h": 'From the first moss to the Dawn Path',
         "features_intro": "A garden game you can play in short bursts or leave to grow on its own.",
         "features": [
             ("A garden that grows with you",
@@ -533,6 +545,8 @@ GAMES: list[dict] = [
         "genres": ["Tower defense", "Strategy", "Casual", "Offline"],
         "accent": "#ff92c4", "glow": "#b44a82",
         "orientation": "landscape",
+        "features_h": 'Towers, candy and a cake to protect',
+        "shots_h": 'Ten candy worlds and their bosses',
         "features_intro": "Classic round-based tower defense, made for touch and full of candy.",
         "features": [
             ("Pop, split and splat",
@@ -612,6 +626,8 @@ GAMES: list[dict] = [
             "personalities and pick your favorite companion."),
         "genres": ["Merge", "Cozy", "Cats", "Decorating"],
         "accent": "#f3c38c", "glow": "#8f5c2c",
+        "features_h": 'Merge treats, serve guests, meet the cats',
+        "shots_h": 'A café full of cats',
         "features_intro": "Play at your own pace. No timers rushing you and no forced ads.",
         "features": [
             ("Merge café treats",
@@ -687,6 +703,8 @@ GAMES: list[dict] = [
             "to the surface, and use dynamite on a catch you do not want."),
         "genres": ["Arcade", "Mining", "Casual", "Offline"],
         "accent": "#ffcd52", "glow": "#8f5a12",
+        "features_h": 'One hook, a lot of gold and a few moving targets',
+        "shots_h": 'Down the gold trail',
         "features_intro": "Quick to learn and made for short sessions, one cast at a time.",
         "features": [
             ("Aim, hook and haul",
@@ -761,6 +779,8 @@ GAMES: list[dict] = [
             "broad strokes to the smallest details."),
         "genres": ["Color by number", "Relaxing", "Art", "Coloring"],
         "accent": "#ffae7c", "glow": "#b45a2c",
+        "features_h": 'Famous paintings and your own photos, one tap at a time',
+        "shots_h": 'Pictures waiting for color',
         "features_intro": "Fill a few areas in a short break, or settle in and finish the whole picture.",
         "features": [
             ("Color famous paintings",
@@ -834,6 +854,8 @@ GAMES: list[dict] = [
             "keeps working while you are away, so there is always something new when you come back."),
         "genres": ["Idle", "Space", "Builder", "Tycoon"],
         "accent": "#ffd166", "glow": "#3f3fbf",
+        "features_h": 'Build, research and trade in orbit',
+        "shots_h": 'Comets, ships and new star systems',
         "features_intro": "Start with one solar panel and one mine. End with a glowing station in orbit.",
         "features": [
             ("Build your space station",
@@ -913,6 +935,8 @@ GAMES: list[dict] = [
             "smelt it into bars and craft goods worth many times more."),
         "genres": ["Idle", "Mining", "Tycoon", "Harbor"],
         "accent": "#ff9b55", "glow": "#a6421c",
+        "features_h": 'A harbor among 16 volcano islands',
+        "shots_h": 'Smelters, markets and a harbor crew',
         "features_intro": "A calm idle tycoon for a few minutes or a long evening.",
         "features": [
             ("Chart 16 volcano islands",
@@ -993,6 +1017,8 @@ GAMES: list[dict] = [
         "genres": ["Runner", "Arcade", "Action", "Offline"],
         "accent": "#5fe2ff", "glow": "#b03ad8",
         "orientation": "landscape",
+        "features_h": 'One finger, a jetpack and five neon zones',
+        "shots_h": 'Ships, guardians and paint jobs',
         "features_intro": "A runner you can master, not an endless one.",
         "features": [
             ("One-finger controls",
@@ -1072,6 +1098,8 @@ GAMES: list[dict] = [
             "cabinet one day at a time."),
         "genres": ["Daily puzzles", "Logic", "Word game", "Brain teasers"],
         "accent": "#f0c27a", "glow": "#5b4189",
+        "features_h": 'Seven fresh puzzles every day',
+        "shots_h": 'Inkblot, Kindred, Bridgework and friends',
         "features_intro": "A few calm minutes a day. Videos only play when you choose them.",
         "features": [
             ("Seven puzzles a day",
@@ -1161,6 +1189,8 @@ GAMES: list[dict] = [
             "city in the world, with no account needed."),
         "genres": ["Weather", "Forecast", "Utility", "Android app"],
         "accent": "#7fe3d0", "glow": "#1f6e7a",
+        "features_h": 'Several forecasts blended into one',
+        "shots_h": 'Charts, hours and 14 days ahead',
         "features_intro": "One app, several forecasts, and a clear picture of how sure they are.",
         "features": [
             ("Weather from multiple sources",
