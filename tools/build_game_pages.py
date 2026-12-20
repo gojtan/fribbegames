@@ -356,7 +356,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
 GROUPS = [
     ("idle", "Idle and tycoon games",
      "Build something that keeps growing while you are away: dungeons, bakeries, gardens, harbors and space stations.",
-     ["delvenomics", "moon-bakery", "lumen-grove", "cinderquay", "orbit-station", "oathdelver"]),
+     ["delvenomics", "moon-bakery", "lumen-grove", "cragroost", "cinderquay", "orbit-station", "oathdelver"]),
     ("puzzle", "Puzzle and relaxing games",
      "Daily brain teasers, clever little puzzles and calm coloring, made to be played at your own pace.",
      ["ponderwick", "cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),

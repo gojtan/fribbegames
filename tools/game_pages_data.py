@@ -1171,6 +1171,95 @@ GAMES: list[dict] = [
         "related": ["cratewhirl", "tintwell", "rune-razzle"],
     },
     {
+        "slug": "cragroost",
+        "name": "Cragroost",
+        "full_name": "Cragroost: Idle Cliff Village",
+        "package": "com.fribbegames.cragroost",
+        "home_card": "cragroost",
+        "seo_title": "Cragroost – Idle Cliff Village Builder | FribbeGames",
+        "meta_description": (
+            "Cragroost is a calm idle tycoon for Android. Build a cozy village up a mountain cliff, plan your "
+            "neighbours, run the lift and climb to the summit."),
+        "kicker": "Idle village builder · Android",
+        "tagline": "A cozy mountain village that grows straight up a cliff, one ledge at a time.",
+        "intro": (
+            "Cragroost is a village builder with no flat land to spare, so your town climbs. Start on the valley "
+            "floor with a cottage and a goat pen, carve new ledges into the rock and fill them with cheeseries, "
+            "bakeries, inns and teahouses. The village keeps earning while you are away."),
+        "genres": ["Idle", "Tycoon", "Village builder", "Cozy"],
+        "accent": "#f2c46d", "glow": "#4a6f8f",
+        "features_h": "No flat land, so the village climbs",
+        "shots_h": "From the valley floor to the snowy summit",
+        "features_intro": "A calm tycoon for two minutes or an hour, where where you build matters.",
+        "features": [
+            ("Plan every ledge",
+             "Every building cares about its neighbours. A bakery sells more next to cottages, a cheesery wants "
+             "goats beside it, and nobody wants to live next to a noisy smithy. Fill a ledge with a full "
+             "district and every building there earns more."),
+            ("Keep the lift moving",
+             "Workers who live on their own ledge walk to work. Everyone else rides the lift. Upgrade it, extend "
+             "it higher, or let villagers huff up the stairs."),
+            ("A cable car above the clouds",
+             "Higher up, a cable car with gondolas carries workers to the top ledges. A smart tycoon builds homes "
+             "high up too."),
+            ("Four zones, 24 buildings",
+             "Climb from the Valley Floor to Cliffside, the Cloudline and the Summit. Each zone unlocks new "
+             "buildings, and the higher the inn, the more travellers pay for the view."),
+            ("24 landmarks to find",
+             "Dig deep enough and the cliff gives up its secrets: an old bell tower, a giant's nest, a frozen "
+             "waterfall, dragon bones and hanging gardens. Every landmark is kept forever."),
+            ("Move to a new cliff",
+             "When the village is ready, move to a richer cliff with a new shape. Earn Guild Seals for permanent "
+             "upgrades and build again, faster and taller."),
+        ],
+        "loop_title": "The village loop",
+        "loop": [
+            ("Carve", "Cut a new ledge into the cliff."),
+            ("Build", "Place buildings next to the right neighbours."),
+            ("Lift", "Keep workers moving to every ledge."),
+            ("Move", "Start again on a richer cliff with Guild Seals."),
+        ],
+        "video": {"alt": "Cragroost gameplay: a village of timbered houses climbing a cliff, a cable car above the clouds and lanterns at night",
+                  "duration": "PT14S"},
+        "hero_alt": "Cragroost key art, a village of timbered houses built on ledges up a mountain cliff",
+        "screenshots": shots(
+            ("cliff-village", "A village of timbered houses built on ledges up a cliff"),
+            ("neighbours", "A cheesery earning more next to the right neighbours"),
+            ("lift", "The lift panel, carrying workers to every ledge"),
+            ("cable-car", "A cable car serving the high ledges above the clouds"),
+            ("summit", "Snowy ledges at the summit of the cliff"),
+            ("night", "Lantern-lit inns and teahouses on the cliff at night"),
+            ("wishes", "Village wishes with coin and Guild Seal rewards"),
+            ("new-cliff", "Moving the village to a richer new cliff"),
+        ),
+        "facts": [
+            ("Genre", "Idle village builder"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Offline progress", "Up to 2 hours, longer with upgrades and landmarks"),
+            ("Cloud backup", "Optional, via Google Play Games"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does my village earn while I am away?",
+             "Yes. The village keeps earning coins while the game is closed, for up to 2 hours at first. Night "
+             "Lanterns and landmarks let it earn for longer."),
+            ("Why does it matter where I build?",
+             "Buildings earn more next to the neighbours they like, and less next to the ones they don't. Workers "
+             "also need the lift or the cable car to reach their ledge, so a good layout earns much more."),
+            ("What does moving to a new cliff do?",
+             "From ledge 8 you can move to a richer cliff with a new shape. You earn Guild Seals for permanent "
+             "upgrades, and every landmark you have found stays with you."),
+            ("Can I play Cragroost offline?",
+             "Yes. Cragroost plays offline and needs no account. Cloud backup through Google Play Games is "
+             "optional, for when you switch phones."),
+            ("Is Cragroost free?",
+             "Yes, Cragroost is free on Google Play. Optional in-app purchases save time, and optional rewarded "
+             "videos give boosts such as Market Day. There are no forced ads."),
+        ],
+        "cta": "Carve your first ledge",
+        "related": ["cinderquay", "lumen-grove", "delvenomics"],
+    },
+    {
         "slug": "weatherblend",
         "kind": "app",
         "name": "WeatherBlend",
