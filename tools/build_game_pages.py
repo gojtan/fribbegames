@@ -157,6 +157,7 @@ FOOTER = """    <footer>
             <a href="/games/">Our games</a>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
+            <a href="/discord/">Discord</a>
             <a href="/press/">Press kit</a>
             <a href="/privacy.html">Privacy policy</a>
             <a href="/terms.html">Terms of service</a>
