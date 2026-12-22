@@ -1277,7 +1277,7 @@ GAMES: list[dict] = [
             "their predictions and see where they agree or differ. Check the weather for your location or any "
             "city in the world, with no account needed."),
         "genres": ["Weather", "Forecast", "Utility", "Android app"],
-        "accent": "#ffc48a", "glow": "#7a3a78",
+        "accent": "#ffc48a", "glow": "#25466c",
         "features_h": 'Several forecasts in one landscape',
         "shots_h": 'A sky that follows your weather',
         "features_intro": "One app, several forecasts, and a clear picture of how sure they are.",
