@@ -69,8 +69,8 @@ SOURCES = {
                    "07_wishes", "08_new_cliff"],
                   "Cragroost/assets/branding/feature_graphic.png", "Cragroost/assets/icons/icon_512.png", None),
     "weatherblend": ("WeatherBlend/store/screenshots",
-                     ["01_blend", "02_compare", "03_14_days", "04_hourly", "05_sources"],
-                     "WeatherBlend/WeatherBlend-banner-1024x500.png", "WeatherBlend/WeatherBlend-icon-512x512.png",
+                     ["01_agree", "02_compare", "03_14_days", "04_sky", "05_hourly", "06_world", "07_sources"],
+                     "WeatherBlend/store/feature_graphic.png", "WeatherBlend/WeatherBlend-icon-512x512.png",
                      "WeatherBlend/store/raw/now.png"),
 }
 

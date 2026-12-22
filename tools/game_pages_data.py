@@ -1277,14 +1277,14 @@ GAMES: list[dict] = [
             "their predictions and see where they agree or differ. Check the weather for your location or any "
             "city in the world, with no account needed."),
         "genres": ["Weather", "Forecast", "Utility", "Android app"],
-        "accent": "#7fe3d0", "glow": "#1f6e7a",
-        "features_h": 'Several forecasts blended into one',
-        "shots_h": 'Charts, hours and 14 days ahead',
+        "accent": "#ffc48a", "glow": "#7a3a78",
+        "features_h": 'Several forecasts in one landscape',
+        "shots_h": 'A sky that follows your weather',
         "features_intro": "One app, several forecasts, and a clear picture of how sure they are.",
         "features": [
             ("Weather from multiple sources",
-             "See a combined temperature forecast next to each provider, how many sources go into the average "
-             "and how far apart their predictions are."),
+             "On the Now page every ridge is a weather source and the white line is their average. Ridges close "
+             "together mean the forecasts agree. When they drift apart, the app tells you by how much."),
             ("A 14-day outlook",
              "Plan ahead with daily temperature ranges, wind and precipitation where forecast data is available. "
              "Tap a day to open its hourly forecast."),
@@ -1309,13 +1309,15 @@ GAMES: list[dict] = [
             ("Read", "See where sources agree, hour by hour and day by day."),
         ],
         "video": None,
-        "phone_alt": "WeatherBlend app: the average forecast for Stockholm from five weather sources",
-        "hero_alt": "WeatherBlend artwork, a cloud in front of a glowing moon",
+        "phone_alt": "WeatherBlend app: Umeå at sunrise, with each weather source drawn as a ridge and the average as a white line",
+        "hero_alt": "WeatherBlend artwork, a sunrise over layered ridges with a white forecast line",
         "screenshots": shots(
-            ("blend", "Many forecasts, one clear view: the average from several weather sources"),
-            ("compare", "See where forecasts differ on one chart"),
-            ("14-days", "Plan 14 days ahead with highs, lows, wind and rain"),
-            ("hourly", "Hour by hour forecast for any day"),
+            ("agree", "See if the forecasts agree: every ridge is a weather source"),
+            ("compare", "Compare weather hour by hour, with all sources on one chart"),
+            ("14-days", "The next 14 days at a glance, each day in the colors of its weather"),
+            ("sky", "A sky that follows your weather: rain over Bergen"),
+            ("hourly", "Open a day and see temperature, wind and rain for every hour"),
+            ("world", "Cities all over the world: night in New York"),
             ("sources", "Choose your weather sources and turn each provider on or off"),
         ),
         "facts": [
