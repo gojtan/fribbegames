@@ -22,7 +22,7 @@ DESK = Path.home() / "Desktop"
 SOURCES = {
     "cratewhirl": ("CrateWhirl/assets/branding/store/screenshots",
                    ["01_routes", "02_puzzles", "03_stars", "04_depot", "05_neighbors", "06_journey", "07_modes", "08_style"],
-                   "CrateWhirl/marketing/store-1.0.2/cratewhirl-banner-1024x500.png", "CrateWhirl/ikon.png", None),
+                   "CrateWhirl/assets/branding/store/feature_graphic.png", "CrateWhirl/assets/icons/icon_512.png", None),
     "oathdelver": ("Oathdelver/assets/branding/screenshots",
                    ["01_battle", "02_regions", "03_build", "04_gear", "05_dungeons", "06_mounts", "07_idle"],
                    "Oathdelver/assets/branding/feature_graphic.png", "Oathdelver/icon_512x512.png", None),
