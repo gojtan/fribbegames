@@ -194,43 +194,6 @@ header {
   filter:drop-shadow(0 25px 30px #0005)
 }
 
-.art-caption {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:15px;
-  font:11px monospace;
-  color:#a6ad9d;
-  letter-spacing:1.5px;
-  margin-top:20px
-}
-
-.art-caption:before,.art-caption:after {
-  content:'';
-  width:35px;
-  height:1px;
-  background:var(--line)
-}
-
-.ticker {
-  border-block:1px solid var(--line);
-  padding:15px 0;
-  color:#aebba5;
-  font:11px monospace;
-  letter-spacing:2px
-}
-
-.ticker .wrap {
-  display:flex;
-  justify-content:space-between;
-  gap:20px
-}
-
-.ticker b {
-  color:var(--accent);
-  font-weight:400
-}
-
 section {
   padding:80px 0
 }
@@ -286,9 +249,7 @@ h3 {
   margin:36px 0 0;
   padding:22px 0 0;
   border-top:1px solid var(--line);
-  font:11px monospace;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
+  font-size:14px;
   color:var(--muted)
 }
 
@@ -766,9 +727,7 @@ footer {
 }
 
 .sidenav strong {
-  font:11px monospace;
-  text-transform:uppercase;
-  letter-spacing:1px;
+  font-size:14px;
   color:var(--accent);
   margin-bottom:10px
 }
@@ -826,8 +785,7 @@ footer {
 }
 
 .meta {
-  font:11px monospace;
-  letter-spacing:1px;
+  font-size:14px;
   color:#aebba5
 }
 
@@ -1037,16 +995,6 @@ form .btn {
     padding:10px 35px 20px;
     max-width:400px;
     margin:auto
-  }
-  .art-caption {
-    font-size:9px;
-    margin-top:5px
-  }
-  .ticker .wrap {
-    flex-wrap:wrap;
-    justify-content:center;
-    font-size:9px;
-    gap:8px 20px
   }
   .sectionhead {
     display:block
@@ -1685,8 +1633,7 @@ form .btn {
 
 .gp-hub-jump {
   margin-top:22px;
-  font:13px monospace;
-  letter-spacing:.5px;
+  font-size:14px;
   color:#aab3a3
 }
 
@@ -1739,7 +1686,7 @@ form .btn {
   color:#aab3a3
 }
 
-.gd-toc a {
+.gd-toc ol a {
   color:#e8ede3
 }
 
@@ -1786,9 +1733,7 @@ form .btn {
 .gd-tip strong {
   display:block;
   color:var(--gp-accent);
-  font:12px monospace;
-  letter-spacing:1px;
-  text-transform:uppercase;
+  font-size:14px;
   margin-bottom:4px
 }
 
@@ -1813,9 +1758,7 @@ form .btn {
 }
 
 .gd-table thead th {
-  font:12px monospace;
-  letter-spacing:1px;
-  text-transform:uppercase;
+  font-size:14px;
   color:#aab3a3;
   background:#ffffff08
 }
@@ -1885,8 +1828,7 @@ form .btn {
 }
 
 .pk-meta {
-  font:12px monospace;
-  letter-spacing:.5px;
+  font-size:14px;
   color:#aab3a3 !important
 }
 
