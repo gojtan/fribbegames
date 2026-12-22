@@ -1261,6 +1261,87 @@ GAMES: list[dict] = [
         "related": ["cinderquay", "lumen-grove", "delvenomics"],
     },
     {
+        "slug": "claywake",
+        "name": "Claywake",
+        "full_name": "Claywake: Idle Golem Builder",
+        "package": "com.fribbegames.claywake",
+        "home_card": "claywake",
+        "seo_title": "Claywake – Idle Golem Builder for Android | FribbeGames",
+        "meta_description": (
+            "Claywake is an idle golem builder for Android. Fire clay parts in your kiln, press them onto your "
+            "golem and watch it fight on its own."),
+        "kicker": "Idle golem builder · Android",
+        "tagline": "Fire the kiln, wear what comes out, and wake a clay giant.",
+        "intro": (
+            "In Claywake your hero is made, not hired. Every firing bakes a piece of clay: a horned head, a round "
+            "belly, a hammer fist or a glowing rune. Press it onto your golem and it changes in front of you, or "
+            "crush it and let the clay feed the next firing."),
+        "genres": ["Idle", "Golem builder", "Auto battle", "Incremental"],
+        "accent": "#f08a4b", "glow": "#8f4526",
+        "features_h": "What you see fighting is what you built",
+        "shots_h": "From cracked mud to starclay",
+        "features_intro": "The golem does the fighting. You decide what it is made of.",
+        "features": [
+            ("Seven parts, six kinds of clay",
+             "Head, core, arms, legs, glaze and rune, baked in anything from cracked mud to glassy obsidian and "
+             "star-flecked starclay. Every part shows on the golem."),
+            ("Battles that run themselves",
+             "Your golem trades blows with bog toads, quarry moles and shale crabs while you tend the kiln. A "
+             "crowned boss blocks the road every tenth stage. When the ring is full, tap for a Slam."),
+            ("Match the clay",
+             "Five special clays carry a seal. Wear two, four or six parts of the same one and its power wakes, "
+             "so sometimes the weaker part is the right part."),
+            ("A hotter kiln",
+             "Raise the kiln through twenty levels and finer clay comes out more often. The full odds are there "
+             "to read in the game."),
+            ("149 kinds of parts to find",
+             "The gallery remembers every kind you have fired, even the ones you crushed. Each new find earns "
+             "you a little more clay from fights."),
+            ("The Great Firing",
+             "When the road gets too steep, give your golem back to the kiln. The next one is born with heart "
+             "clay inside and stays stronger for good."),
+        ],
+        "video": {"alt": "Claywake gameplay: a mud golem gets a porcelain core, an obsidian arm and a starclay head, then goes back into the kiln",
+                  "duration": "PT14S"},
+        "hero_alt": "Claywake key art, a terracotta golem with burning shoulders punching a crowned beetle",
+        "screenshots": shots(
+            ("evolution", "The same golem as a lump of mud, in mixed clay and as a starclay giant"),
+            ("new-part", "A new obsidian head compared with the equipped stoneware one"),
+            ("boss", "A porcelain golem landing a Slam on a crowned beetle boss"),
+            ("clay-set", "A golem dressed in leaves from matching Bramble clay parts"),
+            ("gallery", "The gallery of porcelain parts, with silhouettes for the ones left to find"),
+            ("kiln", "Upgrading the kiln to level 9 for finer clay"),
+            ("idle", "An obsidian golem fighting in the Thornwood Clearing"),
+        ),
+        "facts": [
+            ("Genre", "Idle golem builder"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED),
+            ("Offline progress", "Up to 8 hours, longer with workshop research"),
+            ("Cloud backup", "Optional, via Google Play Games"),
+            ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("Does my golem keep working while I am away?",
+             "Yes. It gathers clay for up to 8 hours while the game is closed, and workshop research makes that "
+             "longer. The kiln also fills up again by itself."),
+            ("Should I always equip the part with the highest numbers?",
+             "Not always. Two, four or six parts of the same special clay give bonuses such as heavier blows or "
+             "more health, and those can beat a stronger single part. The game shows the change in power before "
+             "you choose."),
+            ("What do I keep after a Great Firing?",
+             "Your workshop research, charms, trial levels and gallery stay. The stage, the parts your golem "
+             "wears, your clay and the kiln level start over. The Great Firing opens at stage 7-1."),
+            ("Can I play Claywake offline?",
+             "Yes. Claywake plays offline and needs no account. Cloud backup through Google Play Games is "
+             "optional, for when you switch phones."),
+            ("Is Claywake free?",
+             "Yes, Claywake is free on Google Play, with optional in-app purchases. Rewarded videos are optional "
+             "too, for bonuses such as extra kiln charges. There are no forced ads."),
+        ],
+        "cta": "Light the kiln",
+        "related": ["oathdelver", "delvenomics", "cragroost"],
+    },
+    {
         "slug": "weatherblend",
         "kind": "app",
         "name": "WeatherBlend",
