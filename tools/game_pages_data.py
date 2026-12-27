@@ -22,6 +22,7 @@ GAMES: list[dict] = [
     {
         "slug": "delvenomics",
         "name": "Delvenomics",
+        "trailer": "JMZd_6qwENU",
         "full_name": "Delvenomics: Idle Dungeon",
         "package": "com.delvenomics.idledungeons",
         "home_card": "delvenomics",
@@ -114,14 +115,15 @@ GAMES: list[dict] = [
     {
         "slug": "oathdelver",
         "name": "Oathdelver",
-        "full_name": "Oathdelver: Idle RPG",
+        "trailer": "ni08lxaciKg",
+        "full_name": "Oathdelver: Idle Dungeon RPG",
         "package": "com.delvenomics.delvebound",
         "home_card": "delvebound",
-        "seo_title": "Oathdelver – Idle RPG with Auto-Battle Bosses | FribbeGames",
+        "seo_title": "Oathdelver – Idle Dungeon RPG for Android | FribbeGames",
         "meta_description": (
-            "Oathdelver is an idle RPG for Android with auto-battle combat. Pick a class, loot and forge gear, "
+            "Oathdelver is an idle dungeon RPG for Android with auto-battle combat. Pick a class, loot and forge gear, "
             "beat bosses in eight regions and progress offline."),
-        "kicker": "Idle RPG · Auto-battle · Android",
+        "kicker": "Idle dungeon RPG · Android",
         "tagline": "Your hero does the fighting. You choose the build that pushes them deeper.",
         "intro": (
             "Oathdelver is an idle RPG with automatic combat, class progression and dungeon challenges. Choose "
@@ -199,10 +201,11 @@ GAMES: list[dict] = [
     {
         "slug": "cratewhirl",
         "name": "Cratewhirl",
-        "full_name": "Cratewhirl: Belt Logic Puzzle",
+        "trailer": "V65kFRzT9bs",
+        "full_name": "Cratewhirl: Conveyor Puzzle",
         "package": "com.delvenomics.conveyorchaos",
         "home_card": "conveyor",
-        "seo_title": "Cratewhirl – Conveyor Belt Logic Puzzle Game | FribbeGames",
+        "seo_title": "Cratewhirl – Conveyor Belt Puzzle Game | FribbeGames",
         "meta_description": (
             "Cratewhirl is a conveyor belt logic puzzle for Android. Draw belts, route every parcel to its "
             "truck and solve 180 clever shifts with as few belts as you can."),
@@ -280,18 +283,19 @@ GAMES: list[dict] = [
     },
     {
         "slug": "rune-razzle",
-        "name": "RuneRazzle",
-        "full_name": "RuneRazzle: Match 3 Puzzle",
+        "name": "Rune Razzle",
+        "trailer": "4JSqTXYWDOA",
+        "full_name": "Rune Razzle: Magic Match 3",
         "package": "com.fribbegames.runecascade",
         "home_card": "runerazzle",
-        "seo_title": "RuneRazzle – Relaxing Match 3 Puzzle Game | FribbeGames",
+        "seo_title": "Rune Razzle – Magic Match 3 Puzzle Game | FribbeGames",
         "meta_description": (
-            "RuneRazzle is a cozy match 3 puzzle for Android with 1000 levels. Swap glowing runes, set off "
+            "Rune Razzle is a cozy magic match 3 puzzle for Android with 1000 levels. Swap glowing runes, set off "
             "cascades and play at your own pace with no timers."),
         "kicker": "Relaxing match 3 puzzle · Android",
         "tagline": "One swap, a chain of sparkling runes and that just-one-more-level feeling.",
         "intro": (
-            "RuneRazzle is a cozy match 3 puzzle adventure with 1,000 handcrafted levels. Swap glowing runes, "
+            "Rune Razzle is a cozy match 3 puzzle adventure with 1,000 handcrafted levels. Swap glowing runes, "
             "set off cascades that keep on falling and travel across floating ruins at your own pace. No "
             "timers, no pressure and no forced ads."),
         "genres": ["Match 3", "Puzzle", "Relaxing", "Casual"],
@@ -327,8 +331,8 @@ GAMES: list[dict] = [
             ("Burst", "Aim your charged Rune Burst where the goal is hardest."),
         ],
         "video": None,
-        "phone_alt": "RuneRazzle gameplay: a match 3 board of glowing runes in a sky ruin level",
-        "hero_alt": "RuneRazzle board of glowing runes",
+        "phone_alt": "Rune Razzle gameplay: a match 3 board of glowing runes in a sky ruin level",
+        "hero_alt": "Rune Razzle board of glowing runes",
         "screenshots": shots(
             ("cascade", "Swap, match, cascade: one move sets off a chain reaction of runes"),
             ("specials", "Make your own magic with lightning, nova and combo runes"),
@@ -345,16 +349,16 @@ GAMES: list[dict] = [
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
-            ("Does RuneRazzle have timers?",
+            ("Does Rune Razzle have timers?",
              "No. There are no timers, so you can think about every move for as long as you like."),
-            ("How many levels does RuneRazzle have?",
+            ("How many levels does Rune Razzle have?",
              "There are 1,000 handcrafted levels across four worlds: sky ruins, wildwood shrines, prism caverns "
              "and an ember workshop."),
             ("How do I make special runes?",
              "Match four in a row for a lightning rune. Match five, or an L or T shape, for a nova. Swap two "
              "special runes together for an even bigger effect."),
-            ("Is RuneRazzle free?",
-             "Yes. RuneRazzle is free on Google Play. Watching a video for a bonus is always your choice, and "
+            ("Is Rune Razzle free?",
+             "Yes. Rune Razzle is free on Google Play. Watching a video for a bonus is always your choice, and "
              "optional in-app purchases are available."),
             ("Can I move my progress to a new phone?",
              "Yes. Back up to the cloud with Google Play Games and continue on your new phone."),
@@ -365,10 +369,11 @@ GAMES: list[dict] = [
     {
         "slug": "moon-bakery",
         "name": "Moon Bakery",
-        "full_name": "Moon Bakery: Idle Clicker",
+        "trailer": "n0HwlOBqaOk",
+        "full_name": "Moon Bakery: Idle Cookie Game",
         "package": "com.fribbegames.moonbakery",
         "home_card": "moon-bakery",
-        "seo_title": "Moon Bakery – Idle Cookie Clicker Game | FribbeGames",
+        "seo_title": "Moon Bakery – Idle Cookie Game for Android | FribbeGames",
         "meta_description": (
             "Moon Bakery is a cozy idle cookie game for Android. Tap the Moon Oven, hire Space Mice, catch "
             "golden comets and bake across the galaxy, even offline."),
@@ -447,14 +452,15 @@ GAMES: list[dict] = [
     {
         "slug": "lumen-grove",
         "name": "Lumen Grove",
-        "full_name": "Lumen Grove: Idle Garden",
+        "trailer": "xxu6_jevrqs",
+        "full_name": "Lumen Grove: Cozy Idle Garden",
         "package": "com.fribbegames.lumengrove",
         "home_card": "lumen-grove",
-        "seo_title": "Lumen Grove – Relaxing Idle Garden Game | FribbeGames",
+        "seo_title": "Lumen Grove – Cozy Idle Garden Game | FribbeGames",
         "meta_description": (
-            "Lumen Grove is a calm idle garden game for Android. Harvest light from glowing groves, hire "
+            "Lumen Grove is a cozy idle garden game for Android. Harvest light from glowing groves, hire "
             "spirits, send them on journeys and grow a shining floating island."),
-        "kicker": "Relaxing idle garden game · Android",
+        "kicker": "Cozy idle garden game · Android",
         "tagline": "A calm, glowing garden floating in the night sky that keeps growing while you rest.",
         "intro": (
             "Lumen Grove is a relaxing idle garden game. Harvest light from glowing moss, firefly hollows and "
@@ -529,7 +535,8 @@ GAMES: list[dict] = [
     {
         "slug": "sugar-swarm",
         "name": "Sugar Swarm",
-        "full_name": "Sugar Swarm: Candy Defense",
+        "trailer": "EwhxLn4SYTM",
+        "full_name": "Sugar Swarm: Tower Defense",
         "package": "com.fribbegames.sugarswarm",
         "home_card": "sugar-swarm",
         "seo_title": "Sugar Swarm – Candy Tower Defense Game | FribbeGames",
@@ -611,6 +618,7 @@ GAMES: list[dict] = [
     {
         "slug": "purrhaven",
         "name": "Purrhaven",
+        "trailer": "8pACrEVmSSs",
         "full_name": "Purrhaven: Cozy Cat Café Merge",
         "package": "com.fribbegames.purrhaven",
         "home_card": "purrhaven",
@@ -689,6 +697,7 @@ GAMES: list[dict] = [
     {
         "slug": "gold-rush",
         "name": "Gold Rush: Hook & Haul",
+        "trailer": "5lHZ6spbegE",
         "full_name": "Gold Rush: Hook & Haul",
         "package": "com.fribbegames.goldrushhook",
         "home_card": "gold-rush",
@@ -777,6 +786,7 @@ GAMES: list[dict] = [
     {
         "slug": "tintwell",
         "name": "Tintwell",
+        "trailer": "8TSa0vR18-4",
         "full_name": "Tintwell: Color by Number",
         "package": "com.fribbegames.tintwell",
         "home_card": "tintwell",
@@ -852,6 +862,7 @@ GAMES: list[dict] = [
     {
         "slug": "orbit-station",
         "name": "Orbit Station",
+        "trailer": "P3QTkD5l4yo",
         "full_name": "Orbit Station: Space Builder",
         "package": "com.fribbegames.orbitstation",
         "home_card": "orbit-station",
@@ -933,6 +944,7 @@ GAMES: list[dict] = [
     {
         "slug": "cinderquay",
         "name": "Cinderquay",
+        "trailer": "its6gAdjJ9Q",
         "full_name": "Cinderquay: Idle Ore Harbor",
         "package": "com.fribbegames.cinderquay",
         "home_card": "cinderquay",
@@ -1014,6 +1026,7 @@ GAMES: list[dict] = [
     {
         "slug": "boltglide",
         "name": "Boltglide",
+        "trailer": "gMBXCB5UUyM",
         "full_name": "Boltglide: Jetpack Robot Run",
         "package": "com.fribbegames.boltglide",
         "home_card": "boltglide",
@@ -1095,10 +1108,11 @@ GAMES: list[dict] = [
     {
         "slug": "ponderwick",
         "name": "Ponderwick",
-        "full_name": "Ponderwick: Daily Puzzles",
+        "trailer": "9H8WTyosId4",
+        "full_name": "Ponderwick: Cozy Logic Puzzles",
         "package": "com.fribbegames.ponderwick",
         "home_card": "ponderwick",
-        "seo_title": "Ponderwick – Daily Logic & Word Puzzles | FribbeGames",
+        "seo_title": "Ponderwick – Cozy Daily Logic Puzzles | FribbeGames",
         "meta_description": (
             "Ponderwick is a daily puzzle game for Android: seven fresh brain teasers every day, six logic "
             "puzzles and a word game, in a cozy candlelit study."),
@@ -1186,6 +1200,7 @@ GAMES: list[dict] = [
     {
         "slug": "cragroost",
         "name": "Cragroost",
+        "trailer": "ZitfgslFgFs",
         "full_name": "Cragroost: Idle Cliff Village",
         "package": "com.fribbegames.cragroost",
         "home_card": "cragroost",
@@ -1275,6 +1290,7 @@ GAMES: list[dict] = [
     {
         "slug": "claywake",
         "name": "Claywake",
+        "trailer": "sePDbBDwBDA",
         "full_name": "Claywake: Idle Golem Builder",
         "package": "com.fribbegames.claywake",
         "home_card": "claywake",
@@ -1357,7 +1373,8 @@ GAMES: list[dict] = [
         "slug": "weatherblend",
         "kind": "app",
         "name": "WeatherBlend",
-        "full_name": "WeatherBlend",
+        "trailer": "fZ4N8CJZ1tQ",
+        "full_name": "WeatherBlend: Compare Weather",
         "package": "se.fribbegames.vaderkoll",
         "home_card": "weatherblend",
         "seo_title": "WeatherBlend – Compare Weather Forecasts | FribbeGames",

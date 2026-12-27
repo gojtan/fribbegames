@@ -27,6 +27,7 @@ from guide_data import GUIDES  # noqa: E402
 SITE = "https://fribbegames.se"
 TODAY = "2026-12-15"  # video uploadDate in the JSON-LD
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=8385019730974479116"
+YOUTUBE = "https://www.youtube.com/@FribbeGames"
 BY_SLUG = {g["slug"]: g for g in GAMES}
 
 STATIC_PAGES = [
@@ -105,7 +106,7 @@ def json_ld(game: dict) -> str:
     graph = [
         item,
         {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames",
-         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV]},
+         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV, YOUTUBE]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Apps" if is_app(game) else "Games",
@@ -158,6 +159,7 @@ FOOTER = """    <footer>
             <a href="/support.html">Support</a>
             <a href="/beta.html">Beta testing</a>
             <a href="/discord/">Discord</a>
+            <a href="https://www.youtube.com/@FribbeGames" target="_blank" rel="noopener noreferrer">YouTube</a>
             <a href="/press/">Press kit</a>
             <a href="/privacy.html">Privacy policy</a>
             <a href="/terms.html">Terms of service</a>
@@ -275,6 +277,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <div class="actions">
               <a class="btn gp-play" href="{play_link(game, 'game_hero')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="{'guide/' if game['slug'] in GUIDES else '#screenshots'}">{'Read the guide' if game['slug'] in GUIDES else 'See screenshots'}</a>
+              <a class="textlink" href="https://www.youtube.com/watch?v={game['trailer']}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>
             </div>
             <ul class="gp-chips" aria-label="{'Categories' if app else 'Genres'}">{chips}</ul>
           </div>
@@ -465,7 +468,7 @@ def update_homepage() -> None:
     keep = [n for n in data["@graph"] if n.get("url") not in by_url and n.get("@type") != "ItemList"]
     for node in keep:
         if node.get("@type") == "Organization":
-            node["sameAs"] = [PLAY_DEV]
+            node["sameAs"] = [PLAY_DEV, YOUTUBE]
     keep.append({"@type": "ItemList", "@id": f"{SITE}/#games", "name": "FribbeGames games and apps",
                  "itemListElement": [{"@type": "ListItem", "position": i, "url": page_url(g), "name": g["full_name"]}
                                      for i, g in enumerate(GAMES, 1)]})
@@ -537,7 +540,7 @@ def render_guide(game: dict, guide: dict) -> str:
          "author": {"@id": f"{SITE}/#organization"}, "publisher": {"@id": f"{SITE}/#organization"},
          "about": {"@id": page_url(game) + "#game"}},
         {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
-         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV]},
+         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV, YOUTUBE]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Games", "item": f"{SITE}/games/"},
@@ -604,7 +607,7 @@ def render_press(cards: dict[str, dict]) -> str:
          "about": {"@id": f"{SITE}/#organization"}},
         {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
          "logo": f"{SITE}/assets/fribbegames.png", "email": "fribbegames@outlook.com",
-         "address": {"@type": "PostalAddress", "addressCountry": "SE"}, "sameAs": [PLAY_DEV]},
+         "address": {"@type": "PostalAddress", "addressCountry": "SE"}, "sameAs": [PLAY_DEV, YOUTUBE]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Press kit", "item": url}]},
@@ -625,7 +628,7 @@ def render_press(cards: dict[str, dict]) -> str:
               <h3>{e(g['full_name'])}</h3>
               <p class="pk-meta">{e(genre)} · Android · {e(price)}</p>
               <p>{e(g['intro'])}</p>
-              <p class="pk-links"><a class="textlink" href="/games/{g['slug']}/">Game page</a> · <a class="textlink" href="{play_link(g, 'press')}" target="_blank" rel="noopener noreferrer">Google Play</a> · {' · '.join(files)}</p>
+              <p class="pk-links"><a class="textlink" href="/games/{g['slug']}/">Game page</a> · <a class="textlink" href="{play_link(g, 'press')}" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://www.youtube.com/watch?v={g['trailer']}" target="_blank" rel="noopener noreferrer">Trailer</a> · {' · '.join(files)}</p>
             </div>
           </article>""")
     title = "Press Kit – FribbeGames, Indie Android Games from Sweden"
@@ -667,6 +670,7 @@ def render_press(cards: dict[str, dict]) -> str:
             <div><dt>Business model</dt><dd>Free to play, optional rewarded ads and in-app purchases</dd></div>
             <div><dt>Website</dt><dd><a class="textlink" href="/">fribbegames.se</a></dd></div>
             <div><dt>Google Play</dt><dd><a class="textlink" href="{PLAY_DEV}" target="_blank" rel="noopener noreferrer">Developer page</a></dd></div>
+            <div><dt>Trailers</dt><dd><a class="textlink" href="{YOUTUBE}" target="_blank" rel="noopener noreferrer">YouTube channel</a></dd></div>
             <div><dt>Press contact</dt><dd><a class="textlink" href="mailto:fribbegames@outlook.com">fribbegames@outlook.com</a></dd></div>
           </dl>
         </div>

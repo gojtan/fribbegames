@@ -520,6 +520,14 @@ h3 {
   background:radial-gradient(ellipse at center,#9a5a2e,#22170f)
 }
 
+.game-art.screenshot.prism-docks {
+  background:radial-gradient(ellipse at center,#2f8f86,#0c2a33)
+}
+
+.game-art.screenshot.stormskift {
+  background:radial-gradient(ellipse at center,#3d6b7d,#14232c)
+}
+
 .game:hover .game-art.screenshot img {
   transform:translate(-50%,-50%) rotate(-6deg) translateY(-4px)
 }
