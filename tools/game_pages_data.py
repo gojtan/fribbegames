@@ -722,8 +722,16 @@ GAMES: list[dict] = [
              "mine packed with gold."),
             ("Relics and contracts",
              "Complete contracts, collect rare relics for your album and claim a daily reward."),
+            ("Daily Mine",
+             "New in version 1.0.1: one new mine every day, the same for everyone. All players dig with the same "
+             "gear for 60 seconds, so only your aim counts."),
+            ("Online leaderboards",
+             "New in version 1.0.1: compare your best Daily Mine run and your highest level with other players."),
+            ("Three stars per level",
+             "New in version 1.0.1: beat the target, do it fast and leave the rocks behind. Replay cleared levels "
+             "to collect the stars you missed."),
             ("Play offline",
-             "No connection needed. Every level is a short burst that fits into a coffee break."),
+             "No connection needed to play. Every level is a short burst that fits into a coffee break."),
         ],
         "loop_title": "How a mine plays",
         "loop": [
@@ -753,7 +761,11 @@ GAMES: list[dict] = [
              "The hook swings back and forth on its own. Tap to launch it, grab gold, gems or treasure and reel "
              "it in before time runs out. Reach the target to clear the mine."),
             ("Can I play it offline?",
-             "Yes. Gold Rush: Hook & Haul is made for short sessions and plays offline."),
+             "Yes. Gold Rush: Hook & Haul is made for short sessions and plays offline. Only the leaderboards need "
+             "a connection, and your scores are sent the next time you are online."),
+            ("What is the Daily Mine?",
+             "A new mine every day that is the same for everyone, added in version 1.0.1. Everyone uses the same gear "
+             "for 60 seconds. Play as often as you like, your best run counts on the leaderboard."),
             ("What can I upgrade?",
              "Hook Strength, Reel Speed, Gem Value, Time Bonus and Dynamite Capacity."),
             ("Is it free?",
