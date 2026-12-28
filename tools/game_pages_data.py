@@ -121,20 +121,28 @@ GAMES: list[dict] = [
         "home_card": "delvebound",
         "seo_title": "Oathdelver – Idle Dungeon RPG for Android | FribbeGames",
         "meta_description": (
-            "Oathdelver is an idle dungeon RPG for Android with auto-battle combat. Pick a class, loot and forge gear, "
-            "beat bosses in eight regions and progress offline."),
+            "Oathdelver is an idle dungeon RPG for Android. Swear oaths that make the fight harder, build your hero, "
+            "beat eight region bosses and return stronger."),
         "kicker": "Idle dungeon RPG · Android",
         "tagline": "Your hero does the fighting. You choose the build that pushes them deeper.",
         "intro": (
-            "Oathdelver is an idle RPG with automatic combat, class progression and dungeon challenges. Choose "
-            "a sword, a bow or magic, collect weapons, armor and rings, and shape a build that can take down "
-            "the boss waiting at the end of every region."),
+            "Oathdelver is an idle dungeon RPG where you can make the rules harder on purpose. Choose a sword, a bow "
+            "or magic, collect weapons, armor and rings, and swear oaths that pay off the next time your hero "
+            "starts the descent."),
         "genres": ["Idle RPG", "Auto-battle", "Loot", "Dark fantasy"],
         "accent": "#e6b866", "glow": "#2f5f86",
-        "features_h": 'Pick a class and fight through eight regions',
+        "features_h": 'Swear an oath, then live with it',
         "shots_h": 'Oaths, bosses and a long way down',
-        "features_intro": "An auto-battler where the choices are yours: class, gear, talents and where to go next.",
+        "features_intro": "An auto-battler where the choices are yours: class, gear, talents and which oaths to swear.",
         "features": [
+            ("Six oaths to swear",
+             "After the first boss you can bind your hero to a harder rule. No healing, twice as many enemies, "
+             "half your health or no skills at all. Start with one oath and work up to three at once. If it goes "
+             "badly you can break an oath, and all you lose is its bonus."),
+            ("A new descent",
+             "Once you have beaten the second region you can go back to the first level for Oath Marks. The oaths "
+             "you kept raise the payout, and Marks buy permanent boons. Your level, talents, skills, equipment "
+             "and mounts come with you, while gold, materials and Forge ranks start over."),
             ("Choose your class",
              "Fight up close with a sword, strike from a distance with a bow or unleash magic. Grow your class "
              "through talents and skills, then pick a specialization that shapes the whole build."),
@@ -159,7 +167,7 @@ GAMES: list[dict] = [
             ("Fight", "Your hero battles waves of enemies on their own."),
             ("Loot", "Pick up gear and compare it with what you wear."),
             ("Build", "Spend talents, train and forge to grow stronger."),
-            ("Push", "Take on the region boss and open the next area."),
+            ("Push", "Beat the region boss, or begin a new descent when you get stuck."),
         ],
         "video": {"alt": "Oathdelver gameplay: a hero auto-battling through crypts, groves and frozen regions",
                   "duration": "PT16S"},
@@ -181,6 +189,10 @@ GAMES: list[dict] = [
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
+            ("What are oaths in Oathdelver?",
+             "Oaths are optional rules that make campaign battles harder, such as fighting without healing or "
+             "against twice as many enemies. Each oath you keep adds to the Oath Marks you earn when you begin a "
+             "new descent, and Marks buy permanent boons."),
             ("Is Oathdelver an idle game?",
              "Yes. Combat is automatic, so your hero fights on their own. You decide the upgrades: gear, "
              "talents, training and which boss to take on next. Progress also continues while you are offline."),
