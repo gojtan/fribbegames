@@ -11,6 +11,8 @@ Run it before every push: an app silently skips a message with a mistake in it. 
       "text": "Thanks for playing!",     max 600 characters, \\n = new line
       "button": "Join Discord",          optional, max 24 characters, needs "url"
       "url": "https://fribbegames.se/discord",   only fribbegames.se or play.google.com/store
+      "button2": "Our other games",      optional second link, needs "url2" and the first one
+      "url2": "https://play.google.com/store/apps/dev?id=8385019730974479116",
       "from": "2026-12-31",              optional, first day (UTC)
       "until": "2027-01-07",             optional, last day (UTC)
       "min_version": "1.1.4",            optional, also "max_version"
@@ -32,8 +34,8 @@ APPS = {
     "lumengrove", "moonbakery", "oathdelver", "orbitstation", "ponderwick", "prismdocks", "purrhaven", "quarrygrid",
     "runerazzle", "sporehaul", "stormskift", "sugarswarm", "tintwell", "weatherblend", "whirlmaul", "windcairn",
 }
-KEYS = {"id", "apps", "title", "text", "button", "url", "from", "until", "min_version", "max_version", "tr", "draft"}
-LIMITS = {"title": 60, "text": 600, "button": 24}
+KEYS = {"id", "apps", "title", "text", "button", "url", "button2", "url2", "from", "until", "min_version", "max_version", "tr", "draft"}
+LIMITS = {"title": 60, "text": 600, "button": 24, "button2": 24}
 HOSTS = ("https://fribbegames.se/", "https://play.google.com/store/")
 MAX_BYTES = 65536
 
@@ -43,7 +45,7 @@ def check_texts(texts: dict, where: str, required: bool) -> list[str]:
     for key, limit in LIMITS.items():
         value = texts.get(key)
         if value is None:
-            if required and key != "button":
+            if required and not key.startswith("button"):
                 errors.append(f"{where}: {key} is missing")
         elif not isinstance(value, str) or not value.strip():
             errors.append(f"{where}: {key} must be a text")
@@ -81,10 +83,13 @@ def check(raw: bytes) -> list[str]:
         else:
             errors += [f"{where}: unknown app {app}" for app in apps if app != "*" and app not in APPS]
         errors += check_texts(message, where, True)
-        if ("button" in message) != ("url" in message):
-            errors.append(f"{where}: button and url belong together")
-        if "url" in message and not str(message["url"]).startswith(HOSTS):
-            errors.append(f"{where}: url must start with {' or '.join(HOSTS)}")
+        for n in ("", "2"):
+            if (f"button{n}" in message) != (f"url{n}" in message):
+                errors.append(f"{where}: button{n} and url{n} belong together")
+            if f"url{n}" in message and not str(message[f"url{n}"]).startswith(HOSTS):
+                errors.append(f"{where}: url{n} must start with {' or '.join(HOSTS)}")
+        if "button2" in message and "button" not in message:
+            errors.append(f"{where}: button2 needs a first button")
         days = {}
         for key in ("from", "until"):
             if key in message:

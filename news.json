@@ -1,3 +1,200 @@
 {
-  "messages": []
+  "messages": [
+    {
+      "id": "newyear-2027-games",
+      "apps": [
+        "boltglide",
+        "cinderquay",
+        "claywake",
+        "cragroost",
+        "cratewhirl",
+        "delvenomics",
+        "goldrushhook",
+        "lanternalley",
+        "lumengrove",
+        "moonbakery",
+        "oathdelver",
+        "orbitstation",
+        "ponderwick",
+        "prismdocks",
+        "purrhaven",
+        "quarrygrid",
+        "runerazzle",
+        "sporehaul",
+        "stormskift",
+        "sugarswarm",
+        "tintwell",
+        "whirlmaul",
+        "windcairn"
+      ],
+      "title": "Happy New Year!",
+      "text": "We hope you had a lovely Christmas. Thank you for playing with us this year!\n\nGot a question, an idea or a bug to report? Come and talk to us on Discord. And if you want something new to play over the holidays, have a look at our other games.",
+      "button": "Join our Discord",
+      "url": "https://fribbegames.se/discord/",
+      "button2": "See our other games",
+      "url2": "https://play.google.com/store/apps/dev?id=8385019730974479116",
+      "until": "2027-01-17",
+      "tr": {
+        "de": {
+          "title": "Frohes neues Jahr!",
+          "text": "Wir hoffen, du hattest schöne Weihnachten. Danke, dass du dieses Jahr mit uns gespielt hast!\n\nHast du eine Frage, eine Idee oder einen Fehler gefunden? Schreib uns auf Discord. Und wenn du etwas Neues spielen möchtest, schau dir unsere anderen Spiele an.",
+          "button": "Zu unserem Discord",
+          "button2": "Unsere anderen Spiele"
+        },
+        "es": {
+          "title": "¡Feliz Año Nuevo!",
+          "text": "Esperamos que hayas pasado una feliz Navidad. ¡Gracias por jugar con nosotros este año!\n\n¿Tienes una pregunta, una idea o has encontrado un error? Escríbenos en Discord. Y si te apetece jugar a algo nuevo, echa un vistazo a nuestros otros juegos.",
+          "button": "Únete a Discord",
+          "button2": "Ver más juegos"
+        },
+        "fr": {
+          "title": "Bonne année !",
+          "text": "Nous espérons que tu as passé un joyeux Noël. Merci d'avoir joué avec nous cette année !\n\nUne question, une idée ou un bug à signaler ? Viens nous en parler sur Discord. Et si tu veux jouer à autre chose, découvre nos autres jeux.",
+          "button": "Rejoindre le Discord",
+          "button2": "Voir nos autres jeux"
+        },
+        "it": {
+          "title": "Buon anno!",
+          "text": "Speriamo che tu abbia passato un felice Natale. Grazie per aver giocato con noi quest'anno!\n\nHai una domanda, un'idea o un bug da segnalare? Scrivici su Discord. E se vuoi provare qualcosa di nuovo, dai un'occhiata agli altri nostri giochi.",
+          "button": "Entra nel Discord",
+          "button2": "Gli altri nostri giochi"
+        },
+        "pl": {
+          "title": "Szczęśliwego Nowego Roku!",
+          "text": "Mamy nadzieję, że Święta minęły wspaniale. Dziękujemy za wspólną grę w tym roku!\n\nMasz pytanie, pomysł albo chcesz zgłosić błąd? Napisz do nas na Discordzie. A jeśli szukasz czegoś nowego, zobacz nasze pozostałe gry.",
+          "button": "Dołącz do Discorda",
+          "button2": "Zobacz inne nasze gry"
+        },
+        "pt": {
+          "title": "Feliz Ano Novo!",
+          "text": "Esperamos que você tenha tido um ótimo Natal. Obrigado por jogar com a gente este ano!\n\nTem uma dúvida, uma ideia ou encontrou um erro? Fale com a gente no Discord. E se quiser jogar algo novo, dê uma olhada nos nossos outros jogos.",
+          "button": "Entrar no Discord",
+          "button2": "Ver outros jogos"
+        },
+        "tr": {
+          "title": "Mutlu Yıllar!",
+          "text": "Umarız güzel bir tatil geçirmişsindir. Bu yıl bizimle oynadığın için teşekkürler!\n\nBir sorun, fikrin ya da bildirmek istediğin bir hata mı var? Discord'da bize yaz. Yeni bir şeyler oynamak istersen diğer oyunlarımıza da göz at.",
+          "button": "Discord'a katıl",
+          "button2": "Diğer oyunlarımız"
+        },
+        "ja": {
+          "title": "あけましておめでとうございます！",
+          "text": "楽しいクリスマスを過ごせましたか？今年も遊んでくれてありがとうございました！\n\n質問やアイデア、不具合の報告があれば、Discordで気軽に話しかけてください。新しいゲームを探しているなら、ほかのゲームもぜひご覧ください。",
+          "button": "Discordに参加",
+          "button2": "ほかのゲームを見る"
+        },
+        "ko": {
+          "title": "새해 복 많이 받으세요!",
+          "text": "즐거운 크리스마스 보내셨나요? 올 한 해 함께해 주셔서 감사합니다!\n\n질문이나 아이디어, 버그 제보가 있다면 디스코드에서 이야기해 주세요. 새로운 게임을 찾고 있다면 저희의 다른 게임도 만나 보세요.",
+          "button": "디스코드 참여하기",
+          "button2": "다른 게임 보기"
+        },
+        "zh_TW": {
+          "title": "新年快樂！",
+          "text": "希望你度過了愉快的聖誕節。感謝你今年陪我們一起玩！\n\n有問題、想法或想回報錯誤嗎？歡迎到 Discord 找我們聊聊。想玩點新的，也可以看看我們的其他遊戲。",
+          "button": "加入 Discord",
+          "button2": "看看其他遊戲"
+        }
+      }
+    },
+    {
+      "id": "newyear-2027-weather",
+      "apps": [
+        "weatherblend"
+      ],
+      "title": "Happy New Year!",
+      "text": "We hope you had a lovely Christmas. Thank you for using WeatherBlend this year!\n\nGot a question, an idea or a bug to report? Come and talk to us on Discord. We also make games, if you want something to play over the holidays.",
+      "button": "Join our Discord",
+      "url": "https://fribbegames.se/discord/",
+      "button2": "See our other apps",
+      "url2": "https://play.google.com/store/apps/dev?id=8385019730974479116",
+      "until": "2027-01-17",
+      "tr": {
+        "sv": {
+          "title": "Gott nytt år!",
+          "text": "Vi hoppas att du har haft en fin jul. Tack för att du har använt WeatherBlend i år!\n\nHar du en fråga, en idé eller har du hittat ett fel? Prata med oss på Discord. Vi gör också spel, om du vill ha något att spela under ledigheten.",
+          "button": "Till vår Discord",
+          "button2": "Se våra andra appar"
+        },
+        "da": {
+          "title": "Godt nytår!",
+          "text": "Vi håber, du har haft en dejlig jul. Tak, fordi du har brugt WeatherBlend i år!\n\nHar du et spørgsmål, en idé eller fundet en fejl? Skriv til os på Discord. Vi laver også spil, hvis du vil have noget at spille i ferien.",
+          "button": "Til vores Discord",
+          "button2": "Se vores andre apps"
+        },
+        "nb": {
+          "title": "Godt nytt år!",
+          "text": "Vi håper du har hatt en fin jul. Takk for at du har brukt WeatherBlend i år!\n\nHar du et spørsmål, en idé eller funnet en feil? Snakk med oss på Discord. Vi lager også spill, hvis du vil ha noe å spille i ferien.",
+          "button": "Til vår Discord",
+          "button2": "Se de andre appene våre"
+        },
+        "fi": {
+          "title": "Hyvää uutta vuotta!",
+          "text": "Toivottavasti joulusi oli mukava. Kiitos, että olet käyttänyt WeatherBlendiä tänä vuonna!\n\nOnko sinulla kysyttävää tai idea, tai löysitkö virheen? Kerro meille Discordissa. Teemme myös pelejä, jos kaipaat pelattavaa lomalle.",
+          "button": "Liity Discordiin",
+          "button2": "Katso muut sovellukset"
+        },
+        "de": {
+          "title": "Frohes neues Jahr!",
+          "text": "Wir hoffen, du hattest schöne Weihnachten. Danke, dass du WeatherBlend dieses Jahr genutzt hast!\n\nHast du eine Frage, eine Idee oder einen Fehler gefunden? Schreib uns auf Discord. Wir machen auch Spiele, falls du über die Feiertage etwas spielen möchtest.",
+          "button": "Zu unserem Discord",
+          "button2": "Unsere anderen Apps"
+        },
+        "nl": {
+          "title": "Gelukkig nieuwjaar!",
+          "text": "We hopen dat je een fijne kerst had. Bedankt dat je WeatherBlend dit jaar hebt gebruikt!\n\nHeb je een vraag, een idee of een fout gevonden? Praat met ons op Discord. We maken ook games, als je in de vakantie iets wilt spelen.",
+          "button": "Naar onze Discord",
+          "button2": "Onze andere apps"
+        },
+        "fr": {
+          "title": "Bonne année !",
+          "text": "Nous espérons que vous avez passé un joyeux Noël. Merci d'avoir utilisé WeatherBlend cette année !\n\nUne question, une idée ou un bug à signaler ? Venez nous en parler sur Discord. Nous créons aussi des jeux, si vous avez envie de jouer pendant les fêtes.",
+          "button": "Rejoindre le Discord",
+          "button2": "Voir nos autres applis"
+        },
+        "es": {
+          "title": "¡Feliz Año Nuevo!",
+          "text": "Esperamos que hayas pasado una feliz Navidad. ¡Gracias por usar WeatherBlend este año!\n\n¿Tienes una pregunta, una idea o has encontrado un error? Escríbenos en Discord. También hacemos juegos, por si quieres jugar a algo estas fiestas.",
+          "button": "Únete a Discord",
+          "button2": "Ver más apps"
+        },
+        "pt": {
+          "title": "Feliz Ano Novo!",
+          "text": "Esperamos que você tenha tido um ótimo Natal. Obrigado por usar o WeatherBlend este ano!\n\nTem uma dúvida, uma ideia ou encontrou um erro? Fale com a gente no Discord. Também fazemos jogos, se você quiser algo para jogar nas férias.",
+          "button": "Entrar no Discord",
+          "button2": "Ver outros apps"
+        },
+        "it": {
+          "title": "Buon anno!",
+          "text": "Speriamo che tu abbia passato un felice Natale. Grazie per aver usato WeatherBlend quest'anno!\n\nHai una domanda, un'idea o un bug da segnalare? Scrivici su Discord. Facciamo anche giochi, se vuoi giocare a qualcosa durante le feste.",
+          "button": "Entra nel Discord",
+          "button2": "Le altre nostre app"
+        },
+        "pl": {
+          "title": "Szczęśliwego Nowego Roku!",
+          "text": "Mamy nadzieję, że Święta minęły wspaniale. Dziękujemy za korzystanie z WeatherBlend w tym roku!\n\nMasz pytanie, pomysł albo chcesz zgłosić błąd? Napisz do nas na Discordzie. Tworzymy też gry, jeśli chcesz w coś zagrać w wolnym czasie.",
+          "button": "Dołącz do Discorda",
+          "button2": "Zobacz inne aplikacje"
+        },
+        "tr": {
+          "title": "Mutlu Yıllar!",
+          "text": "Umarız güzel bir tatil geçirmişsindir. Bu yıl WeatherBlend'i kullandığın için teşekkürler!\n\nBir sorun, fikrin ya da bildirmek istediğin bir hata mı var? Discord'da bize yaz. Tatilde bir şeyler oynamak istersen oyun da yapıyoruz.",
+          "button": "Discord'a katıl",
+          "button2": "Diğer uygulamalarımız"
+        },
+        "id": {
+          "title": "Selamat Tahun Baru!",
+          "text": "Semoga liburanmu menyenangkan. Terima kasih sudah memakai WeatherBlend tahun ini!\n\nPunya pertanyaan, ide, atau menemukan bug? Hubungi kami di Discord. Kami juga membuat game, kalau kamu ingin bermain saat liburan.",
+          "button": "Gabung ke Discord",
+          "button2": "Aplikasi kami lainnya"
+        },
+        "ru": {
+          "title": "С Новым годом!",
+          "text": "Надеемся, вы хорошо провели праздники. Спасибо, что пользовались WeatherBlend в этом году!\n\nЕсть вопрос, идея или нашли ошибку? Напишите нам в Discord. А ещё мы делаем игры, если захочется поиграть на каникулах.",
+          "button": "Наш Discord",
+          "button2": "Другие приложения"
+        }
+      }
+    }
+  ]
 }
