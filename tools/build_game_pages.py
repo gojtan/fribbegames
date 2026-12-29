@@ -1,6 +1,7 @@
 """Build the per-game landing pages (games/<slug>/index.html) and sitemap.xml.
 
-Content for every title lives in tools/game_pages_data.py. Media lives in assets/games/<slug>/:
+Content for every title lives in tools/game_pages_data.py, games that are not out yet in
+tools/upcoming_data.py and the genre guides (games/<genre>/index.html) in tools/genre_data.py. Media lives in assets/games/<slug>/:
 screenshots (from tools/build_game_media.py), hero-bg.webp, og.jpg, icon.webp and either a gameplay
 loop (gameplay.mp4 + gameplay-poster.webp, cut with ffmpeg from the raw promo captures in
 Desktop/FribbeGamesPromo/_work_*/yt.avi: ~15 s, no audio, 540x960 or 960x540, libx264 crf 28,
@@ -22,13 +23,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from game_pages_data import GAMES  # noqa: E402
+from genre_data import GENRES  # noqa: E402
 from guide_data import GUIDES  # noqa: E402
+from upcoming_data import UPCOMING  # noqa: E402
 
 SITE = "https://fribbegames.se"
 TODAY = "2026-12-15"  # video uploadDate in the JSON-LD
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=8385019730974479116"
 YOUTUBE = "https://www.youtube.com/@FribbeGames"
-BY_SLUG = {g["slug"]: g for g in GAMES}
+DISCORD = "https://discord.gg/sASbq5pNZS"  # the same invite as discord/index.html
+# "Fribbe" is the developer name on Google Play: saying so here ties the site and the store page together.
+ORG_NAMES = {"name": "FribbeGames", "alternateName": "Fribbe"}
+ORG_LINKS = [PLAY_DEV, YOUTUBE, DISCORD]
+BY_SLUG = {g["slug"]: g for g in GAMES + UPCOMING}
+UPCOMING_SLUGS = {g["slug"] for g in UPCOMING}
 
 STATIC_PAGES = [
     ("/", "1.0"), ("/games/", "0.9"), ("/press/", "0.5"), ("/support.html", "0.6"), ("/beta.html", "0.5"),
@@ -59,6 +67,14 @@ def media(game: dict) -> str:
 
 def is_app(game: dict) -> bool:
     return game.get("kind") == "app"
+
+
+def is_upcoming(game: dict) -> bool:
+    return game["slug"] in UPCOMING_SLUGS
+
+
+def genre_url(genre: dict) -> str:
+    return f"{SITE}/games/{genre['slug']}/"
 
 
 def wide(game: dict) -> bool:
@@ -103,10 +119,15 @@ def json_ld(game: dict) -> str:
     }
     if not is_app(game):
         item["gamePlatform"] = "Android"
+    if is_upcoming(game):  # nothing to install or buy yet
+        item["@type"] = "VideoGame"
+        item["creativeWorkStatus"] = "In development"
+        for key in ("offers", "installUrl", "sameAs"):
+            del item[key]
     graph = [
         item,
-        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames",
-         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV, YOUTUBE]},
+        {"@type": "Organization", "@id": f"{SITE}/#organization", **ORG_NAMES,
+         "url": f"{SITE}/", "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": ORG_LINKS},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Apps" if is_app(game) else "Games",
@@ -204,6 +225,37 @@ def phone_html(game: dict) -> str:
     return f'          <div class="{cls}">\n            {inner}\n          </div>'
 
 
+def hero_actions(game: dict) -> str:
+    name = e(game["name"])
+    pad = "\n              "
+    if is_upcoming(game):
+        return pad.join([
+            '<a class="btn" href="/beta.html">Apply to beta test</a>',
+            '<a class="textlink" href="#screenshots">See screenshots</a>',
+            '<a class="textlink" href="/discord/">Follow on Discord</a>'])
+    guide = game["slug"] in GUIDES
+    return pad.join([
+        f'<a class="btn gp-play" href="{play_link(game, "game_hero")}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>',
+        f'<a class="textlink" href="{"guide/" if guide else "#screenshots"}">{"Read the guide" if guide else "See screenshots"}</a>',
+        f'<a class="textlink" href="https://www.youtube.com/watch?v={game["trailer"]}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>'])
+
+
+def cta_button(game: dict) -> str:
+    if is_upcoming(game):
+        return '<a class="btn" href="/beta.html">Apply to beta test</a>'
+    return (f'<a class="btn gp-play" href="{play_link(game, "game_cta")}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="Get {e(game["name"])} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>'
+            f'Get it on Google Play</a>')
+
+
+def genre_link(game: dict) -> str:
+    """Link to the genre guide that lists this game, if there is one."""
+    for genre in GENRES:
+        if game["slug"] in [row[0] for row in genre["table"]] + genre["upcoming"]:
+            return f'<a class="textlink" href="/games/{genre["slug"]}/">{e(genre["nav"])}</a> · '
+    return ""
+
+
 def render(game: dict, cards: dict[str, dict]) -> str:
     base = media(game)
     url = page_url(game)
@@ -233,6 +285,8 @@ def render(game: dict, cards: dict[str, dict]) -> str:
     more_title = "Games from the same studio" if app else f"If you like {name}"
     free_line = (f"{e(game['full_name'])} is free on Google Play for Android phones."
                  if app else f"{e(game['full_name'])} is free on Google Play for Android.")
+    if is_upcoming(game):
+        free_line = f"{name} is in development. Beta testers play it first."
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -275,9 +329,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <p class="gp-tagline">{e(game['tagline'])}</p>
             <p class="gp-intro">{e(game['intro'])}</p>
             <div class="actions">
-              <a class="btn gp-play" href="{play_link(game, 'game_hero')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
-              <a class="textlink" href="{'guide/' if game['slug'] in GUIDES else '#screenshots'}">{'Read the guide' if game['slug'] in GUIDES else 'See screenshots'}</a>
-              <a class="textlink" href="https://www.youtube.com/watch?v={game['trailer']}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>
+              {hero_actions(game)}
             </div>
             <ul class="gp-chips" aria-label="{'Categories' if app else 'Genres'}">{chips}</ul>
           </div>
@@ -334,7 +386,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
             <h2>{e(game['cta'])}</h2>
             <p>{free_line}</p>
           </div>
-          <a class="btn gp-play" href="{play_link(game, 'game_cta')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
+          {cta_button(game)}
         </div>
       </section>
 
@@ -343,7 +395,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
           <div>
             <h2 id="more-title">{more_title}</h2>
           </div>
-          <a class="textlink" href="/games/">All games</a>
+          <p>{genre_link(game)}<a class="textlink" href="/games/">All games</a></p>
         </div>
         <div class="gp-related">
 {related_html(game, cards)}
@@ -375,9 +427,14 @@ GROUPS = [
 def render_hub(cards: dict[str, dict]) -> str:
     url = f"{SITE}/games/"
     listed = [slug for _, _, _, slugs in GROUPS for slug in slugs]
-    assert sorted(listed) == sorted(BY_SLUG), "every page must be in exactly one group"
+    assert sorted(listed) == sorted(g["slug"] for g in GAMES), "every released game must be in exactly one group"
+    groups = GROUPS + [("coming-soon", "Coming soon", "Still in development. Beta testers get to play them first.",
+                        [g["slug"] for g in UPCOMING])] * bool(UPCOMING)
+    guides = {genre["group"]: genre for genre in GENRES}
     sections = []
-    for key, title, blurb, slugs in GROUPS:
+    for key, title, blurb, slugs in groups:
+        if key in guides:
+            blurb += f' <a class="textlink" href="/games/{guides[key]["slug"]}/">Compare the {e(guides[key]["nav"].lower())}</a>'
         items = "\n".join(
             f"""            <a class="gp-related-card" href="/games/{slug}/">
               <img src="{cards[BY_SLUG[slug]['home_card']]['img']}" alt="" loading="lazy" width="540" height="960">
@@ -410,7 +467,7 @@ def render_hub(cards: dict[str, dict]) -> str:
     title = "Free Android Games: Idle, Puzzle & Arcade | FribbeGames"
     desc = ("All FribbeGames titles for Android: idle tycoon games, cozy puzzles, a cat café merge game, "
             "tower defense and arcade runners. Free on Google Play.")
-    jump = " · ".join(f'<a href="#{k}">{t}</a>' for k, t, _, _ in GROUPS)
+    jump = " · ".join(f'<a href="#{k}">{t}</a>' for k, t, _, _ in groups)
     body = "\n\n".join(sections)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -468,7 +525,8 @@ def update_homepage() -> None:
     keep = [n for n in data["@graph"] if n.get("url") not in by_url and n.get("@type") != "ItemList"]
     for node in keep:
         if node.get("@type") == "Organization":
-            node["sameAs"] = [PLAY_DEV, YOUTUBE]
+            node["alternateName"] = ORG_NAMES["alternateName"]
+            node["sameAs"] = ORG_LINKS
     keep.append({"@type": "ItemList", "@id": f"{SITE}/#games", "name": "FribbeGames games and apps",
                  "itemListElement": [{"@type": "ListItem", "position": i, "url": page_url(g), "name": g["full_name"]}
                                      for i, g in enumerate(GAMES, 1)]})
@@ -539,8 +597,8 @@ def render_guide(game: dict, guide: dict) -> str:
          "url": url, "inLanguage": "en", "image": SITE + base + "og.jpg", "dateModified": TODAY,
          "author": {"@id": f"{SITE}/#organization"}, "publisher": {"@id": f"{SITE}/#organization"},
          "about": {"@id": page_url(game) + "#game"}},
-        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
-         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": [PLAY_DEV, YOUTUBE]},
+        {"@type": "Organization", "@id": f"{SITE}/#organization", **ORG_NAMES, "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": ORG_LINKS},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Games", "item": f"{SITE}/games/"},
@@ -599,15 +657,113 @@ def render_guide(game: dict, guide: dict) -> str:
 """
 
 
+def render_genre(genre: dict, cards: dict[str, dict]) -> str:
+    """A guide that compares the games of one genre and helps the player pick."""
+    url = genre_url(genre)
+    slugs = [row[0] for row in genre["table"]]
+    assert sorted(slugs) == sorted(p[0] for p in genre["picks"]), "table and picks must list the same games"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": genre["h1"], "description": genre["meta_description"],
+         "inLanguage": "en", "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i, "url": page_url(BY_SLUG[s]), "name": BY_SLUG[s]["full_name"]}
+             for i, s in enumerate(slugs, 1)]}},
+        {"@type": "Organization", "@id": f"{SITE}/#organization", **ORG_NAMES, "url": f"{SITE}/",
+         "logo": f"{SITE}/assets/apple-touch-icon.png", "sameAs": ORG_LINKS},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Games", "item": f"{SITE}/games/"},
+            {"@type": "ListItem", "position": 3, "name": genre["nav"], "item": url}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in genre["faq"]]},
+    ]}
+    heads = "".join(f'<th scope="col">{e(h)}</th>' for h in genre["table_heads"])
+    rows = "\n".join(
+        f'              <tr><th scope="row"><a href="#{s}">{e(BY_SLUG[s]["name"])}</a></th>'
+        + "".join(f'<td data-label="{e(h)}">{e(c)}</td>' for h, c in zip(genre["table_heads"][1:], cells, strict=True))
+        + "</tr>" for s, *cells in genre["table"])
+    picks = []
+    for slug, title, text in genre["picks"]:
+        g = BY_SLUG[slug]
+        name = e(g["name"])
+        picks.append(f"""          <article class="gn-game" id="{slug}">
+            <a class="gn-shot" href="/games/{slug}/" tabindex="-1" aria-hidden="true"><img src="{cards[g['home_card']]['img']}" alt="" loading="lazy" width="540" height="960"></a>
+            <div>
+              <p class="pk-meta">{name}</p>
+              <h3>{e(title)}</h3>
+              <p>{e(text)}</p>
+              <p class="pk-links"><a class="textlink" href="/games/{slug}/">More about {name}</a> · <a class="textlink" href="{play_link(g, 'genre')}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play">Google Play</a></p>
+            </div>
+          </article>""")
+    texts = "\n".join(
+        f"          <h2>{e(t)}</h2>\n" + "\n".join(f"          <p>{e(p)}</p>" for p in ps) for t, ps in genre["sections"])
+    if genre["upcoming"]:
+        links = ", ".join(f'<a class="textlink" href="/games/{s}/">{e(BY_SLUG[s]["full_name"])}</a>' for s in genre["upcoming"])
+        texts += f"\n          <h2>Coming next</h2>\n          <p>In development for this list: {links}.</p>"
+    faq = "\n".join(
+        f"""          <details class="faq"{' open' if i == 0 else ''}>
+            <summary>{e(q)}</summary>
+            <p>{e(a)}</p>
+          </details>""" for i, (q, a) in enumerate(genre["faq"]))
+    others = " · ".join(f'<a class="textlink" href="/games/{o["slug"]}/">{e(o["nav"])}</a>' for o in GENRES if o is not genre)
+    nl = "\n"
+    return head(genre["seo_title"], genre["meta_description"], url, ld, f"{SITE}{media(BY_SLUG[genre['og']])}og.jpg",
+                BY_SLUG[genre["og"]]["hero_alt"]) + f"""
+  <body class="gp">
+{HEADER}
+    <main id="main">
+      <section class="wrap gp-hub-head">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">{e(genre['nav'])}</span></nav>
+        <div class="eyebrow">{e(genre['kicker'])}</div>
+        <h1>{e(genre['h1'])}</h1>
+        <p class="gp-intro">{e(genre['intro'])}</p>
+      </section>
+
+      <section class="wrap gp-section gn-compare" aria-labelledby="table-title">
+        <h2 id="table-title">{e(genre['table_h'])}</h2>
+        <div class="gd-table" tabindex="0" role="region" aria-labelledby="table-title"><table>
+            <thead><tr>{heads}</tr></thead>
+            <tbody>
+{rows}
+            </tbody>
+          </table></div>
+        <p class="gp-muted">{e(genre['table_note'])}</p>
+      </section>
+
+      <section class="gp-band" aria-labelledby="picks-title">
+        <div class="wrap">
+          <h2 id="picks-title">{e(genre['picks_h'])}</h2>
+          <div class="gn-list">
+{nl.join(picks)}
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap gp-section gp-faq" aria-label="Good to know">
+        <div class="gn-text">
+{texts}
+        </div>
+        <div>
+{faq}
+          <p class="gp-muted">More to browse: {others} · <a class="textlink" href="/games/">All games</a></p>
+        </div>
+      </section>
+    </main>
+{FOOTER}
+  </body>
+</html>
+"""
+
+
 def render_press(cards: dict[str, dict]) -> str:
     url = f"{SITE}/press/"
     games = [g for g in GAMES if not is_app(g)]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "AboutPage", "@id": url, "url": url, "name": "FribbeGames press kit",
          "about": {"@id": f"{SITE}/#organization"}},
-        {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "FribbeGames", "url": f"{SITE}/",
+        {"@type": "Organization", "@id": f"{SITE}/#organization", **ORG_NAMES, "url": f"{SITE}/",
          "logo": f"{SITE}/assets/fribbegames.png", "email": "fribbegames@outlook.com",
-         "address": {"@type": "PostalAddress", "addressCountry": "SE"}, "sameAs": [PLAY_DEV, YOUTUBE]},
+         "address": {"@type": "PostalAddress", "addressCountry": "SE"}, "sameAs": ORG_LINKS},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": "Press kit", "item": url}]},
@@ -663,7 +819,7 @@ def render_press(cards: dict[str, dict]) -> str:
         <div>
           <h2>At a glance</h2>
           <dl class="gp-facts">
-            <div><dt>Developer</dt><dd>FribbeGames</dd></div>
+            <div><dt>Developer</dt><dd>FribbeGames (listed as Fribbe on Google Play)</dd></div>
             <div><dt>Based in</dt><dd>Sweden</dd></div>
             <div><dt>Platform</dt><dd>Android (Google Play)</dd></div>
             <div><dt>Released</dt><dd>{len(games)} games and 1 app</dd></div>
@@ -728,7 +884,8 @@ def link_homepage(game: dict) -> None:
     end = s.index("</article>", start)
     block = s[start:end]
     if 'class="game-more"' not in block:
-        store = block.rindex('Get it on Google Play</a>') + len('Get it on Google Play</a>')
+        anchor = "</details>" if is_upcoming(game) else "Get it on Google Play</a>"
+        store = block.rindex(anchor) + len(anchor)
         link = (f'\n              <a class="game-more" href="{href}">'
                 f'More about {e(game["name"])}</a>')
         block = block[:store] + link + block[store:]
@@ -742,7 +899,8 @@ def last_modified(loc: str) -> str:
     rel = loc[len(SITE) + 1:]
     rel = rel + "index.html" if rel == "" or rel.endswith("/") else rel
     git = ["git", "-C", str(ROOT)]
-    dirty = subprocess.run(git + ["diff", "--numstat", "HEAD", "--", rel], capture_output=True, text=True).stdout.strip()
+    new = not subprocess.run(git + ["ls-files", "--", rel], capture_output=True, text=True).stdout.strip()
+    dirty = new or subprocess.run(git + ["diff", "--numstat", "HEAD", "--", rel], capture_output=True, text=True).stdout.strip()
     stamp = "" if dirty else subprocess.run(git + ["log", "-1", "--format=%cs", "--", rel],
                                             capture_output=True, text=True).stdout.strip()
     return stamp or date.today().isoformat()
@@ -750,7 +908,8 @@ def last_modified(loc: str) -> str:
 
 def write_sitemap() -> None:
     urls = [(SITE + path, prio) for path, prio in STATIC_PAGES]
-    urls[1:1] = [(page_url(g), "0.8") for g in GAMES] + [(page_url(BY_SLUG[k]) + "guide/", "0.7") for k in GUIDES]
+    urls[1:1] = ([(page_url(g), "0.8") for g in GAMES] + [(genre_url(g), "0.8") for g in GENRES]
+                 + [(page_url(BY_SLUG[k]) + "guide/", "0.7") for k in GUIDES] + [(page_url(g), "0.6") for g in UPCOMING])
     body = "".join(
         f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{last_modified(loc)}</lastmod>\n    <priority>{prio}</priority>\n  </url>\n"
         for loc, prio in urls)
@@ -762,11 +921,16 @@ def write_sitemap() -> None:
 
 def main() -> None:
     cards = home_cards()
-    for game in GAMES:
+    for game in GAMES + UPCOMING:
         check_media(game)
         out = ROOT / "games" / game["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(game, cards), encoding="utf-8", newline="\n")
+        print("wrote", out.relative_to(ROOT).as_posix())
+    for genre in GENRES:
+        out = ROOT / "games" / genre["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_genre(genre, cards), encoding="utf-8", newline="\n")
         print("wrote", out.relative_to(ROOT).as_posix())
     for slug, guide in GUIDES.items():
         out = ROOT / "games" / slug / "guide" / "index.html"
@@ -780,7 +944,7 @@ def main() -> None:
     hub = ROOT / "games" / "index.html"
     hub.write_text(render_hub(cards), encoding="utf-8", newline="\n")
     print("wrote games/index.html")
-    for game in GAMES:
+    for game in GAMES + UPCOMING:
         link_homepage(game)
     update_homepage()
     write_sitemap()

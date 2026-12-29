@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111411">
+    <title>Quarrygrid – Stone Block Puzzle for Android | FribbeGames</title>
+    <meta name="description" content="Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
+    <link rel="canonical" href="https://fribbegames.se/games/quarrygrid/">
+    <meta property="og:title" content="Quarrygrid – Stone Block Puzzle for Android | FribbeGames">
+    <meta property="og:description" content="Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FribbeGames">
+    <meta property="og:url" content="https://fribbegames.se/games/quarrygrid/">
+    <meta property="og:image" content="https://fribbegames.se/assets/games/quarrygrid/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Quarrygrid key art with cut stone blocks in a quarry">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" as="image" href="/assets/games/quarrygrid/phone.webp">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://fribbegames.se/games/quarrygrid/#game",
+      "name": "Quarrygrid: Stone Block Puzzle",
+      "alternateName": "Quarrygrid",
+      "url": "https://fribbegames.se/games/quarrygrid/",
+      "description": "Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.",
+      "genre": [
+        "Block puzzle",
+        "Relaxing",
+        "Collecting",
+        "No timers"
+      ],
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "inLanguage": "en",
+      "image": "https://fribbegames.se/assets/games/quarrygrid/og.jpg",
+      "screenshot": [
+        "https://fribbegames.se/assets/games/quarrygrid/clear.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/blast.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/expeditions.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/museum.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/combo.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/deep.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/daily.webp",
+        "https://fribbegames.se/assets/games/quarrygrid/stones.webp"
+      ],
+      "author": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "publisher": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "gamePlatform": "Android",
+      "creativeWorkStatus": "In development"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fribbegames.se/#organization",
+      "name": "FribbeGames",
+      "alternateName": "Fribbe",
+      "url": "https://fribbegames.se/",
+      "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=8385019730974479116",
+        "https://www.youtube.com/@FribbeGames",
+        "https://discord.gg/sASbq5pNZS"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fribbegames.se/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Games",
+          "item": "https://fribbegames.se/games/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Quarrygrid",
+          "item": "https://fribbegames.se/games/quarrygrid/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Quarrygrid out yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. It is in development and has no release date. Join the Discord or the beta test to hear when it is ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it different from other block puzzles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You clear 3x3 boxes as well as rows and columns, stones can carry gold, crystals or charges, and clears dig up fossils that become skeletons in your museum. There are also 50 levels with their own goals next to the endless run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a time limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There are no timers in the runs or in the expeditions. A run ends when none of your stones fits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rotate the stones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not freely. The Turn tool gives a stone a quarter turn, and you buy tools with the gold you break out of the rock."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="gp" style="--gp-accent:#f0c070;--gp-glow:#6e4a26">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="FribbeGames home">
+          <img src="/assets/fribbegames-wordmark.webp" alt="FribbeGames" width="213" height="71">
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+        <nav class="navlinks" id="navigation" aria-label="Main navigation">
+          <a href="/games/" aria-current="page">Our games</a>
+          <a href="/#about">About</a>
+          <a href="/support.html">Support</a>
+          <a href="/beta.html">Beta testing</a>
+          <a class="contact" href="mailto:fribbegames@outlook.com">Get in touch ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="gp-hero">
+        <div class="gp-hero-bg" style="background-image:url('/assets/games/quarrygrid/hero-bg.webp')" aria-hidden="true"></div>
+        <div class="wrap gp-hero-grid">
+          <div class="gp-hero-text">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Quarrygrid</span></nav>
+            <div class="eyebrow">Stone block puzzle · Coming to Android</div>
+            <h1>Quarrygrid: Stone Block Puzzle</h1>
+            <p class="gp-tagline">Every row you break brings you a little closer to the giant underneath.</p>
+            <p class="gp-intro">Quarrygrid is a calm block puzzle set in a stone quarry at dusk. You get three cut stones at a time and drag them onto a 9x9 grid. Fill a row, a column or a 3x3 box and it breaks apart, sometimes with a fossil in the rubble.</p>
+            <div class="actions">
+              <a class="btn" href="/beta.html">Apply to beta test</a>
+              <a class="textlink" href="#screenshots">See screenshots</a>
+              <a class="textlink" href="/discord/">Follow on Discord</a>
+            </div>
+            <ul class="gp-chips" aria-label="Genres"><li>Block puzzle</li><li>Relaxing</li><li>Collecting</li><li>No timers</li></ul>
+          </div>
+          <div class="gp-phone">
+            <img src="/assets/games/quarrygrid/phone.webp" alt="Quarrygrid gameplay: cut stones on a 9x9 grid with gold veins, a crystal and a glowing crack" width="540" height="960">
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap gp-section" aria-labelledby="features-title">
+        <div class="sectionhead">
+          <div>
+            <h2 id="features-title">Fit the stones, then see what was buried</h2>
+          </div>
+          <p>No clock and no rush. Your run is saved after every move, so you can put it down at any time.</p>
+        </div>
+        <div class="gp-features">
+          <article class="gp-feature">
+            <h3>Three ways to clear</h3>
+            <p>Rows, columns and 3x3 boxes all count. Line up two or three at once and keep clearing within a few moves to raise your combo.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>Stones with something inside</h3>
+            <p>Gold veins pay for tools, crystals double a clear and blasting charges take the neighbouring stones with them.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>A museum to fill</h3>
+            <p>There are 37 fossils in eight sets. Find every piece of a set and the skeleton stands complete in your museum.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>50 expeditions</h3>
+            <p>Short levels in five regions, each with a goal, a limited number of stones and three stars to earn. Losing one costs nothing.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>Watch for the crack</h3>
+            <p>Later in a run, rock starts to fall. A glowing crack shows where the next one lands, and you can stop it by filling the spot first.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>The Daily Quarry</h3>
+            <p>One board a day with the same rubble and the same stones for everyone, a target to beat and an online leaderboard.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gp-band" id="screenshots" aria-labelledby="shots-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <h2 id="shots-title">The quarry, the museum and the way down</h2>
+            </div>
+            <div class="gp-shots-nav">
+              <button type="button" class="gp-arrow" data-dir="-1" aria-label="Previous screenshots">←</button>
+              <button type="button" class="gp-arrow" data-dir="1" aria-label="Next screenshots">→</button>
+            </div>
+          </div>
+          <ul class="gp-shots" tabindex="0" aria-label="Quarrygrid screenshots">
+            <li><img src="/assets/games/quarrygrid/clear.webp" alt="Clearing a row of cut stone for a x4 combo" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/blast.webp" alt="A blasting charge opening the rock around a buried fossil" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/expeditions.webp" alt="The expedition map with the Old Terrace and Rockfall Slope regions" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/museum.webp" alt="The museum with the complete Thunder Jaw skeleton" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/combo.webp" alt="Lining up a row and a box while a rock is about to fall" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/deep.webp" alt="Digging up a jaw skull in the Deep Cut" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/daily.webp" alt="The Daily Quarry, the same board for every player" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/quarrygrid/stones.webp" alt="Stone themes such as Slate, Granite, Marble and Malachite" loading="lazy" decoding="async" width="540" height="960"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap gp-section gp-faq" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Good to know</h2>
+          <dl class="gp-facts">
+            <div><dt>Genre</dt><dd>Block puzzle</dd></div>
+            <div><dt>Platform</dt><dd>Android phones</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Price</dt><dd>Free, optional in-app purchases</dd></div>
+            <div><dt>Ads</dt><dd>Optional rewarded ads only, no forced ads</dd></div>
+            <div><dt>Timers</dt><dd>None</dd></div>
+            <div><dt>Offline</dt><dd>Yes, only the leaderboard needs a connection</dd></div>
+            <div><dt>Developer</dt><dd>FribbeGames, Sweden</dd></div>
+          </dl>
+          <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
+        </div>
+        <div>
+          <details class="faq" open>
+            <summary>Is Quarrygrid out yet?</summary>
+            <p>Not yet. It is in development and has no release date. Join the Discord or the beta test to hear when it is ready.</p>
+          </details>
+          <details class="faq">
+            <summary>How is it different from other block puzzles?</summary>
+            <p>You clear 3x3 boxes as well as rows and columns, stones can carry gold, crystals or charges, and clears dig up fossils that become skeletons in your museum. There are also 50 levels with their own goals next to the endless run.</p>
+          </details>
+          <details class="faq">
+            <summary>Is there a time limit?</summary>
+            <p>No. There are no timers in the runs or in the expeditions. A run ends when none of your stones fits.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I rotate the stones?</summary>
+            <p>Not freely. The Turn tool gives a stone a quarter turn, and you buy tools with the gold you break out of the rock.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="gp-cta">
+        <div class="wrap gp-cta-inner">
+          <img src="/assets/games/quarrygrid/icon.webp" alt="" width="96" height="96" loading="lazy">
+          <div>
+            <h2>Help us dig before release</h2>
+            <p>Quarrygrid is in development. Beta testers play it first.</p>
+          </div>
+          <a class="btn" href="/beta.html">Apply to beta test</a>
+        </div>
+      </section>
+
+      <section class="wrap gp-section" aria-labelledby="more-title">
+        <div class="sectionhead">
+          <div>
+            <h2 id="more-title">If you like Quarrygrid</h2>
+          </div>
+          <p><a class="textlink" href="/games/cozy-puzzle-games/">Cozy puzzle games</a> · <a class="textlink" href="/games/">All games</a></p>
+        </div>
+        <div class="gp-related">
+            <a class="gp-related-card" href="/games/ponderwick/">
+              <img src="/assets/ponderwick-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Puzzle · Daily · Android</span>
+              <strong>Ponderwick</strong>
+              <span>Seven fresh brain teasers every day, in a cozy candlelit study.</span>
+            </a>
+            <a class="gp-related-card" href="/games/rune-razzle/">
+              <img src="/assets/runerazzle-preview.svg" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Match-3 · Puzzle · Android</span>
+              <strong>Rune Razzle</strong>
+              <span>Match colorful runes, break barriers and find a little magic in every puzzle.</span>
+            </a>
+            <a class="gp-related-card" href="/games/cratewhirl/">
+              <img src="/assets/conveyor.webp" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Puzzle · Logic · Planning</span>
+              <strong>Cratewhirl</strong>
+              <span>A little planning. A lot of package chaos. Build conveyor routes and get every parcel to its destination.</span>
+            </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="footer-brand" href="/">
+            <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/games/">Our games</a>
+            <a href="/support.html">Support</a>
+            <a href="/beta.html">Beta testing</a>
+            <a href="/discord/">Discord</a>
+            <a href="https://www.youtube.com/@FribbeGames" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="/press/">Press kit</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/terms.html">Terms of service</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 FribbeGames. Made in Sweden.</span>
+          <span>Small studio. Big curiosity.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

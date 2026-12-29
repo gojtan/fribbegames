@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111411">
+    <title>Windcairn – Stone Stacking Game for Android | FribbeGames</title>
+    <meta name="description" content="Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
+    <link rel="canonical" href="https://fribbegames.se/games/windcairn/">
+    <meta property="og:title" content="Windcairn – Stone Stacking Game for Android | FribbeGames">
+    <meta property="og:description" content="Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FribbeGames">
+    <meta property="og:url" content="https://fribbegames.se/games/windcairn/">
+    <meta property="og:image" content="https://fribbegames.se/assets/games/windcairn/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Windcairn key art with a stone cairn on a windy summit">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" as="image" href="/assets/games/windcairn/phone.webp">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://fribbegames.se/games/windcairn/#game",
+      "name": "Windcairn: Stone Stacking Game",
+      "alternateName": "Windcairn",
+      "url": "https://fribbegames.se/games/windcairn/",
+      "description": "Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.",
+      "genre": [
+        "Stacking",
+        "Physics",
+        "Balance",
+        "Casual"
+      ],
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "inLanguage": "en",
+      "image": "https://fribbegames.se/assets/games/windcairn/og.jpg",
+      "screenshot": [
+        "https://fribbegames.se/assets/games/windcairn/storm.webp",
+        "https://fribbegames.se/assets/games/windcairn/gull.webp",
+        "https://fribbegames.se/assets/games/windcairn/snow.webp",
+        "https://fribbegames.se/assets/games/windcairn/journal.webp",
+        "https://fribbegames.se/assets/games/windcairn/desert.webp",
+        "https://fribbegames.se/assets/games/windcairn/stones.webp",
+        "https://fribbegames.se/assets/games/windcairn/whirl.webp"
+      ],
+      "author": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "publisher": {
+        "@id": "https://fribbegames.se/#organization"
+      },
+      "gamePlatform": "Android",
+      "creativeWorkStatus": "In development"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fribbegames.se/#organization",
+      "name": "FribbeGames",
+      "alternateName": "Fribbe",
+      "url": "https://fribbegames.se/",
+      "logo": "https://fribbegames.se/assets/apple-touch-icon.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/dev?id=8385019730974479116",
+        "https://www.youtube.com/@FribbeGames",
+        "https://discord.gg/sASbq5pNZS"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fribbegames.se/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Games",
+          "item": "https://fribbegames.se/games/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Windcairn",
+          "item": "https://fribbegames.se/games/windcairn/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a cairn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cairn is a pile of stones that people build as a landmark, often on a mountain top or along a trail. In Windcairn you try to build a tall one without it falling over."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When can I play Windcairn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The game is still in development, without a set release date. Beta testers get to try it first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all players get the same stones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Daily Cairn, yes: the same summit, the same stones and the same gusts for everyone. In a normal run the stones are random."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Windcairn need an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It plays offline. You only need a connection for optional things such as a rewarded video or a cloud backup."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="gp" style="--gp-accent:#f0c869;--gp-glow:#3d4f8c">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="FribbeGames home">
+          <img src="/assets/fribbegames-wordmark.webp" alt="FribbeGames" width="213" height="71">
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+        <nav class="navlinks" id="navigation" aria-label="Main navigation">
+          <a href="/games/" aria-current="page">Our games</a>
+          <a href="/#about">About</a>
+          <a href="/support.html">Support</a>
+          <a href="/beta.html">Beta testing</a>
+          <a class="contact" href="mailto:fribbegames@outlook.com">Get in touch ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="gp-hero">
+        <div class="gp-hero-bg" style="background-image:url('/assets/games/windcairn/hero-bg.webp')" aria-hidden="true"></div>
+        <div class="wrap gp-hero-grid">
+          <div class="gp-hero-text">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Windcairn</span></nav>
+            <div class="eyebrow">Stone stacking game · Coming to Android</div>
+            <h1>Windcairn: Stone Stacking Game</h1>
+            <p class="gp-tagline">Flat side down, one eye on the flag, and don&#x27;t breathe on it.</p>
+            <p class="gp-intro">Windcairn is a physics stacking game about building a cairn on a mountain top. No two stones are quite alike, and each one has real weight. Drop it where it swings or drag to aim, turn it to find the flattest side and hope the wind stays kind.</p>
+            <div class="actions">
+              <a class="btn" href="/beta.html">Apply to beta test</a>
+              <a class="textlink" href="#screenshots">See screenshots</a>
+              <a class="textlink" href="/discord/">Follow on Discord</a>
+            </div>
+            <ul class="gp-chips" aria-label="Genres"><li>Stacking</li><li>Physics</li><li>Balance</li><li>Casual</li></ul>
+          </div>
+          <div class="gp-phone">
+            <img src="/assets/games/windcairn/phone.webp" alt="Windcairn gameplay: a cairn of odd-shaped stones balanced on a grassy summit at night, 4.1 metres high" width="540" height="960">
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap gp-section" aria-labelledby="features-title">
+        <div class="sectionhead">
+          <div>
+            <h2 id="features-title">Odd stones, real weight, bad weather</h2>
+          </div>
+          <p>Runs are short. The one where everything holds is the one you remember.</p>
+        </div>
+        <div class="gp-features">
+          <article class="gp-feature">
+            <h3>Stones that behave like stones</h3>
+            <p>Slate lies flat, granite presses down, pumice hardly weighs a thing and ice slides. Learn what you are holding before you let go.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>Wind you can read</h3>
+            <p>The grass bends and the flag streams before each gust. Wait it out, or hurry and hope the stone settles in time.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>Seven summits</h3>
+            <p>Build on a grassy knoll, an icy ridge, a narrow spire, a chalk stack in the sea and a red mesa. Two more summits come with an optional pack.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>Trouble with fair warning</h3>
+            <p>Snow loads one side of the cairn, a gull lands on your top stone, sand hides your aim. Each summit has its own kind, and you always see it coming.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>A trail journal</h3>
+            <p>58 goals across the summits, from a certain height to a row of perfect landings. Finished goals open new summits and new sets of stones.</p>
+          </article>
+          <article class="gp-feature">
+            <h3>The Daily Cairn</h3>
+            <p>One summit a day where every player gets the same stones and the same gusts, and a streak to keep.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gp-band" id="screenshots" aria-labelledby="shots-title">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <h2 id="shots-title">Lightning, snow and one stubborn gull</h2>
+            </div>
+            <div class="gp-shots-nav">
+              <button type="button" class="gp-arrow" data-dir="-1" aria-label="Previous screenshots">←</button>
+              <button type="button" class="gp-arrow" data-dir="1" aria-label="Next screenshots">→</button>
+            </div>
+          </div>
+          <ul class="gp-shots" tabindex="0" aria-label="Windcairn screenshots">
+            <li><img src="/assets/games/windcairn/storm.webp" alt="Lightning strikes the highest stone of a 5.5 metre cairn" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/gull.webp" alt="A gull sitting on the top stone on the sea stack" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/snow.webp" alt="Snow tips a tall cairn on the icy ridge" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/journal.webp" alt="The trail journal with 58 goals" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/desert.webp" alt="Stacking striped stones on the red mesa in blowing sand" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/stones.webp" alt="Stone sets such as Quartz Vein, Fossil Bed and Geode Heart" loading="lazy" decoding="async" width="540" height="960"></li>
+            <li><img src="/assets/games/windcairn/whirl.webp" alt="A dust whirl climbing the cairn at dusk" loading="lazy" decoding="async" width="540" height="960"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap gp-section gp-faq" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Good to know</h2>
+          <dl class="gp-facts">
+            <div><dt>Genre</dt><dd>Physics stacking game</dd></div>
+            <div><dt>Platform</dt><dd>Android phones</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Price</dt><dd>Free, optional in-app purchases</dd></div>
+            <div><dt>Ads</dt><dd>Optional rewarded ads only, no forced ads</dd></div>
+            <div><dt>Offline</dt><dd>Yes, plays offline</dd></div>
+            <div><dt>Summits</dt><dd>7, two of them in an optional pack</dd></div>
+            <div><dt>Developer</dt><dd>FribbeGames, Sweden</dd></div>
+          </dl>
+          <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
+        </div>
+        <div>
+          <details class="faq" open>
+            <summary>What is a cairn?</summary>
+            <p>A cairn is a pile of stones that people build as a landmark, often on a mountain top or along a trail. In Windcairn you try to build a tall one without it falling over.</p>
+          </details>
+          <details class="faq">
+            <summary>When can I play Windcairn?</summary>
+            <p>The game is still in development, without a set release date. Beta testers get to try it first.</p>
+          </details>
+          <details class="faq">
+            <summary>Do all players get the same stones?</summary>
+            <p>In the Daily Cairn, yes: the same summit, the same stones and the same gusts for everyone. In a normal run the stones are random.</p>
+          </details>
+          <details class="faq">
+            <summary>Does Windcairn need an internet connection?</summary>
+            <p>No. It plays offline. You only need a connection for optional things such as a rewarded video or a cloud backup.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="gp-cta">
+        <div class="wrap gp-cta-inner">
+          <img src="/assets/games/windcairn/icon.webp" alt="" width="96" height="96" loading="lazy">
+          <div>
+            <h2>Try to keep it standing</h2>
+            <p>Windcairn is in development. Beta testers play it first.</p>
+          </div>
+          <a class="btn" href="/beta.html">Apply to beta test</a>
+        </div>
+      </section>
+
+      <section class="wrap gp-section" aria-labelledby="more-title">
+        <div class="sectionhead">
+          <div>
+            <h2 id="more-title">If you like Windcairn</h2>
+          </div>
+          <p><a class="textlink" href="/games/">All games</a></p>
+        </div>
+        <div class="gp-related">
+            <a class="gp-related-card" href="/games/boltglide/">
+              <img src="/assets/boltglide-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Runner · Arcade · Android</span>
+              <strong>Boltglide</strong>
+              <span>Jump, duck and jetpack through a neon factory. How many levels can you clear?</span>
+            </a>
+            <a class="gp-related-card" href="/games/ponderwick/">
+              <img src="/assets/ponderwick-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Puzzle · Daily · Android</span>
+              <strong>Ponderwick</strong>
+              <span>Seven fresh brain teasers every day, in a cozy candlelit study.</span>
+            </a>
+            <a class="gp-related-card" href="/games/cragroost/">
+              <img src="/assets/cragroost-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+              <span class="tags">Tycoon · Builder · Android</span>
+              <strong>Cragroost</strong>
+              <span>Build a village up a cliff, ledge by ledge.</span>
+            </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="footer-brand" href="/">
+            <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/games/">Our games</a>
+            <a href="/support.html">Support</a>
+            <a href="/beta.html">Beta testing</a>
+            <a href="/discord/">Discord</a>
+            <a href="https://www.youtube.com/@FribbeGames" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="/press/">Press kit</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/terms.html">Terms of service</a>
+            <a href="/data-deletion.html">Data deletion</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 FribbeGames. Made in Sweden.</span>
+          <span>Small studio. Big curiosity.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
