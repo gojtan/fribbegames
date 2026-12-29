@@ -234,10 +234,13 @@ def hero_actions(game: dict) -> str:
             '<a class="textlink" href="#screenshots">See screenshots</a>',
             '<a class="textlink" href="/discord/">Follow on Discord</a>'])
     guide = game["slug"] in GUIDES
-    return pad.join([
+    links = [
         f'<a class="btn gp-play" href="{play_link(game, "game_hero")}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>',
-        f'<a class="textlink" href="{"guide/" if guide else "#screenshots"}">{"Read the guide" if guide else "See screenshots"}</a>',
-        f'<a class="textlink" href="https://www.youtube.com/watch?v={game["trailer"]}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>'])
+        f'<a class="textlink" href="{"guide/" if guide else "#screenshots"}">{"Read the guide" if guide else "See screenshots"}</a>']
+    if game.get("trailer"):
+        links.append(
+            f'<a class="textlink" href="https://www.youtube.com/watch?v={game["trailer"]}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>')
+    return pad.join(links)
 
 
 def cta_button(game: dict) -> str:
@@ -419,7 +422,7 @@ GROUPS = [
      ["ponderwick", "cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),
     ("action", "Arcade and strategy games",
      "Quick runs, well-timed casts and towers against a candy swarm.",
-     ["sugar-swarm", "gold-rush", "boltglide"]),
+     ["sugar-swarm", "gold-rush", "boltglide", "whirlmaul"]),
     ("apps", "Apps", "Useful tools from the same studio.", ["weatherblend"]),
 ]
 
@@ -778,13 +781,15 @@ def render_press(cards: dict[str, dict]) -> str:
         if g.get("video"):
             files.append(f'<a href="{b}gameplay.mp4" download>Gameplay clip (MP4)</a>')
         files.append(f'<a href="/games/{g["slug"]}/#screenshots">Screenshots</a>')
+        if g.get("trailer"):
+            files.insert(0, f'<a href="https://www.youtube.com/watch?v={g["trailer"]}" target="_blank" rel="noopener noreferrer">Trailer</a>')
         rows.append(f"""          <article class="pk-game" id="{g['slug']}">
             <img src="{b}icon.webp" alt="" width="72" height="72" loading="lazy">
             <div>
               <h3>{e(g['full_name'])}</h3>
               <p class="pk-meta">{e(genre)} · Android · {e(price)}</p>
               <p>{e(g['intro'])}</p>
-              <p class="pk-links"><a class="textlink" href="/games/{g['slug']}/">Game page</a> · <a class="textlink" href="{play_link(g, 'press')}" target="_blank" rel="noopener noreferrer">Google Play</a> · <a href="https://www.youtube.com/watch?v={g['trailer']}" target="_blank" rel="noopener noreferrer">Trailer</a> · {' · '.join(files)}</p>
+              <p class="pk-links"><a class="textlink" href="/games/{g['slug']}/">Game page</a> · <a class="textlink" href="{play_link(g, 'press')}" target="_blank" rel="noopener noreferrer">Google Play</a> · {' · '.join(files)}</p>
             </div>
           </article>""")
     title = "Press Kit – FribbeGames, Indie Android Games from Sweden"

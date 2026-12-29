@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#111411">
     <title>Whirlmaul – Hammer Arena Roguelite for Android | FribbeGames</title>
-    <meta name="description" content="Whirlmaul is an upcoming arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.">
+    <meta name="description" content="Whirlmaul is an arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.">
     <link rel="canonical" href="https://fribbegames.se/games/whirlmaul/">
     <meta property="og:title" content="Whirlmaul – Hammer Arena Roguelite for Android | FribbeGames">
-    <meta property="og:description" content="Whirlmaul is an upcoming arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.">
+    <meta property="og:description" content="Whirlmaul is an arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FribbeGames">
     <meta property="og:url" content="https://fribbegames.se/games/whirlmaul/">
@@ -27,12 +27,15 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "VideoGame",
+      "@type": [
+        "VideoGame",
+        "MobileApplication"
+      ],
       "@id": "https://fribbegames.se/games/whirlmaul/#game",
       "name": "Whirlmaul: Hammer Arena",
       "alternateName": "Whirlmaul",
       "url": "https://fribbegames.se/games/whirlmaul/",
-      "description": "Whirlmaul is an upcoming arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.",
+      "description": "Whirlmaul is an arena roguelite for Android. Swing a heavy hammer on a chain, smash bug swarms and build a wilder weapon every run.",
       "genre": [
         "Roguelite",
         "Arena survival",
@@ -52,14 +55,22 @@
         "https://fribbegames.se/assets/games/whirlmaul/heads.webp",
         "https://fribbegames.se/assets/games/whirlmaul/daily.webp"
       ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul",
       "author": {
         "@id": "https://fribbegames.se/#organization"
       },
       "publisher": {
         "@id": "https://fribbegames.se/#organization"
       },
-      "gamePlatform": "Android",
-      "creativeWorkStatus": "In development"
+      "gamePlatform": "Android"
     },
     {
       "@type": "Organization",
@@ -102,14 +113,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "When does Whirlmaul come out?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There is no release date yet. Follow the FribbeGames Discord for news. This page gets a Google Play link when the game is out."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How do you control the hammer?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -118,18 +121,34 @@
         },
         {
           "@type": "Question",
-          "name": "Will Whirlmaul be free?",
+          "name": "How long is a run?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. It will be free, with a one-time purchase that removes ads. Videos are only shown when you choose a bonus, such as a revive or double scrap."
+            "text": "A few minutes. One run is one arena: ten waves, a mini boss on the fifth and a big boss on the last. Beat it and the next arena opens."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I play it before release?",
+          "name": "What do I keep when I lose?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can apply to the FribbeGames beta test. Testers get new games early and tell us what to fix."
+            "text": "The scrap you collected. Spend it in the Forge on permanent talents such as more damage, more health or a longer chain, or on new hammer heads. The upgrades you picked between waves last for that run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play Whirlmaul offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The arenas, the Forge and the Daily Forge all work without a connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Whirlmaul free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Whirlmaul is free on Google Play, with a one-time purchase that removes ads. Videos are only shown when you choose a bonus: a revive, a reroll or double scrap."
           }
         }
       ]
@@ -161,14 +180,13 @@
         <div class="wrap gp-hero-grid">
           <div class="gp-hero-text">
             <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Whirlmaul</span></nav>
-            <div class="eyebrow">Arena roguelite · Coming to Android</div>
+            <div class="eyebrow">Arena roguelite · Android</div>
             <h1>Whirlmaul: Hammer Arena</h1>
             <p class="gp-tagline">You never throw a punch. The hammer on your chain does all of it.</p>
             <p class="gp-intro">Whirlmaul is an arena survival roguelite played with one thumb. You are a tiny smith in a forge full of bugs, dragging a heavy hammer on a chain. Circle, stop short and whip it back around: the faster it flies, the harder it hits.</p>
             <div class="actions">
-              <a class="btn" href="/beta.html">Apply to beta test</a>
+              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get Whirlmaul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots</a>
-              <a class="textlink" href="/discord/">Follow on Discord</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Roguelite</li><li>Arena survival</li><li>Action</li><li>One thumb</li></ul>
           </div>
@@ -241,32 +259,36 @@
           <h2 id="faq-title">Good to know</h2>
           <dl class="gp-facts">
             <div><dt>Genre</dt><dd>Arena survival roguelite</dd></div>
-            <div><dt>Platform</dt><dd>Android phones</dd></div>
-            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Platform</dt><dd>Android phones (Google Play)</dd></div>
             <div><dt>Price</dt><dd>Free, optional in-app purchases</dd></div>
             <div><dt>Ads</dt><dd>Optional rewarded ads only, no forced ads</dd></div>
             <div><dt>Offline</dt><dd>Yes, plays offline</dd></div>
             <div><dt>Run length</dt><dd>A few minutes</dd></div>
+            <div><dt>Language</dt><dd>English</dd></div>
             <div><dt>Developer</dt><dd>FribbeGames, Sweden</dd></div>
           </dl>
           <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
         </div>
         <div>
           <details class="faq" open>
-            <summary>When does Whirlmaul come out?</summary>
-            <p>There is no release date yet. Follow the FribbeGames Discord for news. This page gets a Google Play link when the game is out.</p>
-          </details>
-          <details class="faq">
             <summary>How do you control the hammer?</summary>
             <p>You don&#x27;t, at least not directly. You move the smith with one thumb and the hammer follows on its chain. Circling builds speed and stopping short whips it around.</p>
           </details>
           <details class="faq">
-            <summary>Will Whirlmaul be free?</summary>
-            <p>Yes. It will be free, with a one-time purchase that removes ads. Videos are only shown when you choose a bonus, such as a revive or double scrap.</p>
+            <summary>How long is a run?</summary>
+            <p>A few minutes. One run is one arena: ten waves, a mini boss on the fifth and a big boss on the last. Beat it and the next arena opens.</p>
           </details>
           <details class="faq">
-            <summary>Can I play it before release?</summary>
-            <p>You can apply to the FribbeGames beta test. Testers get new games early and tell us what to fix.</p>
+            <summary>What do I keep when I lose?</summary>
+            <p>The scrap you collected. Spend it in the Forge on permanent talents such as more damage, more health or a longer chain, or on new hammer heads. The upgrades you picked between waves last for that run.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I play Whirlmaul offline?</summary>
+            <p>Yes. The arenas, the Forge and the Daily Forge all work without a connection.</p>
+          </details>
+          <details class="faq">
+            <summary>Is Whirlmaul free?</summary>
+            <p>Yes, Whirlmaul is free on Google Play, with a one-time purchase that removes ads. Videos are only shown when you choose a bonus: a revive, a reroll or double scrap.</p>
           </details>
         </div>
       </section>
@@ -275,10 +297,10 @@
         <div class="wrap gp-cta-inner">
           <img src="/assets/games/whirlmaul/icon.webp" alt="" width="96" height="96" loading="lazy">
           <div>
-            <h2>Want to swing first?</h2>
-            <p>Whirlmaul is in development. Beta testers play it first.</p>
+            <h2>Grab the chain</h2>
+            <p>Whirlmaul: Hammer Arena is free on Google Play for Android.</p>
           </div>
-          <a class="btn" href="/beta.html">Apply to beta test</a>
+          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_cta" target="_blank" rel="noopener noreferrer" aria-label="Get Whirlmaul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 

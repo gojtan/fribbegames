@@ -1383,6 +1383,83 @@ GAMES: list[dict] = [
         "related": ["oathdelver", "delvenomics", "cragroost"],
     },
     {
+        "slug": "whirlmaul",
+        "name": "Whirlmaul",
+        "full_name": "Whirlmaul: Hammer Arena",
+        "package": "com.fribbegames.whirlmaul",
+        "home_card": "whirlmaul",
+        "seo_title": "Whirlmaul – Hammer Arena Roguelite for Android | FribbeGames",
+        "meta_description": (
+            "Whirlmaul is an arena roguelite for Android. Swing a heavy hammer on a chain, smash bug "
+            "swarms and build a wilder weapon every run."),
+        "kicker": "Arena roguelite · Android",
+        "tagline": "You never throw a punch. The hammer on your chain does all of it.",
+        "intro": (
+            "Whirlmaul is an arena survival roguelite played with one thumb. You are a tiny smith in a forge full "
+            "of bugs, dragging a heavy hammer on a chain. Circle, stop short and whip it back around: the faster "
+            "it flies, the harder it hits."),
+        "genres": ["Roguelite", "Arena survival", "Action", "One thumb"],
+        "accent": "#ff9a4d", "glow": "#8a3414",
+        "features_h": "One hammer, one chain, a lot of bugs",
+        "shots_h": "From the forge floor to the Magma Core",
+        "features_intro": "A run is one arena and takes a few minutes. What you bring home makes the next one easier.",
+        "features": [
+            ("A weapon with real swing",
+             "Drag anywhere and the smith moves with your thumb. The hammer trails behind on its chain, so you "
+             "build speed by circling and turning. A slow hammer only pushes."),
+            ("Ten waves and a boss",
+             "Each arena holds ten waves, with a mini boss half way and a big one at the end. Beat it and the "
+             "next arena opens. They keep coming, and they keep getting tougher."),
+            ("Six worlds that fight back",
+             "Fire vents, slippery ice, mud, crystal pillars and lava pools can hurt you, or do the work for you "
+             "if you knock the swarm into them."),
+            ("Pick one of three",
+             "After every wave you choose an upgrade: a second hammer, a longer chain, a trail of embers, "
+             "freezing hits, bursting foes and more."),
+            ("Hammer heads and the Forge",
+             "Spend scrap on permanent talents and on new heads for your maul. The Sledge hits like a landslide, "
+             "the Razor Head looks for critical hits, and some heads are won in the arenas."),
+            ("The Daily Forge",
+             "One extra challenge a day, the same for every player: a world and a twist, such as giant bugs or "
+             "a much bigger swarm."),
+        ],
+        "video": None,
+        "phone_alt": "Whirlmaul gameplay: a tiny smith swinging a hammer on a chain through a swarm of bugs in a stone arena",
+        "hero_alt": "Whirlmaul key art with a small smith and a hammer on a chain",
+        "screenshots": shots(
+            ("swing", "Swinging the hammer through beetles and shells in the Frost Mine"),
+            ("lava", "Knocking the swarm into lava pools in the Magma Core"),
+            ("boss", "Fighting the winged boss of the Ash Caverns between fire vents"),
+            ("upgrades", "Choosing one of three upgrades after a wave: Twin Maul, Ember Trail or Quake"),
+            ("crystal", "An 11 combo between crystal pillars in the Crystal Deep"),
+            ("heads", "Hammer heads such as the Sledge, the Razor Head and the Rime Head"),
+            ("daily", "The menu with the arena picker and the Daily Forge challenge"),
+        ),
+        "facts": [
+            ("Genre", "Arena survival roguelite"), ("Platform", "Android phones (Google Play)"),
+            ("Price", FREE_IAP), ("Ads", REWARDED), ("Offline", "Yes, plays offline"),
+            ("Run length", "A few minutes"), ("Language", "English"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("How do you control the hammer?",
+             "You don't, at least not directly. You move the smith with one thumb and the hammer follows on its "
+             "chain. Circling builds speed and stopping short whips it around."),
+            ("How long is a run?",
+             "A few minutes. One run is one arena: ten waves, a mini boss on the fifth and a big boss on the last. "
+             "Beat it and the next arena opens."),
+            ("What do I keep when I lose?",
+             "The scrap you collected. Spend it in the Forge on permanent talents such as more damage, more health "
+             "or a longer chain, or on new hammer heads. The upgrades you picked between waves last for that run."),
+            ("Can I play Whirlmaul offline?",
+             "Yes. The arenas, the Forge and the Daily Forge all work without a connection."),
+            ("Is Whirlmaul free?",
+             "Yes, Whirlmaul is free on Google Play, with a one-time purchase that removes ads. Videos are only "
+             "shown when you choose a bonus: a revive, a reroll or double scrap."),
+        ],
+        "cta": "Grab the chain",
+        "related": ["boltglide", "gold-rush", "sugar-swarm"],
+    },
+    {
         "slug": "weatherblend",
         "kind": "app",
         "name": "WeatherBlend",
