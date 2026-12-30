@@ -419,10 +419,10 @@ GROUPS = [
       "claywake"]),
     ("puzzle", "Puzzle and relaxing games",
      "Daily brain teasers, clever little puzzles and calm coloring, made to be played at your own pace.",
-     ["ponderwick", "cratewhirl", "rune-razzle", "tintwell", "purrhaven"]),
+     ["ponderwick", "cratewhirl", "rune-razzle", "tintwell", "purrhaven", "quarrygrid"]),
     ("action", "Arcade and strategy games",
      "Quick runs, well-timed casts and towers against a candy swarm.",
-     ["sugar-swarm", "gold-rush", "boltglide", "whirlmaul"]),
+     ["sugar-swarm", "gold-rush", "boltglide", "whirlmaul", "windcairn"]),
     ("apps", "Apps", "Useful tools from the same studio.", ["weatherblend"]),
 ]
 

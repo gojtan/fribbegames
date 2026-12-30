@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/assets/games/whirlmaul/phone.webp">
+    <link rel="preload" as="image" href="/assets/games/whirlmaul/gameplay-poster.webp">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -152,6 +152,15 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Whirlmaul: Hammer Arena gameplay",
+      "description": "Whirlmaul gameplay: two hammers on chains swing through bugs in lava, mud, fire and ice arenas and hit the Magmaw boss",
+      "thumbnailUrl": "https://fribbegames.se/assets/games/whirlmaul/gameplay-poster.webp",
+      "contentUrl": "https://fribbegames.se/assets/games/whirlmaul/gameplay.mp4",
+      "uploadDate": "2026-12-15T00:00:00+01:00",
+      "duration": "PT15S"
     }
   ]
 }
@@ -187,11 +196,15 @@
             <div class="actions">
               <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.whirlmaul&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get Whirlmaul on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots</a>
+              <a class="textlink" href="https://www.youtube.com/watch?v=RDMxBh1Em6Q" target="_blank" rel="noopener noreferrer" aria-label="Watch the Whirlmaul trailer on YouTube">Watch the trailer</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Roguelite</li><li>Arena survival</li><li>Action</li><li>One thumb</li></ul>
           </div>
           <div class="gp-phone">
-            <img src="/assets/games/whirlmaul/phone.webp" alt="Whirlmaul gameplay: a tiny smith swinging a hammer on a chain through a swarm of bugs in a stone arena" width="540" height="960">
+            <video muted loop playsinline preload="none" poster="/assets/games/whirlmaul/gameplay-poster.webp" width="540" height="960" aria-label="Whirlmaul gameplay: two hammers on chains swing through bugs in lava, mud, fire and ice arenas and hit the Magmaw boss">
+              <source src="/assets/games/whirlmaul/gameplay.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="gp-video-toggle" aria-label="Pause gameplay video"><span aria-hidden="true"></span></button>
           </div>
         </div>
       </section>

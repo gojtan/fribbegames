@@ -76,20 +76,19 @@ SOURCES = {
                      ["01_agree", "02_compare", "03_14_days", "04_sky", "05_hourly", "06_world", "07_sources"],
                      "WeatherBlend/store/feature_graphic.png", "WeatherBlend/WeatherBlend-icon-512x512.png",
                      "WeatherBlend/store/raw/now.png"),
-    # Not released yet (tools/upcoming_data.py): the phone shows the homepage card's gameplay picture.
     "whirlmaul": ("Whirlmaul/store/screenshots",
                   ["01_swing", "02_lava", "03_boss", "04_upgrades", "05_crystal", "06_heads", "07_daily"],
                   "Whirlmaul/store/feature_1024x500.png", "Whirlmaul/store/icon_512.png",
-                  "FribbeGames/assets/whirlmaul-gameplay.webp"),
+                  None),
     "quarrygrid": ("Quarrygrid/store/screenshots",
                    ["01_clear", "02_blast", "03_expeditions", "04_museum", "05_combo", "06_deep", "07_daily",
                     "08_stones"],
                    "Quarrygrid/store/feature_1024x500.png", "Quarrygrid/store/icon_512.png",
-                   "FribbeGames/assets/quarrygrid-gameplay.webp"),
+                   None),
     "windcairn": ("Windcairn/assets/branding/screenshots",
                   ["01_storm", "02_gull", "03_snow", "04_journal", "05_desert", "06_stones", "07_whirl"],
                   "Windcairn/assets/branding/feature_graphic.png", "Windcairn/assets/icons/icon_512.png",
-                  "FribbeGames/assets/windcairn-gameplay.webp"),
+                  None),
 }
 
 

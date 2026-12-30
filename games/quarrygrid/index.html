@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#111411">
     <title>Quarrygrid – Stone Block Puzzle for Android | FribbeGames</title>
-    <meta name="description" content="Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
+    <meta name="description" content="Quarrygrid is a stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
     <link rel="canonical" href="https://fribbegames.se/games/quarrygrid/">
     <meta property="og:title" content="Quarrygrid – Stone Block Puzzle for Android | FribbeGames">
-    <meta property="og:description" content="Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
+    <meta property="og:description" content="Quarrygrid is a stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FribbeGames">
     <meta property="og:url" content="https://fribbegames.se/games/quarrygrid/">
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/assets/games/quarrygrid/phone.webp">
+    <link rel="preload" as="image" href="/assets/games/quarrygrid/gameplay-poster.webp">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -27,12 +27,15 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "VideoGame",
+      "@type": [
+        "VideoGame",
+        "MobileApplication"
+      ],
       "@id": "https://fribbegames.se/games/quarrygrid/#game",
       "name": "Quarrygrid: Stone Block Puzzle",
       "alternateName": "Quarrygrid",
       "url": "https://fribbegames.se/games/quarrygrid/",
-      "description": "Quarrygrid is an upcoming stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.",
+      "description": "Quarrygrid is a stone block puzzle for Android. Fill a 9x9 quarry, dig up 37 fossils, rebuild giant skeletons and play 50 expeditions.",
       "genre": [
         "Block puzzle",
         "Relaxing",
@@ -53,14 +56,22 @@
         "https://fribbegames.se/assets/games/quarrygrid/daily.webp",
         "https://fribbegames.se/assets/games/quarrygrid/stones.webp"
       ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.fribbegames.quarrygrid"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.quarrygrid",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.quarrygrid",
       "author": {
         "@id": "https://fribbegames.se/#organization"
       },
       "publisher": {
         "@id": "https://fribbegames.se/#organization"
       },
-      "gamePlatform": "Android",
-      "creativeWorkStatus": "In development"
+      "gamePlatform": "Android"
     },
     {
       "@type": "Organization",
@@ -103,14 +114,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is Quarrygrid out yet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not yet. It is in development and has no release date. Join the Discord or the beta test to hear when it is ready."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How is it different from other block puzzles?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -132,8 +135,25 @@
             "@type": "Answer",
             "text": "Not freely. The Turn tool gives a stone a quarter turn, and you buy tools with the gold you break out of the rock."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Quarrygrid free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Quarrygrid is free on Google Play, with optional in-app purchases such as extra stone themes. Rewarded videos only start when you choose one, and there are no forced ads."
+          }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Quarrygrid: Stone Block Puzzle gameplay",
+      "description": "Quarrygrid gameplay: a blasting charge clears the quarry, a combo builds up and a buried fossil is dug free",
+      "thumbnailUrl": "https://fribbegames.se/assets/games/quarrygrid/gameplay-poster.webp",
+      "contentUrl": "https://fribbegames.se/assets/games/quarrygrid/gameplay.mp4",
+      "uploadDate": "2026-12-15T00:00:00+01:00",
+      "duration": "PT14S"
     }
   ]
 }
@@ -162,19 +182,21 @@
         <div class="wrap gp-hero-grid">
           <div class="gp-hero-text">
             <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Quarrygrid</span></nav>
-            <div class="eyebrow">Stone block puzzle · Coming to Android</div>
+            <div class="eyebrow">Stone block puzzle · Android</div>
             <h1>Quarrygrid: Stone Block Puzzle</h1>
             <p class="gp-tagline">Every row you break brings you a little closer to the giant underneath.</p>
             <p class="gp-intro">Quarrygrid is a calm block puzzle set in a stone quarry at dusk. You get three cut stones at a time and drag them onto a 9x9 grid. Fill a row, a column or a 3x3 box and it breaks apart, sometimes with a fossil in the rubble.</p>
             <div class="actions">
-              <a class="btn" href="/beta.html">Apply to beta test</a>
+              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.quarrygrid&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get Quarrygrid on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots</a>
-              <a class="textlink" href="/discord/">Follow on Discord</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Block puzzle</li><li>Relaxing</li><li>Collecting</li><li>No timers</li></ul>
           </div>
           <div class="gp-phone">
-            <img src="/assets/games/quarrygrid/phone.webp" alt="Quarrygrid gameplay: cut stones on a 9x9 grid with gold veins, a crystal and a glowing crack" width="540" height="960">
+            <video muted loop playsinline preload="none" poster="/assets/games/quarrygrid/gameplay-poster.webp" width="540" height="960" aria-label="Quarrygrid gameplay: a blasting charge clears the quarry, a combo builds up and a buried fossil is dug free">
+              <source src="/assets/games/quarrygrid/gameplay.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="gp-video-toggle" aria-label="Pause gameplay video"><span aria-hidden="true"></span></button>
           </div>
         </div>
       </section>
@@ -243,22 +265,19 @@
           <h2 id="faq-title">Good to know</h2>
           <dl class="gp-facts">
             <div><dt>Genre</dt><dd>Block puzzle</dd></div>
-            <div><dt>Platform</dt><dd>Android phones</dd></div>
-            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Platform</dt><dd>Android phones (Google Play)</dd></div>
             <div><dt>Price</dt><dd>Free, optional in-app purchases</dd></div>
             <div><dt>Ads</dt><dd>Optional rewarded ads only, no forced ads</dd></div>
             <div><dt>Timers</dt><dd>None</dd></div>
             <div><dt>Offline</dt><dd>Yes, only the leaderboard needs a connection</dd></div>
+            <div><dt>Cloud backup</dt><dd>Optional, via Google Play Games</dd></div>
+            <div><dt>Language</dt><dd>English</dd></div>
             <div><dt>Developer</dt><dd>FribbeGames, Sweden</dd></div>
           </dl>
           <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
         </div>
         <div>
           <details class="faq" open>
-            <summary>Is Quarrygrid out yet?</summary>
-            <p>Not yet. It is in development and has no release date. Join the Discord or the beta test to hear when it is ready.</p>
-          </details>
-          <details class="faq">
             <summary>How is it different from other block puzzles?</summary>
             <p>You clear 3x3 boxes as well as rows and columns, stones can carry gold, crystals or charges, and clears dig up fossils that become skeletons in your museum. There are also 50 levels with their own goals next to the endless run.</p>
           </details>
@@ -270,6 +289,10 @@
             <summary>Can I rotate the stones?</summary>
             <p>Not freely. The Turn tool gives a stone a quarter turn, and you buy tools with the gold you break out of the rock.</p>
           </details>
+          <details class="faq">
+            <summary>Is Quarrygrid free?</summary>
+            <p>Yes, Quarrygrid is free on Google Play, with optional in-app purchases such as extra stone themes. Rewarded videos only start when you choose one, and there are no forced ads.</p>
+          </details>
         </div>
       </section>
 
@@ -277,10 +300,10 @@
         <div class="wrap gp-cta-inner">
           <img src="/assets/games/quarrygrid/icon.webp" alt="" width="96" height="96" loading="lazy">
           <div>
-            <h2>Help us dig before release</h2>
-            <p>Quarrygrid is in development. Beta testers play it first.</p>
+            <h2>Start digging</h2>
+            <p>Quarrygrid: Stone Block Puzzle is free on Google Play for Android.</p>
           </div>
-          <a class="btn" href="/beta.html">Apply to beta test</a>
+          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.quarrygrid&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_cta" target="_blank" rel="noopener noreferrer" aria-label="Get Quarrygrid on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 

@@ -97,19 +97,20 @@ GENRES: list[dict] = [
         "og": "ponderwick",
         "seo_title": "Cozy Puzzle Games for Android Without Forced Ads | FribbeGames",
         "meta_description": (
-            "Five free cozy puzzle games for Android: daily logic puzzles, match 3, color by number, conveyor "
-            "routes and a cat café. See which one fits your mood."),
+            "Six free cozy puzzle games for Android: daily logic puzzles, match 3, stone blocks, conveyor routes, "
+            "color by number and a cat café. See which one fits your mood."),
         "kicker": "Puzzle and relaxing guide",
         "h1": "Cozy puzzle games for Android",
         "intro": (
             "Cozy can mean a puzzle that makes you think in peace, or something for your hands while your mind "
-            "is elsewhere. We make both kinds. These five games have little in common except the mood, and that no "
+            "is elsewhere. We make both kinds. These six games have little in common except the mood, and that no "
             "ad will ever interrupt you between puzzles."),
-        "table_h": "Five games, five moods",
+        "table_h": "Six games, six moods",
         "table_heads": ["Game", "What you do", "How hard you think", "How much there is"],
         "table": [
             ("ponderwick", "Solve logic and word puzzles", "A lot, for a short while", "7 new puzzles a day"),
             ("cratewhirl", "Draw conveyor routes", "A lot", "180 shifts and daily routes"),
+            ("quarrygrid", "Fit stone blocks on a grid", "Some", "Endless runs and 50 expeditions"),
             ("rune-razzle", "Match runes", "Some", "1,000 levels"),
             ("purrhaven", "Merge treats for guests", "A little", "80 recipes and 24 cats"),
             ("tintwell", "Color by number", "Hardly at all", "90+ pictures and your own photos"),
@@ -123,6 +124,9 @@ GENRES: list[dict] = [
             ("cratewhirl", "Something to chew on",
              "Every parcel must reach the right truck. Getting there is one puzzle, and getting there with fewer "
              "belts is another. Best when you have ten minutes and want to feel clever at the end."),
+            ("quarrygrid", "One more stone",
+             "Fit cut stones on a 9x9 grid and break rows, columns and boxes. Your run is saved after every move, "
+             "and the fossils you dig up end up in your own museum."),
             ("rune-razzle", "Match 3 without the clock",
              "Swap, watch the cascade fall and take as long as you like before the next move. It plays offline, "
              "so it also works on a train or a plane."),
@@ -151,6 +155,6 @@ GENRES: list[dict] = [
              "Yes, in Cratewhirl and Rune Razzle, which add new pieces as you go. In Ponderwick you choose Easy, "
              "Medium or Hard in free play."),
         ],
-        "upcoming": ["quarrygrid"],
+        "upcoming": [],
     },
 ]

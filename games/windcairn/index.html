@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#111411">
     <title>Windcairn – Stone Stacking Game for Android | FribbeGames</title>
-    <meta name="description" content="Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
+    <meta name="description" content="Windcairn is a stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
     <link rel="canonical" href="https://fribbegames.se/games/windcairn/">
     <meta property="og:title" content="Windcairn – Stone Stacking Game for Android | FribbeGames">
-    <meta property="og:description" content="Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
+    <meta property="og:description" content="Windcairn is a stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FribbeGames">
     <meta property="og:url" content="https://fribbegames.se/games/windcairn/">
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="preload" as="image" href="/assets/games/windcairn/phone.webp">
+    <link rel="preload" as="image" href="/assets/games/windcairn/gameplay-poster.webp">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
     <script type="application/ld+json">
@@ -27,12 +27,15 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "VideoGame",
+      "@type": [
+        "VideoGame",
+        "MobileApplication"
+      ],
       "@id": "https://fribbegames.se/games/windcairn/#game",
       "name": "Windcairn: Stone Stacking Game",
       "alternateName": "Windcairn",
       "url": "https://fribbegames.se/games/windcairn/",
-      "description": "Windcairn is an upcoming stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.",
+      "description": "Windcairn is a stone stacking game for Android. Balance odd rocks on windy summits, read the gusts and see how tall your cairn can stand.",
       "genre": [
         "Stacking",
         "Physics",
@@ -52,14 +55,22 @@
         "https://fribbegames.se/assets/games/windcairn/stones.webp",
         "https://fribbegames.se/assets/games/windcairn/whirl.webp"
       ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.fribbegames.windcairn"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=com.fribbegames.windcairn",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.fribbegames.windcairn",
       "author": {
         "@id": "https://fribbegames.se/#organization"
       },
       "publisher": {
         "@id": "https://fribbegames.se/#organization"
       },
-      "gamePlatform": "Android",
-      "creativeWorkStatus": "In development"
+      "gamePlatform": "Android"
     },
     {
       "@type": "Organization",
@@ -110,10 +121,10 @@
         },
         {
           "@type": "Question",
-          "name": "When can I play Windcairn?",
+          "name": "How do I open more summits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The game is still in development, without a set release date. Beta testers get to try it first."
+            "text": "Finish goals in the trail journal, such as reaching a certain height or landing several stones perfectly in a row. Two of the seven summits come with an optional pack instead."
           }
         },
         {
@@ -131,8 +142,25 @@
             "@type": "Answer",
             "text": "No. It plays offline. You only need a connection for optional things such as a rewarded video or a cloud backup."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Windcairn free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Windcairn is free on Google Play, with optional in-app purchases. Rewarded videos are optional too, for example to continue a run once. There are no forced ads."
+          }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Windcairn: Stone Stacking Game gameplay",
+      "description": "Windcairn gameplay: lightning topples a tall cairn, a gull lands on the top stone, snow falls and striped stones are stacked on a red mesa",
+      "thumbnailUrl": "https://fribbegames.se/assets/games/windcairn/gameplay-poster.webp",
+      "contentUrl": "https://fribbegames.se/assets/games/windcairn/gameplay.mp4",
+      "uploadDate": "2026-12-15T00:00:00+01:00",
+      "duration": "PT16S"
     }
   ]
 }
@@ -161,19 +189,21 @@
         <div class="wrap gp-hero-grid">
           <div class="gp-hero-text">
             <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/games/">Games</a> / <span aria-current="page">Windcairn</span></nav>
-            <div class="eyebrow">Stone stacking game · Coming to Android</div>
+            <div class="eyebrow">Stone stacking game · Android</div>
             <h1>Windcairn: Stone Stacking Game</h1>
             <p class="gp-tagline">Flat side down, one eye on the flag, and don&#x27;t breathe on it.</p>
             <p class="gp-intro">Windcairn is a physics stacking game about building a cairn on a mountain top. No two stones are quite alike, and each one has real weight. Drop it where it swings or drag to aim, turn it to find the flattest side and hope the wind stays kind.</p>
             <div class="actions">
-              <a class="btn" href="/beta.html">Apply to beta test</a>
+              <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.windcairn&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_hero" target="_blank" rel="noopener noreferrer" aria-label="Get Windcairn on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
               <a class="textlink" href="#screenshots">See screenshots</a>
-              <a class="textlink" href="/discord/">Follow on Discord</a>
             </div>
             <ul class="gp-chips" aria-label="Genres"><li>Stacking</li><li>Physics</li><li>Balance</li><li>Casual</li></ul>
           </div>
           <div class="gp-phone">
-            <img src="/assets/games/windcairn/phone.webp" alt="Windcairn gameplay: a cairn of odd-shaped stones balanced on a grassy summit at night, 4.1 metres high" width="540" height="960">
+            <video muted loop playsinline preload="none" poster="/assets/games/windcairn/gameplay-poster.webp" width="540" height="960" aria-label="Windcairn gameplay: lightning topples a tall cairn, a gull lands on the top stone, snow falls and striped stones are stacked on a red mesa">
+              <source src="/assets/games/windcairn/gameplay.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="gp-video-toggle" aria-label="Pause gameplay video"><span aria-hidden="true"></span></button>
           </div>
         </div>
       </section>
@@ -241,12 +271,13 @@
           <h2 id="faq-title">Good to know</h2>
           <dl class="gp-facts">
             <div><dt>Genre</dt><dd>Physics stacking game</dd></div>
-            <div><dt>Platform</dt><dd>Android phones</dd></div>
-            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Platform</dt><dd>Android phones (Google Play)</dd></div>
             <div><dt>Price</dt><dd>Free, optional in-app purchases</dd></div>
             <div><dt>Ads</dt><dd>Optional rewarded ads only, no forced ads</dd></div>
             <div><dt>Offline</dt><dd>Yes, plays offline</dd></div>
             <div><dt>Summits</dt><dd>7, two of them in an optional pack</dd></div>
+            <div><dt>Cloud backup</dt><dd>Optional, via Google Play Games</dd></div>
+            <div><dt>Language</dt><dd>English</dd></div>
             <div><dt>Developer</dt><dd>FribbeGames, Sweden</dd></div>
           </dl>
           <p class="gp-muted">Something else? <a class="textlink" href="/support.html">Contact player support</a></p>
@@ -257,8 +288,8 @@
             <p>A cairn is a pile of stones that people build as a landmark, often on a mountain top or along a trail. In Windcairn you try to build a tall one without it falling over.</p>
           </details>
           <details class="faq">
-            <summary>When can I play Windcairn?</summary>
-            <p>The game is still in development, without a set release date. Beta testers get to try it first.</p>
+            <summary>How do I open more summits?</summary>
+            <p>Finish goals in the trail journal, such as reaching a certain height or landing several stones perfectly in a row. Two of the seven summits come with an optional pack instead.</p>
           </details>
           <details class="faq">
             <summary>Do all players get the same stones?</summary>
@@ -268,6 +299,10 @@
             <summary>Does Windcairn need an internet connection?</summary>
             <p>No. It plays offline. You only need a connection for optional things such as a rewarded video or a cloud backup.</p>
           </details>
+          <details class="faq">
+            <summary>Is Windcairn free?</summary>
+            <p>Yes, Windcairn is free on Google Play, with optional in-app purchases. Rewarded videos are optional too, for example to continue a run once. There are no forced ads.</p>
+          </details>
         </div>
       </section>
 
@@ -276,9 +311,9 @@
           <img src="/assets/games/windcairn/icon.webp" alt="" width="96" height="96" loading="lazy">
           <div>
             <h2>Try to keep it standing</h2>
-            <p>Windcairn is in development. Beta testers play it first.</p>
+            <p>Windcairn: Stone Stacking Game is free on Google Play for Android.</p>
           </div>
-          <a class="btn" href="/beta.html">Apply to beta test</a>
+          <a class="btn gp-play" href="https://play.google.com/store/apps/details?id=com.fribbegames.windcairn&amp;referrer=utm_source%3Dfribbegames.se%26utm_medium%3Dwebsite%26utm_campaign%3Dgame_cta" target="_blank" rel="noopener noreferrer" aria-label="Get Windcairn on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>
         </div>
       </section>
 
