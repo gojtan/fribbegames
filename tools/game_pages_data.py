@@ -1464,6 +1464,7 @@ GAMES: list[dict] = [
     {
         "slug": "quarrygrid",
         "name": "Quarrygrid",
+        "trailer": "81KWVGwC7XY",
         "full_name": "Quarrygrid: Stone Block Puzzle",
         "package": "com.fribbegames.quarrygrid",
         "home_card": "quarrygrid",
@@ -1542,6 +1543,7 @@ GAMES: list[dict] = [
     {
         "slug": "windcairn",
         "name": "Windcairn",
+        "trailer": "S3axZHg6Bqc",
         "full_name": "Windcairn: Stone Stacking Game",
         "package": "com.fribbegames.windcairn",
         "home_card": "windcairn",
