@@ -237,6 +237,8 @@ def hero_actions(game: dict) -> str:
     links = [
         f'<a class="btn gp-play" href="{play_link(game, "game_hero")}" target="_blank" rel="noopener noreferrer" aria-label="Get {name} on Google Play"><span class="gp-play-icon" aria-hidden="true"></span>Get it on Google Play</a>',
         f'<a class="textlink" href="{"guide/" if guide else "#screenshots"}">{"Read the guide" if guide else "See screenshots"}</a>']
+    if game.get("website"):
+        links.insert(1, f'<a class="textlink" href="{game["website"]}" target="_blank" rel="noopener">Open {name} on the web</a>')
     if game.get("trailer"):
         links.append(
             f'<a class="textlink" href="https://www.youtube.com/watch?v={game["trailer"]}" target="_blank" rel="noopener noreferrer" aria-label="Watch the {name} trailer on YouTube">Watch the trailer</a>')

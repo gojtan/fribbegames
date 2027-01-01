@@ -1625,6 +1625,7 @@ GAMES: list[dict] = [
         "kind": "app",
         "name": "WeatherMash",
         "trailer": "fZ4N8CJZ1tQ",
+        "website": "https://weathermash.com/",
         "full_name": "WeatherMash: Compare Weather",
         "package": "se.fribbegames.vaderkoll",
         "home_card": "weatherblend",
