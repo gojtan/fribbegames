@@ -1,4 +1,4 @@
-"""Check news.json, the messages our games and WeatherBlend show without an update.
+"""Check news.json, the messages our games and WeatherMash show without an update.
 
     python tools/check_news.py [file]
 

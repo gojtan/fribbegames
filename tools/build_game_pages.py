@@ -818,7 +818,7 @@ def render_press(cards: dict[str, dict]) -> str:
       <section class="wrap gp-section gp-split" aria-labelledby="studio-title">
         <div>
           <h2 id="studio-title">About FribbeGames</h2>
-          <p>FribbeGames is a small independent game studio in Sweden. It makes free mobile games for Android: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners, plus the weather app WeatherBlend. The name comes from Fribbe, the studio cat.</p>
+          <p>FribbeGames is a small independent game studio in Sweden. It makes free mobile games for Android: idle tycoons, cozy puzzles, a cat café merge game, tower defense and arcade runners, plus the weather app WeatherMash. The name comes from Fribbe, the studio cat.</p>
           <p>Every game is free to play. Ads are always optional rewarded videos that players choose to watch; there are no forced ads between levels.</p>
         </div>
         <div>

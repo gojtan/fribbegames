@@ -1623,19 +1623,19 @@ GAMES: list[dict] = [
     {
         "slug": "weatherblend",
         "kind": "app",
-        "name": "WeatherBlend",
+        "name": "WeatherMash",
         "trailer": "fZ4N8CJZ1tQ",
-        "full_name": "WeatherBlend: Compare Weather",
+        "full_name": "WeatherMash: Compare Weather",
         "package": "se.fribbegames.vaderkoll",
         "home_card": "weatherblend",
-        "seo_title": "WeatherBlend – Compare Weather Forecasts | FribbeGames",
+        "seo_title": "WeatherMash – Compare Weather Forecasts | FribbeGames",
         "meta_description": (
-            "WeatherBlend is a free Android weather app that compares forecasts from several sources, blends "
-            "them into one average and shows 14 days, hour by hour."),
+            "WeatherMash is a free Android weather app that compares forecasts from up to ten sources, with a "
+            "weather map and 14 days, hour by hour. Formerly WeatherBlend."),
         "kicker": "Weather forecast comparison app · Android",
         "tagline": "Different forecasts. One clearer view.",
         "intro": (
-            "WeatherBlend brings forecasts from several open weather services together, so you can compare "
+            "WeatherMash brings forecasts from several open weather services together, so you can compare "
             "their predictions and see where they agree or differ. Check the weather for your location or any "
             "city in the world, with no account needed."),
         "genres": ["Weather", "Forecast", "Utility", "Android app"],
@@ -1647,6 +1647,9 @@ GAMES: list[dict] = [
             ("Weather from multiple sources",
              "On the Now page every ridge is a weather source and the white line is their average. Ridges close "
              "together mean the forecasts agree. When they drift apart, the app tells you by how much."),
+            ("A weather map",
+             "See rain, temperature and wind move over the next five days, and tap a town to compare what the "
+             "sources say there. Map data: Deutscher Wetterdienst, CC BY 4.0."),
             ("A 14-day outlook",
              "Plan ahead with daily temperature ranges, wind and precipitation where forecast data is available. "
              "Tap a day to open its hourly forecast."),
@@ -1660,46 +1663,49 @@ GAMES: list[dict] = [
              "Search for cities worldwide, save favorites or use your phone's location. Forecast times follow "
              "the place's time zone."),
             ("Choose your sources and language",
-             "Turn providers on or off and see their status. The app is available in eight languages and follows "
+             "Turn providers on or off and see their status. The app is available in 15 languages and follows "
              "your phone's settings."),
         ],
         "loop_title": "How it works",
         "loop": [
             ("Pick", "Search for a place or use your location."),
-            ("Fetch", "WeatherBlend asks the services that cover that place."),
+            ("Fetch", "WeatherMash asks the services that cover that place."),
             ("Blend", "The forecasts are averaged and compared."),
             ("Read", "See where sources agree, hour by hour and day by day."),
         ],
         "video": None,
-        "phone_alt": "WeatherBlend app: Umeå at sunrise, with each weather source drawn as a ridge and the average as a white line",
-        "hero_alt": "WeatherBlend artwork, a sunrise over layered ridges with a white forecast line",
+        "phone_alt": "WeatherMash app: a clear night in New York, with each weather source drawn as a ridge and the average as a white line",
+        "hero_alt": "WeatherMash artwork, a sunrise over layered ridges with a white forecast line",
         "screenshots": shots(
             ("agree", "See if the forecasts agree: every ridge is a weather source"),
             ("compare", "Compare weather hour by hour, with all sources on one chart"),
+            ("map", "Follow rain, temperature and wind on the weather map"),
             ("14-days", "The next 14 days at a glance, each day in the colors of its weather"),
-            ("sky", "A sky that follows your weather: rain over Bergen"),
+            ("sky", "A sky that follows your weather: rain over Wellington"),
             ("hourly", "Open a day and see temperature, wind and rain for every hour"),
-            ("world", "Cities all over the world: night in New York"),
             ("sources", "Choose your weather sources and turn each provider on or off"),
         ),
         "facts": [
             ("Type", "Weather forecast app"), ("Platform", "Android 8+ (Google Play)"),
             ("Price", "Free, no in-app purchases"), ("Ads", "Small banner ads, after consent where required"),
             ("Account", "None needed"), ("Location", "Optional"),
-            ("Languages", "English, Swedish, German, French, Russian, Danish, Norwegian Bokmål, Finnish"),
+            ("Languages", "15, including English, Spanish, Portuguese, German, French, Italian and Swedish"),
             ("Developer", "FribbeGames, Sweden"),
         ],
         "faq": [
-            ("Which weather sources does WeatherBlend use?",
-             "It uses open weather services that cover the chosen place, such as SMHI, MET Norway, FMI, DMI, "
-             "DWD, NOAA NWS and Environment and Climate Change Canada."),
+            ("Which weather sources does WeatherMash use?",
+             "Up to ten, depending on the place: SMHI, MET Norway, FMI, ECMWF, NOAA GFS, NOAA AIGFS, DWD, DMI, "
+             "NOAA NWS and Environment and Climate Change Canada."),
+            ("Is WeatherMash the same app as WeatherBlend?",
+             "Yes. WeatherBlend was renamed WeatherMash in January 2027. It is the same app with the same icon, and "
+             "your places and settings stay when you update."),
             ("Do I need an account or location permission?",
              "No account is needed, and location permission is optional. You can search for any city instead."),
             ("How far ahead can I see the forecast?",
              "Up to 14 days where forecast data is available, with hourly detail for each day. Forecast length "
              "varies by provider and place."),
-            ("Is WeatherBlend free?",
-             "Yes. WeatherBlend is free and shows small banner ads. It has no in-app purchases."),
+            ("Is WeatherMash free?",
+             "Yes. WeatherMash is free and shows small banner ads. It has no in-app purchases."),
             ("Does agreement between sources mean the forecast is right?",
              "Not always. Some sources share the same weather models, so agreement is a good sign but not a "
              "guarantee."),
