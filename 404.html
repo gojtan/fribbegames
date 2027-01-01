@@ -16,51 +16,81 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="FribbeGames logo: an orange pixel-art cat above the FribbeGames wordmark">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="404.html#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap nav">
-        <a class="brand" href="index.html" aria-label="FribbeGames home">
-          <img src="assets/fribbegames-wordmark.webp" alt="FribbeGames" width="213" height="71">
+        <a class="brand" href="/" aria-label="FribbeGames home">
+          <img src="/assets/fribbegames-wordmark.webp" alt="FribbeGames" width="213" height="71">
         </a>
         <button class="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
         <nav class="navlinks" id="navigation" aria-label="Main navigation">
-          <a href="index.html#games">Our games</a>
-          <a href="index.html#about">About</a>
-          <a href="support.html">Support</a>
-          <a href="beta.html">Beta testing</a>
+          <a href="/#games">Our games</a>
+          <a href="/#about">About</a>
+          <a href="/support.html">Support</a>
+          <a href="/beta.html">Beta testing</a>
           <a class="contact" href="mailto:fribbegames@outlook.com">Get in touch ↗</a>
         </nav>
       </div>
     </header>
     <main id="main">
-      <section class="wrap">
-        <div class="eyebrow">404 · Wrong dungeon</div>
-        <h1>This path ends here.</h1>
-        <p>The page you are looking for could not be found.</p>
-        <a class="btn" href="index.html">Back to home ↗</a>
+      <section class="wrap lost">
+        <img class="lost-cat" src="/assets/fribbegamesikon.webp" alt="Fribbe the cat" width="170" height="170">
+        <div>
+          <div class="eyebrow">404 · Page not found</div>
+          <h1>Fribbe looked everywhere.</h1>
+          <p>There is no page at this address. It may have moved, or the link has a typo.</p>
+          <div class="lost-actions">
+            <a class="btn" href="/games/">See all games</a>
+            <a class="textlink" href="/">Go to the front page</a>
+            <a class="textlink" href="/support.html">Get help</a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap gp-section" aria-labelledby="lost-games">
+        <h2 id="lost-games">While you are here</h2>
+        <div class="gp-related">
+          <a class="gp-related-card" href="/games/cragroost/">
+            <img src="/assets/cragroost-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+            <span class="tags">Tycoon · Builder · Android</span>
+            <strong>Cragroost</strong>
+            <span>Build a village up a cliff, ledge by ledge.</span>
+          </a>
+          <a class="gp-related-card" href="/games/ponderwick/">
+            <img src="/assets/ponderwick-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+            <span class="tags">Puzzle · Daily · Android</span>
+            <strong>Ponderwick</strong>
+            <span>Seven fresh brain teasers every day, in a cozy candlelit study.</span>
+          </a>
+          <a class="gp-related-card" href="/games/whirlmaul/">
+            <img src="/assets/whirlmaul-gameplay.webp" alt="" loading="lazy" width="540" height="960">
+            <span class="tags">Action · Roguelite · Android</span>
+            <strong>Whirlmaul</strong>
+            <span>Swing a heavy maul on a chain and smash the swarm.</span>
+          </a>
+        </div>
       </section>
     </main>
     <footer>
       <div class="wrap">
         <div class="footer-top">
-          <a class="footer-brand" href="index.html">
-            <img src="assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
+          <a class="footer-brand" href="/">
+            <img src="/assets/favicon.png" width="33" height="33" alt="">FribbeGames</a>
           <nav class="footer-links" aria-label="Footer navigation">
-            <a href="index.html#games">Our games</a>
-            <a href="support.html">Support</a>
-            <a href="beta.html">Beta testing</a>
+            <a href="/#games">Our games</a>
+            <a href="/support.html">Support</a>
+            <a href="/beta.html">Beta testing</a>
             <a href="/discord/">Discord</a>
             <a href="https://www.youtube.com/@FribbeGames" target="_blank" rel="noopener noreferrer">YouTube</a>
             <a href="/press/">Press kit</a>
-            <a href="privacy.html">Privacy policy</a>
-            <a href="terms.html">Terms of service</a>
-            <a href="data-deletion.html">Data deletion</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/terms.html">Terms of service</a>
+            <a href="/data-deletion.html">Data deletion</a>
           </nav>
         </div>
         <div class="footer-bottom">
