@@ -20,6 +20,14 @@ DESK = Path.home() / "Desktop"
 
 # slug: (screenshot folder, [screenshot file names in store order], feature graphic, icon, phone still or None)
 SOURCES = {
+    "prism-docks": ("Prism Docks/assets/branding/screenshots",
+                    ["01_route_the_cargo", "02_match_the_gate", "03_lantern_gates", "04_250_puzzles", "05_dye_pools",
+                     "06_beat_the_clock", "07_daily_cargo"],
+                    "Prism Docks/assets/branding/feature_graphic.png", "Prism Docks/assets/icons/icon_512.png", None),
+    "lantern-alley": ("LanternAlley/assets/branding/screenshots",
+                      ["01_title", "02_alley", "03_grill", "04_wok", "05_crepe", "06_menu", "07_results", "08_decor"],
+                      "LanternAlley/assets/branding/feature_graphic.png", "LanternAlley/assets/icons/icon_512.png",
+                      None),
     "cratewhirl": ("CrateWhirl/assets/branding/store/screenshots",
                    ["01_routes", "02_puzzles", "03_stars", "04_depot", "05_neighbors", "06_journey", "07_modes", "08_style"],
                    "CrateWhirl/assets/branding/store/feature_graphic.png", "CrateWhirl/assets/icons/icon_512.png", None),
@@ -72,7 +80,7 @@ SOURCES = {
     "claywake": ("Claywake/assets/branding/screenshots",
                  ["1_evolution", "2_new_part", "3_boss", "4_clay_set", "5_gallery", "6_kiln", "7_idle"],
                  "Claywake/assets/branding/feature_graphic.png", "Claywake/assets/icons/icon_512.png", None),
-    "weatherblend": ("WeatherBlend/store/screenshots",
+    "weathermash": ("WeatherBlend/store/screenshots",
                      ["01_agree", "02_compare", "03_map", "04_14_days", "05_sky", "06_hourly", "07_sources"],
                      "WeatherBlend/store/feature_graphic.png", "WeatherBlend/WeatherMash-icon-512x512.png",
                      "WeatherBlend/store/raw/now.png"),

@@ -425,7 +425,7 @@ GROUPS = [
     ("action", "Arcade and strategy games",
      "Quick runs, well-timed casts and towers against a candy swarm.",
      ["sugar-swarm", "gold-rush", "boltglide", "whirlmaul", "windcairn"]),
-    ("apps", "Apps", "Useful tools from the same studio.", ["weatherblend"]),
+    ("apps", "Apps", "Useful tools from the same studio.", ["weathermash"]),
 ]
 
 

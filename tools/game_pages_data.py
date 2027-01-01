@@ -1621,7 +1621,7 @@ GAMES: list[dict] = [
         "related": ["boltglide", "ponderwick", "cragroost"],
     },
     {
-        "slug": "weatherblend",
+        "slug": "weathermash",
         "kind": "app",
         "name": "WeatherMash",
         "trailer": "fZ4N8CJZ1tQ",

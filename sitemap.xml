@@ -101,7 +101,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fribbegames.se/games/weatherblend/</loc>
+    <loc>https://fribbegames.se/games/weathermash/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -119,6 +119,16 @@
     <loc>https://fribbegames.se/games/delvenomics/guide/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fribbegames.se/games/prism-docks/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fribbegames.se/games/lantern-alley/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://fribbegames.se/games/</loc>
