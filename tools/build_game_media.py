@@ -97,6 +97,11 @@ SOURCES = {
                   ["01_storm", "02_gull", "03_snow", "04_journal", "05_desert", "06_stones", "07_whirl"],
                   "Windcairn/assets/branding/feature_graphic.png", "Windcairn/assets/icons/icon_512.png",
                   None),
+    "notitrove": ("Notitrove/store/screenshots", ["01_home", "02_deleted", "03_search", "04_report", "05_private"],
+                  "Notitrove/store/feature_graphic.png", "Notitrove/store/icon.png", "Notitrove/store/phone.png"),
+    "toodlepix": ("PhotoSwipe/store/screenshots",
+                  ["01_swipe", "02_last_look", "03_months", "04_look_alikes", "05_space", "06_albums"],
+                  "PhotoSwipe/store/feature_graphic.png", "PhotoSwipe/store/icon.png", "PhotoSwipe/store/phone.png"),
 }
 
 

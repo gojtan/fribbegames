@@ -106,7 +106,7 @@ def json_ld(game: dict) -> str:
         "description": game["meta_description"],
         "genre": game["genres"],
         "operatingSystem": "Android",
-        "applicationCategory": "WeatherApplication" if is_app(game) else "GameApplication",
+        "applicationCategory": game.get("category", "WeatherApplication") if is_app(game) else "GameApplication",
         "inLanguage": "en",
         "image": base + "og.jpg",
         "screenshot": [base + s for s, _ in game["screenshots"]],
@@ -120,7 +120,7 @@ def json_ld(game: dict) -> str:
     if not is_app(game):
         item["gamePlatform"] = "Android"
     if is_upcoming(game):  # nothing to install or buy yet
-        item["@type"] = "VideoGame"
+        item["@type"] = "MobileApplication" if is_app(game) else "VideoGame"
         item["creativeWorkStatus"] = "In development"
         for key in ("offers", "installUrl", "sameAs"):
             del item[key]
@@ -291,7 +291,7 @@ def render(game: dict, cards: dict[str, dict]) -> str:
     free_line = (f"{e(game['full_name'])} is free on Google Play for Android phones."
                  if app else f"{e(game['full_name'])} is free on Google Play for Android.")
     if is_upcoming(game):
-        free_line = f"{name} is in development. Beta testers play it first."
+        free_line = f"{name} is in development. Beta testers {'try' if app else 'play'} it first."
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -433,7 +433,7 @@ def render_hub(cards: dict[str, dict]) -> str:
     url = f"{SITE}/games/"
     listed = [slug for _, _, _, slugs in GROUPS for slug in slugs]
     assert sorted(listed) == sorted(g["slug"] for g in GAMES), "every released game must be in exactly one group"
-    groups = GROUPS + [("coming-soon", "Coming soon", "Still in development. Beta testers get to play them first.",
+    groups = GROUPS + [("coming-soon", "Coming soon", "Still in development. Beta testers get to try them first.",
                         [g["slug"] for g in UPCOMING])] * bool(UPCOMING)
     guides = {genre["group"]: genre for genre in GENRES}
     sections = []

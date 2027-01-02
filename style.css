@@ -488,6 +488,14 @@ h3 {
   top:62%
 }
 
+.game-art.screenshot.notitrove {
+  background:radial-gradient(ellipse at center,#2f8a67,#103a2d)
+}
+
+.game-art.screenshot.toodlepix {
+  background:radial-gradient(ellipse at center,#c97b3c,#2c1a3e)
+}
+
 .game-art.screenshot.cragroost {
   background:radial-gradient(ellipse at center,#7fae6a,#2e4226)
 }

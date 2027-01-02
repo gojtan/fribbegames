@@ -1,4 +1,4 @@
-"""Content for the pages of games that are not out yet. Same fields as game_pages_data.GAMES, built by the
+"""Content for the pages of games and apps that are not out yet. Same fields as game_pages_data.GAMES, built by the
 same script, but without a Play button, trailer or price data: the page offers the beta test and Discord.
 
 When a game is released: move its dict to GAMES in game_pages_data.py, add "trailer", turn on "video" if there
@@ -157,5 +157,142 @@ UPCOMING: list[dict] = [
         ],
         "cta": "Want to work the first shift?",
         "related": ["purrhaven", "moon-bakery", "sugar-swarm"],
+    },
+    {
+        "slug": "notitrove",
+        "kind": "app",
+        "category": "UtilitiesApplication",
+        "name": "Notitrove",
+        "full_name": "Notitrove: Notification Log",
+        "package": "se.fribbegames.notitrove",
+        "home_card": "notitrove",
+        "seo_title": "Notitrove – Private Notification Log for Android | FribbeGames",
+        "meta_description": (
+            "Notitrove is an upcoming Android app that keeps a private log of your notifications, so you can read "
+            "them after they are swiped away or deleted."),
+        "kicker": "Notification history app · Coming to Android",
+        "tagline": "For the message you swiped away a second too soon.",
+        "intro": (
+            "Notitrove saves your notifications on your phone as they come in. Look back day by day, search for a word "
+            "or a name, and read what a message said before it was deleted or edited."),
+        "genres": ["Notifications", "Private", "Utility", "Android app"],
+        "accent": "#8fe0b4", "glow": "#1c5b45",
+        "features_h": "A good memory that keeps to itself",
+        "shots_h": "A look inside the log",
+        "features_intro": "It works quietly in the background. You only open it when something went missing.",
+        "features": [
+            ("Deleted and edited messages",
+             "If a chat message reached your phone as a notification, its first version stays in the log, also when the "
+             "sender deletes or changes it."),
+            ("Search and stars",
+             "Search by word, name or app, or pick a day. Star what you want to keep close, like a ticket or a door code."),
+            ("It tells you when it could not save",
+             "Some phones stop apps in the background. Notitrove checks itself and shows when saving was on and when "
+             "it was not, with battery tips for common phone brands."),
+            ("No internet access",
+             "The app does not have Android's internet permission, so it cannot send your notifications anywhere. "
+             "No account, no ads, and a lock if you want one."),
+            ("You set the rules",
+             "Choose how long notifications are kept, leave out apps you do not care about, and swipe to delete or star."),
+            ("A backup you own",
+             "Save everything to a file protected with your own password, and restore it on a new phone."),
+        ],
+        "video": None,
+        "phone_alt": "Notitrove app: today's notifications listed by conversation, one marked as deleted by the sender",
+        "hero_alt": "Notitrove artwork with notification cards dropping into a green tray",
+        "screenshots": shots(
+            ("home", "Today's notifications, with one row per conversation"),
+            ("deleted", "A family chat where a deleted message can still be read"),
+            ("search", "Searching the log for the word door"),
+            ("report", "The report that shows whether everything is being saved"),
+            ("private", "Settings with app lock, backup and how long to keep notifications"),
+        ),
+        "facts": [
+            ("Type", "Notification history app"), ("Platform", "Android 8+"), ("Status", "In development"),
+            ("Price", "Not decided yet"), ("Ads", "None"), ("Account", "None needed"),
+            ("Internet access", "None"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("When does Notitrove come out?",
+             "There is no release date yet. Follow the FribbeGames Discord for news. This page gets a Google Play link "
+             "when the app is out."),
+            ("Can it bring back notifications from before I installed it?",
+             "No. The log starts when you turn it on, and only what was shown in a notification can be saved."),
+            ("Who can read my notifications?",
+             "Only someone who can open the app on your phone, and you can lock it. We never receive them, since the "
+             "app has no internet permission."),
+            ("Why are some one-time codes missing?",
+             "Android 15 and later hides them from apps like this one, to protect you."),
+        ],
+        "cta": "Want to help test it?",
+        "related": ["toodlepix", "weathermash", "ponderwick"],
+    },
+    {
+        "slug": "toodlepix",
+        "kind": "app",
+        "category": "MultimediaApplication",
+        "name": "Toodlepix",
+        "full_name": "Toodlepix: Swipe Photo Cleaner",
+        "package": "se.fribbegames.toodlepix",
+        "home_card": "toodlepix",
+        "seo_title": "Toodlepix – Swipe Photo Cleaner for Android | FribbeGames",
+        "meta_description": (
+            "Toodlepix is an upcoming Android app for tidying your gallery. Swipe to keep or remove photos, and "
+            "nothing goes until you have had a last look."),
+        "kicker": "Photo cleaner app · Coming to Android",
+        "tagline": "Say toodle-pip to the blurry ones.",
+        "intro": (
+            "Toodlepix shows your photos one at a time. Swipe right to keep, left to remove. Sort a month, an album or "
+            "a short round of twenty, and look everything over before anything goes."),
+        "genres": ["Photos", "Gallery cleaner", "Private", "Android app"],
+        "accent": "#ffb07a", "glow": "#4a2f6a",
+        "features_h": "Quick to swipe, hard to regret",
+        "shots_h": "From swipe to tidy",
+        "features_intro": "Made for the thousands of pictures nobody gets around to sorting.",
+        "features": [
+            ("A last look, always",
+             "Swiping only marks a photo. You see all your picks together and say yes before they move to the trash."),
+            ("Months, albums and sizes",
+             "Every month and album shows how many pictures are left and how much space they take."),
+            ("Look-alikes and blurry shots",
+             "Similar photos are shown side by side with the best one already chosen. You can always pick another."),
+            ("Short rounds",
+             "Twenty photos and you are done for today. Everything is saved as you go, and undo takes you back step by step."),
+            ("Straight answers about space",
+             "Photos in the trash still take up room, and the app says so. It checks that files are gone before "
+             "it tells you they are."),
+            ("No internet access",
+             "The app does not have Android's internet permission, so your photos stay on your phone. No account and no ads."),
+        ],
+        "video": None,
+        "phone_alt": "Toodlepix app: a landscape photo being swiped to the left with a red cross on it",
+        "hero_alt": "Toodlepix artwork with one photo marked to remove and one to keep in front of green hills",
+        "screenshots": shots(
+            ("swipe", "Swiping a photo to the left to remove it"),
+            ("last-look", "A last look at the picked photos before they move to the trash"),
+            ("months", "The list of months, albums, look-alikes and large videos"),
+            ("look-alikes", "Four similar photos with the best one marked to keep"),
+            ("space", "The result: 154 MB moved to the trash, and checked"),
+            ("albums", "Albums with the number of photos left and their size"),
+        ),
+        "facts": [
+            ("Type", "Photo cleaner app"), ("Platform", "Android 8+"), ("Status", "In development"),
+            ("Price", "Not decided yet"), ("Ads", "None"), ("Account", "None needed"),
+            ("Internet access", "None"), ("Developer", "FribbeGames, Sweden"),
+        ],
+        "faq": [
+            ("When does Toodlepix come out?",
+             "There is no release date yet. Follow the FribbeGames Discord for news. This page gets a Google Play link "
+             "when the app is out."),
+            ("Can I get a photo back?",
+             "On Android 11 and later, removed photos go to the trash and can be restored in your gallery app for about "
+             "30 days, unless you choose to delete them for good. Android 8 to 10 has no such trash, and the app warns you first."),
+            ("Does it remove copies in the cloud?",
+             "Do not count on it. Backed-up copies stay until you remove them in that service."),
+            ("Are my photos uploaded anywhere?",
+             "No. The app has no internet permission. Look-alikes and blurry photos are found on the phone itself."),
+        ],
+        "cta": "Want to help test it?",
+        "related": ["notitrove", "weathermash", "tintwell"],
     },
 ]
